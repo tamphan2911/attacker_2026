@@ -86,10 +86,6 @@ export function OrganizerSeasonRoute({ year }: { year: string }) {
     };
   const seasonStories = organizerContent.seasonStories ?? [];
   const story = seasonStories.find((item) => item.year === decodedYear);
-  const relatedStories = seasonStories
-    .filter((item) => item.year !== decodedYear)
-    .sort((a, b) => b.year.localeCompare(a.year))
-    .slice(0, 3);
 
   if (!hasHydrated && !story) {
     return (
@@ -145,7 +141,7 @@ export function OrganizerSeasonRoute({ year }: { year: string }) {
       story={story}
       seasonArchive={seasonArchive}
       seasonBadgeLabel={pageContent.organizer.seasonBadgeLabel}
-      relatedStories={relatedStories}
+      relatedStories={[]}
     />
   );
 }
@@ -294,7 +290,7 @@ function SeasonDetailContent({
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="grid gap-6">
         <Surface className="px-6 py-6 md:px-8 md:py-8">
           <div className="space-y-9">
             <div className="flex items-center gap-3">
@@ -541,7 +537,7 @@ function SeasonDetailContent({
           </div>
         </Surface>
 
-        <Surface className="h-fit px-6 py-6">
+        {relatedStories.length > 0 && <Surface className="h-fit px-6 py-6">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-600 dark:text-sky-200/80">
             {locale === "en" ? "Other seasons" : "Mùa khác"}
           </p>
@@ -565,7 +561,7 @@ function SeasonDetailContent({
               </Link>
             ))}
           </div>
-        </Surface>
+        </Surface>}
       </section>
 
       {isPhotoLightboxOpen ? (

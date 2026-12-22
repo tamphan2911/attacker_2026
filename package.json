@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "start:railway": "node ./scripts/start-railway.mjs",
+    "start": "node ./scripts/serve-prelaunch.mjs",
+    "start:railway": "node ./scripts/serve-prelaunch.mjs",
     "lint": "eslint",
     "prisma:generate": "prisma generate",
     "db:init": "prisma migrate deploy",

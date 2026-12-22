@@ -518,26 +518,6 @@ export function SiteStateProvider({
       return;
     }
 
-    const timeoutId = window.setTimeout(() => {
-      void syncSiteData().catch(() => {
-        pushToast(
-          {
-            en: "Could not load the latest public site data from the backend.",
-            vi: "Không thể tải dữ liệu công khai mới nhất từ backend.",
-          },
-          "warning",
-        );
-      });
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
-  }, [hasHydrated, syncSiteData]);
-
-  useEffect(() => {
-    if (!hasHydrated) {
-      return;
-    }
-
     if (!isAuthenticated) {
       const timeoutId = window.setTimeout(() => {
         setActiveUserIdState("");

@@ -118,7 +118,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
 
   return (
     <div className="season-home pb-8">
-      <SeasonHero slides={heroSlides} locale={locale} />
+      <SeasonHero slides={heroSlides.slice(0, 2)} locale={locale} />
       <div id="challenge-format" className="season-stats">
         {visibleMetricItems.map((item) => (
           <div key={item.value + item.label.en}>
@@ -132,7 +132,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
         {locale === "en"
           ? "The 2027 format, prizes and dates are provisional and based on the 2026 season."
           : "Thể lệ, giải thưởng và lịch thi 2027 dự kiến dựa trên mùa giải 2026."}
-        <Link href="/competition/timeline">{locale === "en" ? "See timeline" : "Xem lịch thi"} <ArrowRight size={16} /></Link>
+        <a href="mailto:attacker@uel.edu.vn">attacker@uel.edu.vn <ArrowRight size={16} /></a>
       </p>
 
       <section id="prizes" className="theme-home-rewards-shell relative scroll-mt-36 overflow-hidden rounded-[2.4rem] border px-6 py-8 md:px-8 md:py-10">
@@ -214,7 +214,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
         </div>
       </section>
 
-      {visibleSponsors.length > 0 ? (
+      {initialSiteData && visibleSponsors.length > 0 ? (
       <section className="space-y-5">
         <div className="flex justify-end">
           <Link href="/competition/sponsors" className="inline-flex items-center gap-2 text-sm font-semibold theme-accent">

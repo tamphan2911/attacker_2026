@@ -16,7 +16,7 @@ export function AppProviders({
   initialSiteData?: SiteDataApiPayload;
 }) {
   return (
-    <SessionProvider>
+    <SessionProvider session={null} refetchOnWindowFocus={false}>
       <SiteStateProvider initialSiteData={initialSiteData}>{children}</SiteStateProvider>
     </SessionProvider>
   );

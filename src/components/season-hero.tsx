@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, History } from "lucide-react";
 import { pickText } from "@/lib/site";
@@ -54,18 +53,12 @@ export function SeasonHero({ slides, locale }: { slides: Slides; locale: Locale 
             <h2 className="flight-feature">{pickText(locale, slide.title)}</h2>}
           <p className="flight-detail">{pickText(locale, slide.description)}</p>
           <div className="flight-links">
-            <Link href={slide.primaryCta.href || "/competition"} className="flight-main">
+            <a href={slide.primaryCta.href} className="flight-main">
               {pickText(locale, slide.primaryCta.label)}<ArrowUpRight size={19} />
-            </Link>
-            {cover ? (
-              <Link href="/organizer/seasons/2026">
-                <History size={17} />{en ? "2026 highlights" : "Dấu ấn 2026"}
-              </Link>
-            ) : (
-              <Link href={slide.secondaryCta.href || "/competition/timeline"}>
-                {pickText(locale, slide.secondaryCta.label)}<ArrowUpRight size={17} />
-              </Link>
-            )}
+            </a>
+            <a href="/organizer/seasons/2026">
+              <History size={17} />{en ? "2026 highlights" : "Dấu ấn 2026"}
+            </a>
           </div>
         </div>
         <div className="flight-scene">
