@@ -1,10 +1,11 @@
 "use client";
 
 import { Crown, Medal, Sparkles, Star, Trophy, Users2 } from "lucide-react";
+import Link from "next/link";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
 import { GradientAvatar, StatusPill, Surface } from "@/components/site-ui";
-import { getTeamsForFinalOutcome } from "@/lib/final-results";
+import { getTeamsForFinalOutcome, isOwnPlacement, presentationVenue } from "@/lib/final-results";
 import { formatDateRangeLabel, pickText } from "@/lib/site";
 import type { TeamFinalOutcome, TeamProfile, UserProfile } from "@/types/site";
 
@@ -153,7 +154,7 @@ function PlaceCard({
   team,
   users,
   locale,
-  isCurrentTeam,
+  currentTeamId,
   featured = false,
   content,
 }: {
@@ -161,11 +162,12 @@ function PlaceCard({
   team: TeamProfile | null;
   users: UserProfile[];
   locale: "en" | "vi";
-  isCurrentTeam: boolean;
+  currentTeamId?: string;
   featured?: boolean;
   content: ReturnType<typeof useSiteState>["pageContent"]["finalResults"];
 }) {
   const Icon = meta.icon;
+  const isCurrentTeam = isOwnPlacement(team, currentTeamId);
   const copy = getFinalOutcomeCopy(content, meta.outcome);
   const leader = team ? getLeader(team, users) : undefined;
   const teamMembers = team ? getTeamMembers(team, users) : [];
@@ -290,8 +292,9 @@ export function FinalResultsPage() {
   const presentationPlaceText =
     editablePresentationPlace ||
     (finalPresentationItem
-      ? pickText(locale, finalPresentationItem.location)
-      : pickText(locale, pageContent.finalResults.toBeAnnouncedLabel));
+      ? presentationVenue(pickText(locale, finalPresentationItem.location), pickText(locale, finalPresentationItem.method))
+      : "") ||
+    pickText(locale, pageContent.finalResults.toBeAnnouncedLabel);
 
   const championMeta = outcomeMeta.find((meta) => meta.outcome === "champion")!;
   const runnerUpMeta = outcomeMeta.find((meta) => meta.outcome === "runner-up")!;
@@ -301,10 +304,8 @@ export function FinalResultsPage() {
   const championTeam = getTeamsForFinalOutcome(teams, "champion", 1)[0] ?? null;
   const runnerUpTeam = getTeamsForFinalOutcome(teams, "runner-up", 1)[0] ?? null;
   const thirdPlaceTeam = getTeamsForFinalOutcome(teams, "third-place", 1)[0] ?? null;
-  const fourthPlaceTeams = Array.from(
-    { length: fourthPlaceMeta.slots },
-    (_, index) => getTeamsForFinalOutcome(teams, "fourth-place", fourthPlaceMeta.slots)[index] ?? null,
-  );
+  const fourthPlaceTeams = getTeamsForFinalOutcome(teams, "fourth-place", fourthPlaceMeta.slots);
+  const hasResults = championTeam || runnerUpTeam || thirdPlaceTeam || fourthPlaceTeams.length > 0;
 
   return (
     <div className="space-y-8 md:space-y-10">
@@ -352,13 +353,29 @@ export function FinalResultsPage() {
         </div>
       </div>
 
+      {!hasResults ? (
+        <Surface className="px-6 py-12 text-center">
+          <Trophy className="theme-accent mx-auto mb-5 h-9 w-9" />
+          <h2 className="theme-heading theme-text-strong text-2xl font-semibold">
+            {pickText(locale, pageContent.finalResults.awaitingOfficialAnnouncement)}
+          </h2>
+          <p className="theme-text-muted mx-auto mt-3 max-w-lg leading-7">
+            {locale === "en"
+              ? "The 2027 standings will appear here once the organizers announce the results."
+              : "Bảng xếp hạng mùa giải 2027 sẽ xuất hiện tại đây sau khi Ban Tổ chức công bố kết quả."}
+          </p>
+          <Link href="/organizer/seasons/2026" className="theme-accent mt-6 inline-block font-semibold hover:underline">
+            {locale === "en" ? "See the 2026 winners" : "Xem kết quả mùa giải 2026"} →
+          </Link>
+        </Surface>
+      ) : (
       <div className="space-y-5">
         <PlaceCard
           meta={championMeta}
           team={championTeam}
           users={users}
           locale={locale}
-          isCurrentTeam={currentTeam?.id === championTeam?.id}
+          currentTeamId={currentTeam?.id}
           featured
           content={pageContent.finalResults}
         />
@@ -370,7 +387,7 @@ export function FinalResultsPage() {
           team={runnerUpTeam}
           users={users}
           locale={locale}
-          isCurrentTeam={currentTeam?.id === runnerUpTeam?.id}
+          currentTeamId={currentTeam?.id}
           content={pageContent.finalResults}
         />
 
@@ -381,7 +398,7 @@ export function FinalResultsPage() {
           team={thirdPlaceTeam}
           users={users}
           locale={locale}
-          isCurrentTeam={currentTeam?.id === thirdPlaceTeam?.id}
+          currentTeamId={currentTeam?.id}
           content={pageContent.finalResults}
         />
 
@@ -403,20 +420,21 @@ export function FinalResultsPage() {
           </div>
 
           <div className="grid gap-5 xl:grid-cols-2">
-            {fourthPlaceTeams.map((team, index) => (
+            {Array.from({ length: fourthPlaceMeta.slots }, (_, index) => fourthPlaceTeams[index] ?? null).map((team, index) => (
               <PlaceCard
                 key={team?.id ?? `fourth-place-slot-${index}`}
                 meta={fourthPlaceMeta}
                 team={team}
                 users={users}
                 locale={locale}
-                isCurrentTeam={currentTeam?.id === team?.id}
+                currentTeamId={currentTeam?.id}
                 content={pageContent.finalResults}
               />
             ))}
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }
