@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 
 import { NewsArticleRoute } from "@/components/news-article-page";
-import { newsPosts as seedNewsPosts } from "@/data/site-content";
+import { prisma } from "@/lib/db";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return seedNewsPosts.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = seedNewsPosts.find((item) => item.slug === slug);
+  const post = process.env.DATABASE_URL
+    ? await prisma.newsPost.findUnique({
+        where: { slug },
+        select: { titleEn: true, excerptEn: true },
+      })
+    : null;
 
   if (!post) {
     return {
@@ -24,8 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: post.title.en,
-    description: post.excerpt.en,
+    title: post.titleEn,
+    description: post.excerptEn,
   };
 }
 

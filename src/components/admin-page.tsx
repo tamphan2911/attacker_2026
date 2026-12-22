@@ -410,7 +410,7 @@ function UsersTableSection() {
             : "Bảng thí sinh gồm vai trò, trạng thái thi đấu, thông tin học tập và bộ lọc theo từng cột."
         }
         exportLabel={locale === "en" ? "Export participants.xlsx" : "Xuất participants.xlsx"}
-        onExport={() => exportRowsToWorkbook("attacker-2026-participants.xlsx", "Participants", rows)}
+        onExport={() => exportRowsToWorkbook("attacker-2027-participants.xlsx", "Participants", rows)}
         actions={
           <>
             <button
@@ -884,7 +884,7 @@ function TeamsTableSection() {
             : "Xem đội trưởng, số thành viên, mức độ sẵn sàng và ngày tạo đội."
         }
         exportLabel={locale === "en" ? "Export teams.xlsx" : "Xuất teams.xlsx"}
-        onExport={() => exportRowsToWorkbook("attacker-2026-teams.xlsx", "Teams", exportRows)}
+        onExport={() => exportRowsToWorkbook("attacker-2027-teams.xlsx", "Teams", exportRows)}
         actions={
           <>
             <button

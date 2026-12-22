@@ -1270,8 +1270,8 @@ export function AdminJudgeEditor({ judgeId }: { judgeId: string }) {
               />
               <p className="text-xs leading-6 theme-text-soft">
                 {locale === "en"
-                  ? "Minimum 8 characters. The password is saved only when you click Save judge."
-                  : "Tối thiểu 8 ký tự. Mật khẩu chỉ được lưu khi bấm Lưu giám khảo."}
+                  ? "Set a password of at least 8 characters to enable sign-in for a new or returning judge."
+                  : "Đặt mật khẩu ít nhất 8 ký tự để kích hoạt đăng nhập cho giám khảo mới hoặc từ mùa trước."}
               </p>
             </label>
           ) : null}

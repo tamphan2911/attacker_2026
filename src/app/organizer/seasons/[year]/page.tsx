@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${story.year} | ${story.title.en}`,
+    title: { absolute: `Attacker ${story.year} | Season archive` },
+    openGraph: {
+      title: `Attacker ${story.year} | Season archive`,
+      description: story.body.en,
+    },
     description: story.body.en,
   };
 }

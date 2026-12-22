@@ -4,7 +4,7 @@ import { CompetitionPage } from "@/components/competition-page";
 
 export const metadata: Metadata = {
   title: "Competition",
-  description: "Rounds, rewards, eligibility, and competition structure for Attacker 2026.",
+  description: "Rounds, rewards, eligibility, and competition structure for Attacker 2027.",
 };
 
 export default function Page() {

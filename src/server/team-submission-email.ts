@@ -1,6 +1,6 @@
 import { sendMail } from "@/server/mailer";
 
-const ROUND2_UPLOAD_FROM = "Attacker 2026 <attacker@uel.edu.vn>";
+const ROUND2_UPLOAD_FROM = "Attacker 2027 <attacker@uel.edu.vn>";
 
 function escapeHtml(value: string) {
   return value
@@ -31,7 +31,7 @@ export async function sendTeamSubmissionUploadConfirmation({
   mimeType?: string;
 }) {
   const safeName = teamLeadName.trim() || "team leader";
-  const subject = `Attacker 2026 - ${roundLabel} report uploaded`;
+  const subject = `Attacker 2027 - ${roundLabel} report uploaded`;
   const text = [
     `Hi ${safeName},`,
     "",
@@ -41,7 +41,7 @@ export async function sendTeamSubmissionUploadConfirmation({
     "",
     "The uploaded report is attached to this confirmation email.",
     "",
-    "Attacker 2026",
+    "Attacker 2027",
   ].join("\n");
 
   const html = `<!doctype html>
@@ -53,7 +53,7 @@ export async function sendTeamSubmissionUploadConfirmation({
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:24px;overflow:hidden;box-shadow:0 22px 54px rgba(15,23,42,0.10);">
             <tr>
               <td style="padding:26px 30px;background:linear-gradient(135deg,#0b3158 0%,#1772d0 100%);color:#ffffff;">
-                <div style="display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.12);font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;">Attacker 2026</div>
+                <div style="display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.12);font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;">Attacker 2027</div>
                 <h1 style="margin:18px 0 0;font-size:28px;line-height:1.2;font-weight:700;">${escapeHtml(roundLabel)} report uploaded</h1>
               </td>
             </tr>

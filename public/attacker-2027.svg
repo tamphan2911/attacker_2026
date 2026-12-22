@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 44" role="img" aria-label="Attacker 2027">
+  <defs><linearGradient id="ice" x2=".85" y2=".9"><stop stop-color="#23dffc"/><stop offset="1" stop-color="#065ff2"/></linearGradient></defs>
+  <path d="M0 40 27 4h12l6 36H34L31 15 13 40Z" fill="#0c245e"/>
+  <path fill="url(#ice)" d="m13 32 29-14-1-4 12 1-7 11-1-4-25 15Z"/>
+  <g transform="translate(57 0) skewX(-12)" fill="#0c245e" font-family="Arial, sans-serif" font-weight="1000" font-size="25">
+    <text y="31" textLength="127" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" stroke-width=".9" stroke="currentColor" color="#0c245e">ATTACKER</text>
+    <text x="132" y="31" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#1268eb" letter-spacing="-.8">2027</text>
+  </g>
+</svg>

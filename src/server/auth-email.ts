@@ -48,7 +48,7 @@ function renderSystemEmail({
     name,
     link: actionUrl,
     supportEmail: contactInfo.email,
-    competitionName: "Attacker 2026",
+    competitionName: "Attacker 2027",
   };
 
   const subject = replaceTemplateVars(pickLocalizedText(locale, template.subject), vars);
@@ -69,7 +69,7 @@ function renderSystemEmail({
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.10);">
             <tr>
               <td style="padding:28px 32px;background:linear-gradient(135deg,#0b3158 0%,#105892 52%,#1772d0 100%);color:#ffffff;">
-                <div style="display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.10);font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;">Attacker 2026</div>
+                <div style="display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.10);font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;">Attacker 2027</div>
                 <h1 style="margin:18px 0 0;font-size:32px;line-height:1.15;font-weight:700;">${headline}</h1>
               </td>
             </tr>

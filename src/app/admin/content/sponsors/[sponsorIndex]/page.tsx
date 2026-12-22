@@ -1,10 +1,5 @@
 import { AdminShell } from "@/components/admin-page";
 import { AdminSponsorEditor } from "@/components/admin-sponsors-manager";
-import { sponsorProfiles } from "@/data/site-content";
-
-export function generateStaticParams() {
-  return sponsorProfiles.map((_, index) => ({ sponsorIndex: String(index) }));
-}
 
 export default async function AdminSponsorEditorRoute({
   params,

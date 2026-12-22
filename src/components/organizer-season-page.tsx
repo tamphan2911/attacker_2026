@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { getOrganizerSeasonHref } from "@/components/organizer-page";
+import { season2026Sources } from "@/data/season-2026";
 import { useSiteState } from "@/components/providers/site-state-provider";
 import { SectionHeading, StatusPill, Surface } from "@/components/site-ui";
 import { pickText } from "@/lib/site";
@@ -87,6 +88,7 @@ export function OrganizerSeasonRoute({ year }: { year: string }) {
   const story = seasonStories.find((item) => item.year === decodedYear);
   const relatedStories = seasonStories
     .filter((item) => item.year !== decodedYear)
+    .sort((a, b) => b.year.localeCompare(a.year))
     .slice(0, 3);
 
   if (!hasHydrated && !story) {
@@ -175,7 +177,7 @@ function SeasonDetailContent({
   const [isPhotoLightboxOpen, setIsPhotoLightboxOpen] = useState(false);
   const safeActivePhotoIndex = activePhotoIndex % photoSlides.length;
   const activePhoto = photoSlides[safeActivePhotoIndex] ?? photoSlides[0];
-  const shouldShowTeamMembers = story.year !== "2019";
+  const shouldShowTeamMembers = story.year !== "2019" && story.year !== "2026";
   const shiftPhoto = (direction: number) => {
     setActivePhotoIndex(
       (current) =>
@@ -390,10 +392,12 @@ function SeasonDetailContent({
                               <Lightbulb className="h-4 w-4" />
                             </span>
                             <div>
-                              <p className="theme-heading text-lg font-semibold theme-text-strong">
-                                {pickText(locale, team.projectName)}
-                              </p>
-                              <p className="mt-2 text-sm leading-7 theme-text-body">
+                              {pickText(locale, team.projectName) ? (
+                                <p className="theme-heading text-lg font-semibold theme-text-strong">
+                                  {pickText(locale, team.projectName)}
+                                </p>
+                              ) : null}
+                              <p className="text-sm leading-7 theme-text-body [&:not(:first-child)]:mt-2">
                                 {pickText(locale, team.projectDescription)}
                               </p>
                             </div>
@@ -430,8 +434,8 @@ function SeasonDetailContent({
                 ) : (
                   <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-5 py-5 text-sm theme-text-muted">
                     {locale === "en"
-                      ? "Top team records are ready to be added from the admin season editor."
-                      : "Hồ sơ đội top đầu đã sẵn sàng để cập nhật trong trang quản trị mùa thi."}
+                      ? "No team profiles have been published for this season."
+                      : "Mùa thi này chưa có thông tin đội thi được công bố."}
                   </div>
                 )}
               </div>
@@ -521,6 +525,19 @@ function SeasonDetailContent({
                 </div>
               </div>
             </div>
+            {story.year === "2026" ? (
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm theme-text-muted">
+                <a className="underline underline-offset-4" href={season2026Sources.uel}>
+                  {locale === "en" ? "Results and photos by UEL" : "Kết quả và hình ảnh từ UEL"}
+                </a>
+                <a className="underline underline-offset-4" href={season2026Sources.projects}>
+                  Giáo dục và Thời đại
+                </a>
+                <a className="underline underline-offset-4" href={season2026Sources.shelfCash}>
+                  Tuổi Trẻ
+                </a>
+              </div>
+            ) : null}
           </div>
         </Surface>
 

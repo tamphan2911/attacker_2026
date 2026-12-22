@@ -1,6 +1,6 @@
-# Attacker 2026
+# Attacker 2027
 
-Attacker 2026 is a Next.js frontend prototype for a student fintech competition. This repository now also includes the first backend foundation for authentication, teams, Round 1 submissions, CMS storage, and admin-facing data models.
+Attacker is a student fintech competition. This Next.js app manages accounts, teams, rounds, submissions, judging, public content and previous seasons.
 
 ## Stack
 
@@ -152,7 +152,9 @@ Use these service commands:
 - Build command: `npm run build`
 - Start command: `npm run start:railway`
 
-The Railway start script now does this safely:
+For the 2027 launch, follow the [offline backup](scripts/season-archive/README.md) and [season rollover](scripts/season-reset/README.md) procedures before bringing up the app. Steps 3–5 below require a non-production environment and `ALLOW_DEMO_BOOTSTRAP=true`. Never enable demo data in production.
+
+The Railway start script:
 
 1. creates persistent folders inside `APP_STORAGE_ROOT`
 2. runs `prisma migrate deploy` against Postgres

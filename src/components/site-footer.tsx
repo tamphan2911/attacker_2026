@@ -53,7 +53,7 @@ export function SiteFooter() {
   const { locale, pageContent } = useSiteState();
   const footer = pageContent.footer;
   const contact = pageContent.contact;
-  const footerNavItems = navItems.filter((item) => item.href !== "/organizer");
+  const footerNavItems = navItems;
 
   return (
     <footer className="theme-footer mt-24 border-t">

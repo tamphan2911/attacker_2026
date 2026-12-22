@@ -77,7 +77,7 @@ export function CompetitionPage() {
     const titleText = `${item.title.en} ${item.title.vi}`.toLowerCase();
 
     return !(
-      titleText.includes("2026") &&
+      /\b20\d{2}\b/.test(titleText) &&
       (titleText.includes("momentum") || titleText.includes("động lực") || titleText.includes("dong luc"))
     );
   });

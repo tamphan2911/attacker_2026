@@ -132,11 +132,30 @@ function startNextServer() {
 }
 
 async function main() {
+  // The 2026 database uses this same schema. Do not serve it as the 2027 season
+  // or run migrations against it while the private backup is still in progress.
+  if (process.env.RAILWAY_ENVIRONMENT_NAME === "production") {
+    assertPostgresDatabaseUrl();
+    const prisma = new PrismaClient();
+    try {
+      const receipt = await prisma.cmsEntry.findUnique({
+        where: { scope: "season-rollover-2027" },
+      });
+      if (!receipt || !JSON.parse(receipt.payload).volumeCheckedAt) {
+        throw new Error("Finish the 2026 archive, reset and storage checks before opening the 2027 application.");
+      }
+    } finally {
+      await prisma.$disconnect();
+    }
+  }
   await preparePersistentDirectories();
   runPrismaMigrations();
-  await maybeMigrateSqliteToPostgres();
-  await maybeSeedDatabase();
-  await maybeEnsurePreparationTestData();
+  // Old Railway variables can survive an archived deployment. Never repopulate production.
+  if (process.env.RAILWAY_ENVIRONMENT_NAME !== "production" && process.env.ALLOW_DEMO_BOOTSTRAP === "true") {
+    await maybeMigrateSqliteToPostgres();
+    await maybeSeedDatabase();
+    await maybeEnsurePreparationTestData();
+  }
   startNextServer();
 }
 

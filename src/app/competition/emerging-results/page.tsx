@@ -4,7 +4,7 @@ import { EmergingResultsPage } from "@/components/emerging-results-page";
 
 export const metadata: Metadata = {
   title: "Emerging results",
-  description: "The 10 Emerging award teams for Attacker 2026.",
+  description: "The 10 Emerging award teams for Attacker 2027.",
 };
 
 export default function Page() {

@@ -939,7 +939,7 @@ export function AdminRound2ScoresManager() {
             type="button"
             onClick={() =>
               exportRowsToWorkbook(
-                "attacker-2026-round2-scores.xlsx",
+                "attacker-2027-round2-scores.xlsx",
                 "Round 2 scores",
                 exportRows,
               )

@@ -1232,7 +1232,7 @@ export function AdminRound1Manager() {
             <button
               type="button"
               onClick={() =>
-                exportRowsToWorkbook("attacker-2026-round1-banks.xlsx", "Round1Banks", bankExportRows)
+                exportRowsToWorkbook("attacker-2027-round1-banks.xlsx", "Round1Banks", bankExportRows)
               }
               className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
             >
@@ -1697,7 +1697,7 @@ export function AdminRound1ScoresManager() {
               type="button"
               onClick={() =>
                 exportRowsToWorkbook(
-                  "attacker-2026-round1-individual-scores.xlsx",
+                  "attacker-2027-round1-individual-scores.xlsx",
                   "Round1IndividualScores",
                   individualExportRows,
                 )
@@ -1950,7 +1950,7 @@ export function AdminRound1ScoresManager() {
               type="button"
               onClick={() =>
                 exportRowsToWorkbook(
-                  "attacker-2026-round1-team-scores.xlsx",
+                  "attacker-2027-round1-team-scores.xlsx",
                   "Round1TeamScores",
                   teamExportRows,
                 )
@@ -2491,7 +2491,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
           <button
             type="button"
             onClick={() =>
-              exportRowsToWorkbook("attacker-2026-round1-bank-detail.xlsx", "Round1Bank", bankExportRows)
+              exportRowsToWorkbook("attacker-2027-round1-bank-detail.xlsx", "Round1Bank", bankExportRows)
             }
             className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
@@ -2982,7 +2982,7 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
             type="button"
             onClick={() =>
               exportRowsToWorkbook(
-                `attacker-2026-round1-${group.team.tag.toLowerCase()}-detail.xlsx`,
+                `attacker-2027-round1-${group.team.tag.toLowerCase()}-detail.xlsx`,
                 "Round1TeamDetail",
                 detailExportRows,
               )

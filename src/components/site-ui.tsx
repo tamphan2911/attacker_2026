@@ -47,14 +47,14 @@ export function BrandMarkInner({
                   </span>
                 </p>
                 <span className="inline-flex items-center rounded-full border border-sky-500/18 bg-[linear-gradient(135deg,#1772d0,#0ea5e9)] px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white shadow-[0_10px_24px_rgba(23,114,208,0.22)] dark:border-sky-200/18 dark:bg-[linear-gradient(135deg,#38bdf8,#2563eb)] dark:shadow-[0_10px_26px_rgba(56,189,248,0.18)]">
-                  2026
+                  2027
                 </span>
               </div>
             </div>
           ) : (
             <div>
               <p className="theme-eyebrow text-[0.72rem] font-semibold uppercase tracking-[0.34em]">
-                Attacker 2026
+                Attacker 2027
               </p>
               <p className="theme-heading text-sm theme-text-soft">student fintech challenge</p>
             </div>

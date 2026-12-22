@@ -7,7 +7,7 @@ import { readConstructionGateState } from "@/server/construction-gate";
 
 export const metadata: Metadata = {
   title: "Authentication",
-  description: "Frontend-ready sign in and registration experience for Attacker 2026.",
+  description: "Sign in or create an account for Attacker 2027.",
 };
 
 export default async function Page() {

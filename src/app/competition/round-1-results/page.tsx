@@ -4,7 +4,7 @@ import { Round1QualifiedTeamsPage } from "@/components/round1-qualified-teams-pa
 
 export const metadata: Metadata = {
   title: "Round 1 results",
-  description: "Teams qualified for Round 2 of Attacker 2026.",
+  description: "Teams qualified for Round 2 of Attacker 2027.",
 };
 
 export default function Page() {

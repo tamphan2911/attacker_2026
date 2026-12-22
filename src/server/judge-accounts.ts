@@ -1,21 +1,13 @@
 import { UserRole } from "@prisma/client";
-import { hash } from "bcryptjs";
 
 import { prisma } from "@/lib/db";
 import { buildJudgeEmail, getJudgeAccountOrganization, readStoredJudges } from "@/server/admin-service";
-import { DEFAULT_JUDGE_PASSWORD, getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
+import { getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
 
-export { getDefaultJudgePassword, getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
-
-let cachedJudgePasswordHash: string | null = null;
+export { getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
 
 export async function syncJudgeAccounts() {
   const judges = await readStoredJudges();
-  if (!cachedJudgePasswordHash) {
-    cachedJudgePasswordHash = await hash(DEFAULT_JUDGE_PASSWORD, 12);
-  }
-  const judgePasswordHash = cachedJudgePasswordHash;
-
   let createdCount = 0;
   let updatedCount = 0;
 
@@ -43,7 +35,6 @@ export async function syncJudgeAccounts() {
       },
       select: {
         id: true,
-        passwordHash: true,
       },
     });
 
@@ -69,7 +60,6 @@ export async function syncJudgeAccounts() {
         where: { id: existingJudge.id },
         data: {
           ...baseData,
-          passwordHash: existingJudge.passwordHash || judgePasswordHash,
         },
       });
       updatedCount += 1;
@@ -79,7 +69,7 @@ export async function syncJudgeAccounts() {
     await prisma.user.create({
       data: {
         ...baseData,
-        passwordHash: judgePasswordHash,
+        passwordHash: null,
       },
     });
     createdCount += 1;

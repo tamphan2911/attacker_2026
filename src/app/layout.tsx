@@ -24,18 +24,18 @@ const monoFont = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://attacker-2026.local"),
+  metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3000"),
   title: {
-    default: "Attacker 2026",
-    template: "%s | Attacker 2026",
+    default: "Attacker 2027",
+    template: "%s | Attacker 2027",
   },
   description:
-    "Frontend-first bilingual concept for the Attacker 2026 student fintech competition.",
+    "Explore Attacker 2027, Vietnam’s student fintech challenge. Find teammates, review the rules and follow the competition schedule.",
   openGraph: {
-    title: "Attacker 2026",
+    title: "Attacker 2027",
     description:
-      "Responsive, bilingual, modern fintech competition website concept for students and organizers.",
-    siteName: "Attacker 2026",
+      "Build a fintech project with your team and present it to a panel of industry judges.",
+    siteName: "Attacker 2027",
     type: "website",
   },
 };
@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="vi"
       className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <body className="min-h-full">

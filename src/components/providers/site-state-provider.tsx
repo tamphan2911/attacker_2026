@@ -19,16 +19,8 @@ import {
   defaultPageContent,
   mergePageContentWithDefaults,
   judgeProfiles as seedJudgeProfiles,
-  mockInvitations,
-  mockLeadershipTransferRequests,
-  mockRound1TeamLockRequests,
-  newsPosts as seedNewsPosts,
-  round1IndividualSubmissions as seedRound1Submissions,
   sponsorProfiles as seedSponsorProfiles,
   timelineItems as seedTimelineItems,
-  mockSubmissions,
-  mockTeams,
-  mockUsers,
 } from "@/data/site-content";
 import {
   getPendingInvitesForTeam,
@@ -53,12 +45,8 @@ import {
 import {
   getRound1PairingValidationIssue,
   getRound1PairingValidationMessage,
-  ROUND1_DURATION_MINUTES,
-  ROUND1_ESSAY_TOTAL,
-  ROUND1_ESSAY_WORD_LIMIT,
-  ROUND1_OBJECTIVE_TOTAL,
 } from "@/lib/round1";
-import { deriveRound1TopicsFromBanks, normalizeRound1Topics } from "@/lib/round1-topics";
+import { normalizeRound1Topics } from "@/lib/round1-topics";
 import type {
   AppSnapshot,
   CompetitionStage,
@@ -82,7 +70,7 @@ import type {
 } from "@/types/site";
 
 const LEGACY_STORAGE_KEY = "attacker-2026-site-state-v18";
-const PREFERENCES_STORAGE_KEY = "attacker-2026-client-preferences-v1";
+const PREFERENCES_STORAGE_KEY = "attacker-2027-client-preferences-v1";
 
 interface ClientPreferencesSnapshot {
   locale?: Locale;
@@ -106,51 +94,6 @@ const GUEST_USER: UserProfile = {
   avatarTone: "from-sky-500 via-cyan-400 to-emerald-400",
   providers: [],
 };
-
-const seedRound1TestBanks: Round1TestBank[] = [
-  {
-    id: "bank-2026-official-a",
-    bankType: "objective",
-    title: {
-      en: "Multiple choice test bank",
-      vi: "Ngân hàng đề trắc nghiệm",
-    },
-    description: {
-      en: "Public metadata for the Round 1 multiple-choice bank.",
-      vi: "Thông tin công khai của ngân hàng đề trắc nghiệm Vòng 1.",
-    },
-    status: "active",
-    questionPoolSize: 0,
-    questionsPerAttempt: ROUND1_OBJECTIVE_TOTAL,
-    shuffleQuestions: true,
-    shuffleOptions: true,
-    durationMinutes: ROUND1_DURATION_MINUTES,
-    publishedAt: "2026-05-02T00:00:00.000Z",
-    questions: [],
-  },
-  {
-    id: "bank-2026-essay-a",
-    bankType: "essay",
-    title: {
-      en: "Essay test bank",
-      vi: "Ngân hàng đề tự luận",
-    },
-    description: {
-      en: "Public metadata for the Round 1 essay bank.",
-      vi: "Thông tin công khai của ngân hàng đề tự luận Vòng 1.",
-    },
-    status: "active",
-    questionPoolSize: 0,
-    questionsPerAttempt: ROUND1_ESSAY_TOTAL,
-    shuffleQuestions: true,
-    shuffleOptions: false,
-    durationMinutes: ROUND1_DURATION_MINUTES,
-    wordLimit: ROUND1_ESSAY_WORD_LIMIT,
-    fixedEssayPrompt: { en: "", vi: "" },
-    publishedAt: "2026-05-02T00:00:00.000Z",
-    questions: [],
-  },
-];
 
 function normalizeUserProfile(user: UserProfile): UserProfile {
   return {
@@ -372,9 +315,9 @@ function readClientPreferences(): ClientPreferencesSnapshot {
       return {};
     }
 
-    const preferences = normalizeClientPreferences(JSON.parse(rawLegacySnapshot));
+    const { locale, theme } = normalizeClientPreferences(JSON.parse(rawLegacySnapshot));
     removeLocalStorageItem(LEGACY_STORAGE_KEY);
-    return preferences;
+    return { locale, theme };
   } catch {
     removeLocalStorageItem(PREFERENCES_STORAGE_KEY);
     removeLocalStorageItem(LEGACY_STORAGE_KEY);
@@ -387,16 +330,16 @@ function createInitialSnapshot(): AppSnapshot {
     locale: "vi",
     theme: "light",
     activeUserId: "",
-    users: mockUsers,
-    teams: mockTeams,
-    invitations: mockInvitations,
-    leadershipTransferRequests: mockLeadershipTransferRequests,
-    teamLockRequests: mockRound1TeamLockRequests,
-    submissions: mockSubmissions,
-    round1TestBanks: seedRound1TestBanks,
-    round1Topics: deriveRound1TopicsFromBanks(seedRound1TestBanks),
-    round1Submissions: seedRound1Submissions,
-    newsPosts: seedNewsPosts,
+    users: [],
+    teams: [],
+    invitations: [],
+    leadershipTransferRequests: [],
+    teamLockRequests: [],
+    submissions: [],
+    round1TestBanks: [],
+    round1Topics: [],
+    round1Submissions: [],
+    newsPosts: [],
     sponsors: seedSponsorProfiles,
     judges: seedJudgeProfiles,
     timelineItems: seedTimelineItems,
@@ -415,22 +358,22 @@ export function SiteStateProvider({
   const [locale, setLocaleState] = useState<Locale>("vi");
   const [theme, setThemeState] = useState<Theme>("light");
   const [activeUserId, setActiveUserIdState] = useState("");
-  const [users, setUsers] = useState<UserProfile[]>(mockUsers);
-  const [teams, setTeams] = useState<TeamProfile[]>(mockTeams);
-  const [invitations, setInvitations] = useState<TeamInvitation[]>(mockInvitations);
+  const [users, setUsers] = useState<UserProfile[]>([]);
+  const [teams, setTeams] = useState<TeamProfile[]>([]);
+  const [invitations, setInvitations] = useState<TeamInvitation[]>([]);
   const [leadershipTransferRequests, setLeadershipTransferRequests] =
-    useState<LeadershipTransferRequest[]>(mockLeadershipTransferRequests);
+    useState<LeadershipTransferRequest[]>([]);
   const [teamLockRequests, setTeamLockRequests] =
-    useState<Round1TeamLockRequest[]>(mockRound1TeamLockRequests);
-  const [submissions, setSubmissions] = useState<TeamSubmission[]>(mockSubmissions);
+    useState<Round1TeamLockRequest[]>([]);
+  const [submissions, setSubmissions] = useState<TeamSubmission[]>([]);
   const [round1TestBanks, setRound1TestBanks] = useState<Round1TestBank[]>(
-    () => initialSiteData?.round1TestBanks ?? seedRound1TestBanks,
+    () => initialSiteData?.round1TestBanks ?? [],
   );
   const [round1Topics, setRound1Topics] = useState<string[]>(
-    () => normalizeRound1Topics(initialSiteData?.round1Topics ?? deriveRound1TopicsFromBanks(seedRound1TestBanks)),
+    () => normalizeRound1Topics(initialSiteData?.round1Topics ?? []),
   );
-  const [round1Submissions, setRound1Submissions] = useState<Round1Submission[]>(seedRound1Submissions);
-  const [newsPosts, setNewsPosts] = useState<NewsPost[]>(() => initialSiteData?.newsPosts ?? seedNewsPosts);
+  const [round1Submissions, setRound1Submissions] = useState<Round1Submission[]>([]);
+  const [newsPosts, setNewsPosts] = useState<NewsPost[]>(() => initialSiteData?.newsPosts ?? []);
   const [sponsors, setSponsors] = useState<SponsorProfile[]>(
     () => normalizeSponsorProfiles(initialSiteData?.sponsors ?? seedSponsorProfiles),
   );
@@ -463,6 +406,10 @@ export function SiteStateProvider({
 
     return () => window.clearTimeout(timeoutId);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const persistPreferences = useEffectEvent((snapshot: ClientPreferencesSnapshot) => {
     try {
@@ -594,6 +541,13 @@ export function SiteStateProvider({
     if (!isAuthenticated) {
       const timeoutId = window.setTimeout(() => {
         setActiveUserIdState("");
+        setUsers([]);
+        setTeams([]);
+        setInvitations([]);
+        setLeadershipTransferRequests([]);
+        setTeamLockRequests([]);
+        setSubmissions([]);
+        setRound1Submissions([]);
       }, 0);
 
       return () => window.clearTimeout(timeoutId);

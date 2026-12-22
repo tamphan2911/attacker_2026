@@ -4,7 +4,7 @@ import { ProfileEditPage } from "@/components/profile-page";
 
 export const metadata: Metadata = {
   title: "Edit Profile",
-  description: "Update the current account profile for the Attacker 2026 platform.",
+  description: "Update the current account profile for the Attacker 2027 platform.",
 };
 
 export default function Page() {

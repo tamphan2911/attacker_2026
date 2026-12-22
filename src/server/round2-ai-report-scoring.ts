@@ -64,7 +64,7 @@ const ROUND2_AI_JUDGE_PERSPECTIVES = [
 ] as const;
 
 const ROUND2_REPORT_TEMPLATE_GUIDE = `
-Báo cáo Vòng 2 thường theo mẫu Attacker 2026 với các phần:
+Báo cáo Vòng 2 thường theo mẫu Attacker 2027 với các phần:
 1. Thông tin cơ bản: tên dự án, đội thi, liên hệ, tổ chức, thành viên, lĩnh vực.
 2. Hiện trạng dự án: ý tưởng, prototype, MVP, pilot hoặc đã triển khai.
 3. Mô tả ý tưởng: mô hình kinh doanh, vấn đề, đối tượng chịu ảnh hưởng, cách giải pháp hoạt động và ý nghĩa xã hội/tài chính.
@@ -390,7 +390,7 @@ async function scoreReportWithOpenAi({
         {
           role: "system",
           content: [
-            "Bạn là trợ lý chấm báo cáo Vòng 2 cho cuộc thi Attacker 2026.",
+            "Bạn là trợ lý chấm báo cáo Vòng 2 cho cuộc thi Attacker 2027.",
             `Bạn đang đóng vai ${judgePerspective.label}. ${judgePerspective.focus}`,
             "Hãy đọc file PDF báo cáo, chấm theo rubric được cung cấp, và trả về JSON đúng schema.",
             `Góc nhìn bắt buộc của nhận xét: ${judgePerspective.commentGuide}`,

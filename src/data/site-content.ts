@@ -1,3 +1,4 @@
+import { season2026Archive, season2026Gallery, season2026Story } from "@/data/season-2026";
 import type {
   CompetitionRoundWindow,
   EditableOrganizerSeasonArchive,
@@ -389,152 +390,12 @@ function createOrganizerSeasonArchives(): EditableOrganizerSeasonArchive[] {
       ],
       photoSlides: createSeasonArchiveSlides("2025", "/theme-hero-1.jpg"),
     },
-    {
-      year: "2026",
-      overviewTitle: {
-        en: "The new season page is ready to become the live archive once 2026 results are confirmed.",
-        vi: "Trang mùa 2026 đã sẵn sàng trở thành hồ sơ lưu trữ khi kết quả chính thức được xác nhận.",
-      },
-      overview: [
-        {
-          en: "The 2026 season is structured around an individual qualifier, a team report round, and a final presentation stage designed for stronger judge feedback.",
-          vi: "Mùa 2026 được cấu trúc quanh bài thi cá nhân, vòng báo cáo nhóm và phần trình bày chung kết nhằm tạo phản biện mạnh hơn từ giám khảo.",
-        },
-        {
-          en: "The finalist records below can be updated from the admin season editor when official team names, universities, projects, and photos are confirmed.",
-          vi: "Các hồ sơ chung kết bên dưới có thể được cập nhật trong trang quản trị mùa thi khi BTC xác nhận tên đội, trường, dự án và hình ảnh chính thức.",
-        },
-      ],
-      stats: [
-        { value: "03", label: { en: "rounds", vi: "Vòng thi" } },
-        { value: "50", label: { en: "teams to Round 2", vi: "Đội vào Vòng 2" } },
-        { value: "05", label: { en: "top teams", vi: "Đội top 5" } },
-        { value: "65M", label: { en: "cash reward", vi: "Hiện kim" } },
-      ],
-      topTeams: [
-        createSeasonArchiveTeam({
-          rankEn: "1st place",
-          rankVi: "Hạng 1",
-          name: "Champion profile",
-          projectNameEn: "Official champion project",
-          projectNameVi: "Dự án quán quân chính thức",
-          projectDescriptionEn:
-            "This card is prepared for the winning team profile after the final presentation event.",
-          projectDescriptionVi:
-            "Thẻ này được chuẩn bị cho hồ sơ đội chiến thắng sau sự kiện trình bày chung kết.",
-          university: "Organizer archive",
-          memberOffset: 0,
-        }),
-        createSeasonArchiveTeam({
-          rankEn: "2nd place",
-          rankVi: "Hạng 2",
-          name: "Runner-up profile",
-          projectNameEn: "Official runner-up project",
-          projectNameVi: "Dự án á quân chính thức",
-          projectDescriptionEn:
-            "This finalist profile can be replaced with the official second-place team data.",
-          projectDescriptionVi:
-            "Hồ sơ chung kết này có thể được thay bằng dữ liệu chính thức của đội hạng 2.",
-          university: "Organizer archive",
-          memberOffset: 2,
-        }),
-        createSeasonArchiveTeam({
-          rankEn: "3rd place",
-          rankVi: "Hạng 3",
-          name: "Third-place profile",
-          projectNameEn: "Official third-place project",
-          projectNameVi: "Dự án quý quân chính thức",
-          projectDescriptionEn:
-            "This finalist profile can be updated after final scoring is confirmed.",
-          projectDescriptionVi:
-            "Hồ sơ chung kết này có thể được cập nhật sau khi điểm chung kết được xác nhận.",
-          university: "Organizer archive",
-          memberOffset: 4,
-        }),
-        createSeasonArchiveTeam({
-          rankEn: "Finalist",
-          rankVi: "Đồng hạng 4",
-          name: "Finalist profile",
-          projectNameEn: "Official finalist project",
-          projectNameVi: "Dự án chung kết chính thức",
-          projectDescriptionEn:
-            "Prepared for one of the two remaining finalist teams in the top 5.",
-          projectDescriptionVi:
-            "Chuẩn bị cho một trong hai đội chung kết còn lại trong top 5.",
-          university: "Organizer archive",
-          memberOffset: 6,
-        }),
-        createSeasonArchiveTeam({
-          rankEn: "Finalist",
-          rankVi: "Đồng hạng 4",
-          name: "Finalist profile",
-          projectNameEn: "Official finalist project",
-          projectNameVi: "Dự án chung kết chính thức",
-          projectDescriptionEn:
-            "Prepared for the other remaining finalist team in the top 5.",
-          projectDescriptionVi:
-            "Chuẩn bị cho đội chung kết còn lại trong top 5.",
-          university: "Organizer archive",
-          memberOffset: 8,
-        }),
-      ],
-      photoSlides: createSeasonArchiveSlides("2026", "/theme-feature-2.jpg"),
-    },
+    season2026Archive,
   ];
 }
 
-const homepageTestimonialsSeed: TestimonialItem[] = [
-  {
-    id: "voice-nguyen-duc-phu",
-    name: "Nguyễn Đức Phú",
-    competitionRole: {
-      en: "Attacker 2025 finalist · Team lead",
-      vi: "Chung kết Attacker 2025 · Đội trưởng",
-    },
-    university: "Trường Đại học Kinh tế - Luật",
-    currentEmployment: {
-      en: "Equity research intern · Mirae Asset Vietnam",
-      vi: "Thực tập sinh phân tích cổ phiếu · Mirae Asset Việt Nam",
-    },
-    avatarImageSrc: "/testimonials/nguyen-duc-phu.svg",
-    quote: {
-      en: "The strongest value came from how close the challenge felt to real market decisions and investor feedback.",
-      vi: "Giá trị lớn nhất là cảm giác đề bài rất gần với quyết định thị trường thực tế và cách nhà đầu tư phản biện.",
-    },
-  },
-  {
-    id: "voice-tran-thi-nhan",
-    name: "Trần Thị Nhàn",
-    competitionRole: {
-      en: "Attacker 2025 champion · Strategy lead",
-      vi: "Quán quân Attacker 2025 · Trưởng nhóm chiến lược",
-    },
-    university: "Trường Đại học Ngân hàng TP. Hồ Chí Minh",
-    currentEmployment: {
-      en: "Risk management analyst · Techcombank",
-      vi: "Chuyên viên quản trị rủi ro · Techcombank",
-    },
-    avatarImageSrc: "/testimonials/tran-thi-nhan.svg",
-    quote: {
-      en: "Attacker created the right mix of academic depth, team execution, and business relevance for students who want to build in finance.",
-      vi: "Attacker tạo ra sự cân bằng rất đúng giữa chiều sâu học thuật, năng lực triển khai đội nhóm và tính thực tiễn cho sinh viên muốn đi theo tài chính.",
-    },
-  },
-  {
-    id: "voice-pham-nguyen-khanh-huy",
-    name: "Phạm Nguyễn Khánh Huy",
-    competitionRole: {
-      en: "Attacker 2025 Emerging Team · Product lead",
-      vi: "Đội ươm mầm Attacker 2025 · Trưởng nhóm sản phẩm",
-    },
-    university: "Đại học Kinh tế TP. Hồ Chí Minh",
-    avatarImageSrc: "/testimonials/pham-nguyen-khanh-huy.svg",
-    quote: {
-      en: "Even more than the ranking, the competition pushed us to think in product, data, and presentation terms at the same time.",
-      vi: "Quan trọng hơn cả thứ hạng là cuộc thi buộc đội phải trưởng thành đồng thời về sản phẩm, dữ liệu và khả năng trình bày.",
-    },
-  },
-];
+// Show only testimonials published by the organizers through the CMS.
+export const testimonialItems: TestimonialItem[] = [];
 
 export const contactInfo = {
   email: "attacker@uel.edu.vn",
@@ -608,29 +469,30 @@ export const contactDeskContacts = [
   },
 ] as const;
 
+// Provisional schedule based on the 2026 competition. Organizers can edit dates in Admin → Timeline.
 const round1Window = {
-  startDate: "2026-05-16",
-  endDate: "2026-05-17",
+  startDate: "2027-07-01",
+  endDate: "2027-07-15",
 };
 
 const round2Window = {
-  startDate: "2026-05-25",
-  endDate: "2026-06-08",
+  startDate: "2027-07-20",
+  endDate: "2027-08-20",
 };
 
 const round3Window = {
-  startDate: "2026-06-21",
-  endDate: "2026-07-04",
+  startDate: "2027-08-25",
+  endDate: "2027-09-29",
 };
 
 const round3FinalReportWindow = {
-  startDate: "2026-06-21",
-  endDate: "2026-06-28",
+  startDate: round3Window.startDate,
+  endDate: "2027-09-06",
 };
 
 const round3PresentationWindow = {
-  startDate: "2026-07-04",
-  endDate: "2026-07-04",
+  startDate: round3Window.endDate,
+  endDate: round3Window.endDate,
 };
 
 export const competitionRoundWindows: CompetitionRoundWindow[] = [
@@ -663,12 +525,12 @@ export const navItems: NavItem[] = [
 
 export const heroCopy = {
   eyebrow: {
-    en: "Student fintech competition 2026",
-    vi: "Cuộc thi fintech sinh viên 2026",
+    en: "Student fintech competition 2027",
+    vi: "Cuộc thi fintech sinh viên 2027",
   },
   title: {
-    en: "Attacker 2026 is a sharper, faster stage for student builders in finance.",
-    vi: "Attacker 2026 là một sân chơi sắc nét hơn, nhanh hơn dành cho sinh viên kiến tạo trong lĩnh vực tài chính.",
+    en: "Attacker 2027 is a sharper, faster stage for student builders in finance.",
+    vi: "Attacker 2027 là một sân chơi sắc nét hơn, nhanh hơn dành cho sinh viên kiến tạo trong lĩnh vực tài chính.",
   },
   description: {
     en: "A bilingual competition platform for algorithmic thinking, product strategy, and venture-ready execution. Built for modern students, mentors, and organizers.",
@@ -695,12 +557,12 @@ export const heroCopy = {
 
 export const defaultPageContent: SitePageContent = {
   siteHeader: {
-    brandLogoImage: "/header-brand-demo.jpg",
-    brandLogoLightImage: "/header-brand-demo.jpg",
-    brandLogoDarkImage: "/header-brand-demo.jpg",
+    brandLogoImage: "/attacker-2027.svg",
+    brandLogoLightImage: "/attacker-2027.svg",
+    brandLogoDarkImage: "/attacker-2027-white.svg",
     slogan: {
-      en: "ARE YOU INNOVATORS? WE'RE YOUR INVESTORS",
-      vi: "ARE YOU INNOVATORS? WE'RE YOUR INVESTORS",
+      en: "ARE YOU AN INNOVATOR? WE'RE YOUR INVESTORS",
+      vi: "ARE YOU AN INNOVATOR? WE'RE YOUR INVESTORS",
     },
     email: contactInfo.email,
     phone: contactInfo.phone,
@@ -708,15 +570,15 @@ export const defaultPageContent: SitePageContent = {
     facebookUrl: contactInfo.attackerFacebook,
   },
   footer: {
-    brandLogoImage: "/footer-brand-demo.jpg",
-    brandTitle: { en: "Attacker 2026", vi: "Attacker 2026" },
+    brandLogoImage: "/icon.png",
+    brandTitle: { en: "Attacker 2027", vi: "Attacker 2027" },
     brandSubtitle: {
       en: "student fintech challenge",
-      vi: "student fintech challenge",
+      vi: "cuộc thi Fintech sinh viên",
     },
     description: {
-      en: "Attacker 2026 is an annual academic fintech competition for university students, built to create an energetic and high-quality learning arena for students interested in fintech in Vietnam.",
-      vi: "Attacker 2026 là cuộc thi học thuật trong lĩnh vực Fintech dành cho sinh viên, được tổ chức thường niên, với mục tiêu tạo sân chơi học thuật năng động và chất lượng cho sinh viên yêu thích lĩnh vực Fintech tại Việt Nam.",
+      en: "Attacker 2027 invites students across Vietnam to develop fintech products and pitch them to industry experts.",
+      vi: "Attacker 2027 mời sinh viên trên cả nước phát triển sản phẩm Fintech và thuyết trình trước các chuyên gia trong ngành.",
     },
     ctaLabel: { en: "Explore the competition", vi: "Khám phá cuộc thi" },
     navigateHeading: { en: "Navigate", vi: "Điều hướng" },
@@ -741,28 +603,28 @@ export const defaultPageContent: SitePageContent = {
       },
       {
         label: { en: "Timeline", vi: "Thời gian" },
-        value: { en: "May-August 2026", vi: "Tháng 5 - tháng 8 năm 2026" },
+        value: { en: "June–September 2027 (provisional)", vi: "Tháng 6–9/2027 (dự kiến)" },
       },
     ],
     timelineLinkLabel: { en: "View full timeline", vi: "Xem lịch trình đầy đủ" },
-    copyright: { en: "(c) Attacker 2026 - Fintech Challenge", vi: "(c) Attacker 2026 - Fintech Challenge" },
+    copyright: { en: "© Attacker 2027", vi: "© Attacker 2027" },
   },
   home: {
     heroSlides: [
       {
         id: "signal",
-        image: "/theme-hero-1.jpg",
+        image: "/attacker-flight.png",
         eyebrow: {
-          en: "General overview",
-          vi: "Tổng quan cuộc thi",
+          en: "Attacker 2027",
+          vi: "Attacker 2027",
         },
         title: {
-          en: "National fintech challenge for student teams",
-          vi: "Sân chơi fintech toàn quốc dành cho đội thi sinh viên",
+          en: "National student fintech challenge",
+          vi: "Cuộc thi Fintech sinh viên toàn quốc",
         },
         description: {
-          en: "Attacker 2026 brings students into a three-round journey where finance, strategy, product thinking, and presentation all matter.",
-          vi: "Attacker 2026 đưa sinh viên vào hành trình ba vòng thi, nơi tư duy tài chính, chiến lược, sản phẩm và khả năng trình bày đều quan trọng.",
+          en: "Form a team of 3–5 students, build a fintech product and pitch it to industry experts.",
+          vi: "Lập đội 3–5 sinh viên, phát triển sản phẩm Fintech và thuyết trình trước các chuyên gia trong ngành.",
         },
         highlights: [
           { en: "Students nationwide", vi: "Sinh viên trên toàn quốc" },
@@ -770,12 +632,12 @@ export const defaultPageContent: SitePageContent = {
           { en: "Finance + product + data", vi: "Tài chính + sản phẩm + dữ liệu" },
         ],
         primaryCta: {
-          href: "/competition",
-          label: { en: "Competition overview", vi: "Tổng quan cuộc thi" },
+          href: "#challenge-format",
+          label: { en: "How it works", vi: "Thể thức thi" },
         },
         secondaryCta: {
-          href: "/competition#competition-journey",
-          label: { en: "About Attacker", vi: "Giới thiệu Attacker" },
+          href: "/organizer/seasons/2026",
+          label: { en: "2026 highlights", vi: "Dấu ấn 2026" },
         },
         cards: [
           {
@@ -808,53 +670,53 @@ export const defaultPageContent: SitePageContent = {
         id: "teams",
         image: "/theme-hero-2.jpg",
         eyebrow: {
-          en: "Rewards snapshot",
-          vi: "Tóm tắt giải thưởng",
+          en: "Provisional prizes",
+          vi: "Giải thưởng dự kiến",
         },
         title: {
-          en: "Top 5 finalist awards with sponsor-backed benefits",
-          vi: "Giải thưởng cho top 5 cùng các quyền lợi đồng hành từ nhà tài trợ",
+          en: "VND 65 million for five finalists",
+          vi: "65 triệu đồng dành cho 5 đội chung kết",
         },
         description: {
-          en: "The prize structure rewards the final ranking clearly, while sponsor gifts, scholarships, and other non-cash benefits expand the value beyond cash awards.",
-          vi: "Cấu trúc giải thưởng tách bạch theo thứ hạng chung kết, đồng thời quà tặng, học bổng và quyền lợi phi tiền mặt từ nhà tài trợ giúp giá trị cuộc thi vượt ra ngoài tiền thưởng.",
+          en: "The proposed prize pool follows last season’s awards, including VND 30 million for the winning team.",
+          vi: "Cơ cấu giải thưởng dự kiến giữ nguyên như mùa trước, trong đó đội quán quân nhận 30 triệu đồng.",
         },
         highlights: [
-          { en: "30M champion prize", vi: "30 triệu cho quán quân" },
-          { en: "Top 20 Emerging round qualifiers", vi: "Top 20 đội vào Vòng Đội Ươm mầm" },
-          { en: "Gifts and scholarships", vi: "Quà tặng và học bổng" },
+          { en: "VND 30 million first prize", vi: "Giải Nhất 30 triệu đồng" },
+          { en: "20 Emerging round qualifiers", vi: "20 đội vào bảng Ươm mầm" },
+          { en: "10 Emerging awards", vi: "10 giải Đội Ươm mầm" },
         ],
         primaryCta: {
-          href: "/competition",
-          label: { en: "View reward structure", vi: "Xem cơ cấu giải thưởng" },
+          href: "#prizes",
+          label: { en: "Explore prizes", vi: "Xem giải thưởng" },
         },
         secondaryCta: {
-          href: "/competition/sponsors",
-          label: { en: "Sponsor partners", vi: "Đối tác tài trợ" },
+          href: "/organizer/seasons/2026",
+          label: { en: "2026 winners", vi: "Các đội đoạt giải 2026" },
         },
         cards: [
           {
             label: { en: "Champion", vi: "Quán quân" },
             value: { en: "30,000,000 VND", vi: "30.000.000 VND" },
             note: {
-              en: "Followed by runner-up, third place, and two finalist teams sharing 4th place awards.",
-              vi: "Tiếp theo là á quân, hạng 3 và hai đội đồng hạng 4 ở vòng chung kết.",
+              en: "The other finalists receive second prize, third prize and two honourable mentions.",
+              vi: "Bốn đội còn lại nhận một giải Nhì, một giải Ba và hai giải Khuyến khích.",
             },
           },
           {
             label: { en: "Emerging Teams", vi: "Đội ươm mầm" },
             value: { en: "Next 20 teams", vi: "20 đội tiếp theo" },
             note: {
-              en: "Recognized after Round 2 with certificates and partner-side opportunities.",
-              vi: "Được ghi nhận sau Vòng 2 cùng giấy chứng nhận và các cơ hội từ đối tác.",
+              en: "Teams ranked 6th to 25th in Round 2 qualify for the Emerging round.",
+              vi: "Các đội xếp từ hạng 6 đến 25 ở Vòng 2 được vào bảng Ươm mầm.",
             },
           },
           {
-            label: { en: "Sponsor benefits", vi: "Quyền lợi tài trợ" },
-            value: { en: "Scholarships, gifts, access", vi: "Học bổng, quà tặng, cơ hội" },
+            label: { en: "Emerging awards", vi: "Giải Đội Ươm mầm" },
+            value: { en: "10 teams", vi: "10 đội" },
             note: {
-              en: "The reward pool can include non-cash benefits in addition to prize money.",
-              vi: "Quỹ giải thưởng có thể bao gồm quyền lợi phi tiền mặt bên cạnh tiền thưởng.",
+              en: "Judges review the revised reports separately from the finalists’ pitches.",
+              vi: "Ban Giám khảo chấm báo cáo cập nhật riêng với phần thi thuyết trình chung kết.",
             },
           },
         ],
@@ -867,17 +729,17 @@ export const defaultPageContent: SitePageContent = {
           vi: "Tổng quan lịch trình",
         },
         title: {
-          en: "From May registration to a July final-round defense",
-          vi: "Từ đăng ký trong tháng 5 đến bảo vệ chung kết vào tháng 7",
+          en: "From registration to the live final",
+          vi: "Từ đăng ký đến chung kết trực tiếp",
         },
         description: {
-          en: "Attacker 2026 runs through a compact season with clear handoff points between team formation, the Round 1 test, Round 2 report submission, and the final presentation day.",
-          vi: "Attacker 2026 diễn ra trong một mùa giải gọn gàng với các mốc chuyển tiếp rõ ràng giữa giai đoạn tạo đội, bài thi Vòng 1, nộp báo cáo Vòng 2 và ngày thuyết trình chung kết.",
+          en: "Plan your team’s next steps with the provisional Attacker 2027 schedule. Dates are based on the previous season and may change.",
+          vi: "Lên kế hoạch cùng đồng đội với lịch dự kiến của Attacker 2027. Các mốc thời gian dựa trên mùa trước và có thể thay đổi.",
         },
         highlights: [
-          { en: "May registration", vi: "Đăng ký tháng 5" },
+          { en: "June registration", vi: "Đăng ký tháng 6" },
           { en: "Round 1 qualifier", vi: "Vòng loại cá nhân" },
-          { en: "July final day", vi: "Chung kết tháng 7" },
+          { en: "September final", vi: "Chung kết tháng 9" },
         ],
         primaryCta: {
           href: "/competition/timeline",
@@ -889,7 +751,7 @@ export const defaultPageContent: SitePageContent = {
         },
         cards: [
           {
-            label: { en: "May 2026", vi: "Tháng 5/2026" },
+            label: { en: "June–July 2027", vi: "Tháng 6–7/2027" },
             value: { en: "Registration and Round 1", vi: "Đăng ký và Vòng 1" },
             note: {
               en: "Teams finalize roster first, then members take the individual qualifier.",
@@ -897,7 +759,7 @@ export const defaultPageContent: SitePageContent = {
             },
           },
           {
-            label: { en: "June 2026", vi: "Tháng 6/2026" },
+            label: { en: "July–August 2027", vi: "Tháng 7–8/2027" },
             value: { en: "Round 2 project reports", vi: "Báo cáo dự án Vòng 2" },
             note: {
               en: "Top 50 teams move forward to submit and defend their project direction on paper.",
@@ -905,7 +767,7 @@ export const defaultPageContent: SitePageContent = {
             },
           },
           {
-            label: { en: "July 2026", vi: "Tháng 7/2026" },
+            label: { en: "September 2027", vi: "Tháng 9/2027" },
             value: { en: "Live final presentation", vi: "Chung kết thuyết trình" },
             note: {
               en: "Top 5 teams present live, answer judges, and compete for the final ranking.",
@@ -915,43 +777,43 @@ export const defaultPageContent: SitePageContent = {
         ],
       },
     ],
-    testimonials: homepageTestimonialsSeed,
+    testimonials: testimonialItems,
     metrics: [
       {
         value: "03",
         label: { en: "competition rounds", vi: "vòng thi" },
         note: {
-          en: "Individual qualifier, report judging, and final defense",
-          vi: "Vòng loại cá nhân, chấm báo cáo và bảo vệ chung kết",
+          en: "Take the qualifier, submit a team report and pitch your project.",
+          vi: "Thi cá nhân, nộp báo cáo nhóm và thuyết trình dự án.",
         },
       },
       {
-        value: "3-5",
+        value: "3–5",
         label: { en: "members per team", vi: "thành viên mỗi đội" },
         note: {
-          en: "At least 3 members are required before Round 1 access",
-          vi: "Cần ít nhất 3 thành viên trước khi vào Vòng 1",
+          en: "Each member takes the first round individually.",
+          vi: "Mỗi thành viên làm bài thi Vòng 1 độc lập.",
         },
       },
       {
         value: "50",
-        label: { en: "teams to Round 2", vi: "đội vào Vòng 2" },
+        label: { en: "teams in Round 2", vi: "đội vào Vòng 2" },
         note: {
-          en: "Advanced by the highest average score from Round 1",
-          vi: "Đi tiếp theo điểm trung bình cao nhất của Vòng 1",
+          en: "Teams advance on their average score in Round 1.",
+          vi: "Các đội có điểm trung bình Vòng 1 cao nhất sẽ đi tiếp.",
         },
       },
       {
         value: "05",
         label: { en: "finalist teams", vi: "đội chung kết" },
         note: {
-          en: "Round 2 also qualifies the next 20 teams for the Emerging round",
-          vi: "Vòng 2 đồng thời ghi nhận 20 đội tiếp theo là Đội ươm mầm",
+          en: "Finalists present their products and answer the judges’ questions.",
+          vi: "Các đội giới thiệu sản phẩm và trả lời câu hỏi của Ban Giám khảo.",
         },
       },
     ],
     rewards: {
-      eyebrow: { en: "Rewards", vi: "Giải thưởng" },
+      eyebrow: { en: "Provisional · 2027", vi: "Dự kiến · 2027" },
       title: {
         en: "Prize structure",
         vi: "Cơ cấu giải thưởng",
@@ -990,27 +852,27 @@ export const defaultPageContent: SitePageContent = {
         },
       },
       {
-        rank: { en: "4th place", vi: "Hạng 4" },
-        title: { en: "Two finalist teams", vi: "Hai đội đồng hạng 4" },
-        amount: { en: "5,000,000 VND each team", vi: "5.000.000 VND mỗi đội" },
+        rank: { en: "Two awards", vi: "Hai giải" },
+        title: { en: "Honourable mention", vi: "Khuyến khích" },
+        amount: { en: "5,000,000 VND per team", vi: "5.000.000 VND mỗi đội" },
         note: {
-          en: "The remaining two finalists each receive the fourth-place award.",
-          vi: "Hai đội còn lại trong top 5 chung kết, mỗi đội nhận giải hạng 4.",
+          en: "One award for each of the other two finalists.",
+          vi: "Mỗi đội còn lại trong vòng chung kết nhận một giải.",
         },
       },
     ],
     emergingReward: {
-      eyebrow: { en: "Side recognition", vi: "Danh hiệu bổ sung" },
-      title: { en: "Emerging Teams", vi: "Đội ươm mầm" },
-      amount: { en: "Top 10 teams", vi: "Top 10 đội" },
+      eyebrow: { en: "Emerging round", vi: "Bảng Ươm mầm" },
+      title: { en: "Emerging Team awards", vi: "Giải Đội Ươm mầm" },
+      amount: { en: "10 teams", vi: "10 đội đoạt giải" },
       note: {
-        en: "Teams ranked immediately after the top 5 in Round 2 receive recognition, certificates, and sponsor-side opportunities.",
-        vi: "Các đội xếp ngay sau top 5 ở Vòng 2 nhận danh hiệu, giấy chứng nhận và các cơ hội đồng hành từ đối tác.",
+        en: "Teams ranked 6th to 25th in Round 2 can revise their reports. The ten highest scores in the Emerging round earn awards.",
+        vi: "Các đội xếp từ hạng 6 đến 25 ở Vòng 2 được chỉnh sửa và nộp lại báo cáo. Mười đội có điểm cao nhất bảng Ươm mầm sẽ nhận giải.",
       },
     },
     emergingRewardOpportunityNote: {
-      en: "Depending on partner availability at the final presentation event, standout teams may also receive gifts, scholarships, mentorship, recruitment, or investment opportunities from judges, sponsors, and invited guests.",
-      vi: "Tùy theo chương trình đồng hành tại ngày thuyết trình chung kết, các đội nổi bật có thể nhận thêm quà tặng, học bổng, mentoring, tuyển dụng hoặc cơ hội trao đổi đầu tư từ giám khảo, nhà tài trợ và khách mời.",
+      en: "The Emerging round has its own judging process. Its results do not affect the five finalists’ rankings.",
+      vi: "Bảng Ươm mầm được chấm riêng. Kết quả của bảng này không ảnh hưởng đến thứ hạng của 5 đội chung kết.",
     },
     competitionPath: {
       eyebrow: { en: "Additional opportunities", vi: "Quyền lợi mở rộng" },
@@ -1059,12 +921,12 @@ export const defaultPageContent: SitePageContent = {
     sponsors: {
       eyebrow: { en: "Sponsors", vi: "Nhà tài trợ" },
       title: {
-        en: "Supporters and ecosystem partners behind Attacker 2026.",
-        vi: "Những đơn vị đồng hành và đối tác hệ sinh thái phía sau Attacker 2026.",
+        en: "Supporters and ecosystem partners behind Attacker 2027.",
+        vi: "Những đơn vị đồng hành và đối tác hệ sinh thái phía sau Attacker 2027.",
       },
       description: {
-        en: "The homepage now gives sponsors their own visible sector, while the full detail lives in a dedicated competition sub-page.",
-        vi: "Trang chủ giờ đã có một sector riêng cho nhà tài trợ, trong khi thông tin đầy đủ nằm ở một sub-page riêng thuộc phần Cuộc thi.",
+        en: "Explore the organizations that support students throughout the competition.",
+        vi: "Tìm hiểu các đơn vị đồng hành cùng sinh viên trong suốt cuộc thi.",
       },
     },
     destinations: {
@@ -1096,12 +958,12 @@ export const defaultPageContent: SitePageContent = {
       vi: "Thông báo website",
     },
     title: {
-      en: "Attacker 2026 is coming soon",
-      vi: "Attacker 2026 sẽ sớm ra mắt",
+      en: "Attacker 2027 is coming soon",
+      vi: "Attacker 2027 sẽ sớm ra mắt",
     },
     description: {
-      en: "Website Attacker 2026 đang trong giai đoạn hoàn thiện. Cảm ơn bạn đã kiên nhẫn chờ đợi trong lúc Ban tổ chức chuẩn bị trải nghiệm tốt nhất cho mùa thi năm nay.",
-      vi: "Website Attacker 2026 đang trong giai đoạn hoàn thiện. Cảm ơn bạn đã kiên nhẫn chờ đợi trong lúc Ban tổ chức chuẩn bị trải nghiệm tốt nhất cho mùa thi năm nay.",
+      en: "We’re preparing the Attacker 2027 website. Thanks for your patience as we get ready for the new season.",
+      vi: "Website Attacker 2027 đang trong giai đoạn hoàn thiện. Cảm ơn bạn đã kiên nhẫn chờ đợi trong lúc Ban tổ chức chuẩn bị trải nghiệm tốt nhất cho mùa thi năm nay.",
     },
     waitPrefix: {
       en: "Vui lòng chờ đến thời điểm công bố chính thức:",
@@ -1148,8 +1010,8 @@ export const defaultPageContent: SitePageContent = {
         vi: "Cuộc thi ý tưởng Fintech dành cho sinh viên Việt Nam",
       },
       description: {
-        en: "Attacker 2026 starts with an individual qualifier built from 40 objective questions plus 2 essay questions, then moves the best teams into judge-scored project evaluation and a live final defense. Progression is determined by team results, not solo participation alone.",
-        vi: "Attacker 2026 bắt đầu bằng một bài vòng loại cá nhân gồm 40 câu hỏi trắc nghiệm và 2 câu tự luận, sau đó đưa các đội tốt nhất vào giai đoạn đánh giá dự án bởi giám khảo và vòng chung kết bảo vệ trực tiếp. Việc đi tiếp được quyết định bởi kết quả của đội, không chỉ bởi từng cá nhân riêng lẻ.",
+        en: "Attacker 2027 starts with an individual qualifier built from 40 objective questions plus 2 essay questions, then moves the best teams into judge-scored project evaluation and a live final defense. Progression is determined by team results, not solo participation alone.",
+        vi: "Attacker 2027 bắt đầu bằng một bài vòng loại cá nhân gồm 40 câu hỏi trắc nghiệm và 2 câu tự luận, sau đó đưa các đội tốt nhất vào giai đoạn đánh giá dự án bởi giám khảo và vòng chung kết bảo vệ trực tiếp. Việc đi tiếp được quyết định bởi kết quả của đội, không chỉ bởi từng cá nhân riêng lẻ.",
       },
     },
     legacyHeroImage: "/theme-hero-1.jpg",
@@ -1893,8 +1755,8 @@ export const defaultPageContent: SitePageContent = {
         vi: "Hội đồng giám khảo được trình bày bằng chuyên môn, không chỉ bằng danh xưng.",
       },
       description: {
-        en: "This page gives Attacker 2026 a stronger evaluation story by showing why each judge matters to fintech product, market, and execution quality.",
-        vi: "Trang này giúp Attacker 2026 có câu chuyện đánh giá rõ ràng hơn bằng cách cho thấy vì sao mỗi giám khảo quan trọng với sản phẩm fintech, thị trường và năng lực thực thi.",
+        en: "Meet the people who review projects and give teams feedback on their fintech ideas.",
+        vi: "Gặp gỡ các giám khảo đánh giá dự án và góp ý cho những ý tưởng Fintech của các đội thi.",
       },
     },
     panelSizeLabel: { en: "Panel size", vi: "Quy mô hội đồng" },
@@ -2010,12 +1872,12 @@ export const defaultPageContent: SitePageContent = {
     header: {
       eyebrow: { en: "Competition legacy", vi: "Hành trình cuộc thi" },
       title: {
-        en: "Attacker is a student fintech competition that has already grown through multiple seasons.",
-        vi: "Attacker là một cuộc thi fintech sinh viên đã đi qua nhiều mùa và tiếp tục lớn lên.",
+        en: "The story of Attacker",
+        vi: "Hành trình Attacker",
       },
       description: {
-        en: "This page now introduces the competition through its multi-season story, builder community, and stronger 2026 platform direction rather than internal admin tooling.",
-        vi: "Trang này giới thiệu cuộc thi thông qua hành trình nhiều mùa, cộng đồng builder và định hướng nền tảng 2026 rõ ràng hơn thay vì các công cụ vận hành nội bộ.",
+        en: "Explore the teams and projects that shaped each season of Attacker.",
+        vi: "Khám phá các đội thi và dự án tạo dấu ấn qua từng mùa Attacker.",
       },
     },
     heroBadges: [
@@ -2034,35 +1896,35 @@ export const defaultPageContent: SitePageContent = {
     heroImage: "/theme-hero-1.jpg",
     metrics: [
       {
-        label: { en: "seasons shaped", vi: "mùa thi đã đi qua" },
-        value: "04",
+        label: { en: "students in 2026", vi: "thí sinh năm 2026" },
+        value: "1,500+",
         note: { en: "", vi: "" },
       },
       {
-        label: { en: "student builders reached", vi: "lượt builder tiếp cận" },
-        value: "1,200+",
+        label: { en: "universities in 2026", vi: "trường đại học năm 2026" },
+        value: "≈92",
         note: { en: "", vi: "" },
       },
       {
-        label: { en: "universities & communities", vi: "trường và cộng đồng" },
-        value: "35+",
+        label: { en: "finalists in 2026", vi: "đội chung kết năm 2026" },
+        value: "05",
         note: { en: "", vi: "" },
       },
       {
-        label: { en: "partners & judges engaged", vi: "đối tác và giám khảo đồng hành" },
-        value: "50+",
+        label: { en: "VND in finalist prizes in 2026", vi: "VNĐ giải chung kết năm 2026" },
+        value: "65M",
         note: { en: "", vi: "" },
       },
     ],
     contentModules: {
       eyebrow: { en: "Season highlights", vi: "Điểm nhấn qua từng mùa" },
       title: {
-        en: "Each season helped Attacker become more visible, more structured, and more credible.",
-        vi: "Mỗi mùa thi đều giúp Attacker rõ nét hơn, có cấu trúc hơn và đáng tin hơn.",
+        en: "Past seasons",
+        vi: "Các mùa thi trước",
       },
       description: {
-        en: "Use this area to show that the competition is not appearing from zero. It already has momentum, finalist stories, and a stronger public-facing identity.",
-        vi: "Khu vực này được dùng để cho thấy cuộc thi không bắt đầu từ số 0. Nó đã có đà tăng trưởng, có câu chuyện chung kết và một bản sắc hướng công chúng rõ hơn.",
+        en: "Select a season to see finalist projects, awards and photos.",
+        vi: "Chọn một mùa thi để xem các dự án chung kết, giải thưởng và hình ảnh.",
       },
     },
     competitionLinkLabel: { en: "Explore competition page", vi: "Mở trang cuộc thi" },
@@ -2128,26 +1990,7 @@ export const defaultPageContent: SitePageContent = {
           { en: "clearer public narrative", vi: "câu chuyện công khai rõ hơn" },
         ],
       },
-      {
-        year: "2026",
-        image: "/theme-feature-2.jpg",
-        label: {
-          en: "A cleaner international-facing stage",
-          vi: "Một sân chơi sạch hơn, hướng ra bên ngoài hơn",
-        },
-        title: {
-          en: "This season reframes Attacker as a more modern competition platform.",
-          vi: "Mùa này tái định vị Attacker thành một nền tảng cuộc thi hiện đại hơn.",
-        },
-        body: {
-          en: "The bilingual website, team workspace, newsroom, and admin mode together make the competition easier to trust, easier to navigate, and easier to scale.",
-          vi: "Website song ngữ, team workspace, newsroom và admin mode kết hợp lại giúp cuộc thi dễ tạo niềm tin hơn, dễ điều hướng hơn và dễ mở rộng hơn.",
-        },
-        stats: [
-          { en: "frontend team workflow", vi: "luồng đội frontend" },
-          { en: "editorial newsroom system", vi: "hệ newsroom dạng biên tập" },
-        ],
-      },
+      season2026Story,
     ],
     seasonArchives: createOrganizerSeasonArchives(),
     flags: {
@@ -2210,22 +2053,7 @@ export const defaultPageContent: SitePageContent = {
           vi: "Hình ảnh này phù hợp để cho thấy mật độ cộng đồng, phản ứng tại sự kiện và quy mô tham gia xoay quanh cuộc thi.",
         },
       },
-      {
-        image: "/theme-feature-2.jpg",
-        year: "2026",
-        label: {
-          en: "New-generation presentation",
-          vi: "Ngôn ngữ trình bày thế hệ mới",
-        },
-        title: {
-          en: "The 2026 direction should feel cleaner, more international, and more visual-first.",
-          vi: "Định hướng 2026 nên mang cảm giác sạch hơn, quốc tế hơn và ưu tiên hình ảnh hơn.",
-        },
-        description: {
-          en: "This is the kind of imagery that can connect the legacy of the competition with the new website direction.",
-          vi: "Đây là kiểu hình ảnh có thể kết nối di sản của cuộc thi với hướng website mới.",
-        },
-      },
+      season2026Gallery,
     ],
     galleryCurrentFrame: {
       eyebrow: { en: "Current frame", vi: "Khung hình hiện tại" },
@@ -2283,10 +2111,10 @@ export const defaultPageContent: SitePageContent = {
     openNewsroomLabel: { en: "Open newsroom", vi: "Mở trang tin tức" },
   },
   timelinePage: {
-    diagramEyebrow: { en: "Timeline diagram", vi: "Sơ đồ lịch trình" },
+    diagramEyebrow: { en: "Provisional 2027 schedule", vi: "Lịch trình dự kiến 2027" },
     diagramHint: {
-      en: "Click any stage to jump straight to the detailed block below.",
-      vi: "Nhấn vào từng giai đoạn để chuyển nhanh đến khối thông tin chi tiết bên dưới.",
+      en: "These dates follow last season’s schedule and may change. Select a stage for details.",
+      vi: "Các mốc thời gian dựa trên mùa trước và có thể thay đổi. Chọn từng giai đoạn để xem chi tiết.",
     },
     scheduleToBeUpdated: { en: "Schedule to be updated", vi: "Lịch sẽ được cập nhật" },
     openDetailLabel: { en: "Open detail", vi: "Mở chi tiết" },
@@ -2580,13 +2408,10 @@ export const defaultPageContent: SitePageContent = {
     teamMembersLabel: { en: "Team members", vi: "Thành viên đội" },
     finalStandingsEyebrow: { en: "Final standings", vi: "Xếp hạng chung cuộc" },
     finalStandingsTitle: { en: "Final results", vi: "KẾT QUẢ CHUNG KẾT" },
-    presentationDayLabel: { en: "Presentation day", vi: "Ngày thuyết trình" },
-    presentationDateValue: { en: "29/09/2026", vi: "29/09/2026" },
+    presentationDayLabel: { en: "Planned presentation day", vi: "Ngày thuyết trình dự kiến" },
+    presentationDateValue: { en: "", vi: "" },
     presentationPlaceLabel: { en: "Presentation place", vi: "Địa điểm thuyết trình" },
-    presentationPlaceValue: {
-      en: "Rex Hotel Saigon, 141 Nguyen Hue, Sai Gon Ward, Ho Chi Minh City",
-      vi: "Rex Hotel Saigon, 141 Nguyễn Huệ, Phường Sài Gòn, Tp. Hồ Chí Minh",
-    },
+    presentationPlaceValue: { en: "", vi: "" },
     toBeAnnouncedLabel: { en: "To be announced", vi: "Sẽ cập nhật" },
   },
   forum: {
@@ -2762,8 +2587,8 @@ export const competitionOverview = {
     vi: "Kiến trúc cuộc thi",
   },
   description: {
-    en: "Attacker 2026 starts with an individual qualifier built from 40 objective questions plus 2 essay questions, then moves the strongest teams into a judge-scored report round and a live final presentation. Advancement is calculated at the team level, even when the first test is taken individually.",
-    vi: "Attacker 2026 bắt đầu bằng một bài vòng loại cá nhân gồm 40 câu hỏi trắc nghiệm và 2 câu tự luận, sau đó đưa các đội mạnh nhất vào vòng nộp báo cáo được giám khảo chấm điểm và một buổi thuyết trình chung kết trực tiếp. Việc đi tiếp được tính ở cấp độ đội, dù cho bài thi đầu tiên được làm theo từng cá nhân.",
+    en: "Attacker 2027 starts with an individual qualifier built from 40 objective questions plus 2 essay questions, then moves the strongest teams into a judge-scored report round and a live final presentation. Advancement is calculated at the team level, even when the first test is taken individually.",
+    vi: "Attacker 2027 bắt đầu bằng một bài vòng loại cá nhân gồm 40 câu hỏi trắc nghiệm và 2 câu tự luận, sau đó đưa các đội mạnh nhất vào vòng nộp báo cáo được giám khảo chấm điểm và một buổi thuyết trình chung kết trực tiếp. Việc đi tiếp được tính ở cấp độ đội, dù cho bài thi đầu tiên được làm theo từng cá nhân.",
   },
 };
 
@@ -3340,18 +3165,19 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "website-announcement",
     phase: "general",
-    startDate: "2026-06-10",
-    endDate: "2026-06-10",
+    // This item also gates access to the website. Keep the preview open before registration.
+    startDate: "2026-12-23",
+    endDate: "2026-12-23",
     startTime: "00:00",
     endTime: "23:59",
-    title: { en: "Website announcement", vi: "Công bố website" },
+    title: { en: "Season preview", vi: "Giới thiệu mùa thi" },
     description: {
-      en: "The official Attacker 2026 website opens to the public.",
-      vi: "Website chính thức của Attacker 2026 mở công khai cho người tham gia.",
+      en: "Explore the provisional Attacker 2027 schedule and the previous season’s results.",
+      vi: "Xem lịch dự kiến của Attacker 2027 và kết quả mùa trước.",
     },
     location: {
-      en: "Official Attacker 2026 website",
-      vi: "Website chính thức Attacker 2026",
+      en: "Official Attacker 2027 website",
+      vi: "Website chính thức Attacker 2027",
     },
     method: {
       en: "Public website launch and registration preparation",
@@ -3365,8 +3191,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "registration-opens",
     phase: "general",
-    startDate: "2026-04-06",
-    endDate: "2026-05-10",
+    startDate: "2027-06-10",
+    endDate: round1Window.endDate,
     title: { en: "Registration opens", vi: "Mở đăng ký" },
     description: {
       en: "Profiles go live, teams start forming, and the bilingual news feed launches.",
@@ -3388,8 +3214,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "info-session-team-clinic",
     phase: "general",
-    startDate: "2026-04-18",
-    endDate: "2026-04-18",
+    startDate: "2027-06-16",
+    endDate: "2027-06-16",
     title: { en: "Info session and team clinic", vi: "Workshop thông tin và phòng khám đội thi" },
     description: {
       en: "Organizers present the challenge framework and review common team formation questions.",
@@ -3411,8 +3237,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "registration-deadline-team-lock",
     phase: "general",
-    startDate: "2026-05-10",
-    endDate: "2026-05-10",
+    startDate: round1Window.endDate,
+    endDate: round1Window.endDate,
     title: { en: "Registration and team lock", vi: "Đăng ký và chốt đội" },
     description: {
       en: "Teams must complete the minimum 3-member requirement before this checkpoint to unlock Round 1 eligibility.",
@@ -3458,8 +3284,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "round-1-top-50-announcement",
     phase: "round-1",
-    startDate: "2026-05-24",
-    endDate: "2026-05-24",
+    startDate: round2Window.startDate,
+    endDate: round2Window.startDate,
     title: { en: "Top 50 teams announced", vi: "Công bố top 50 đội" },
     description: {
       en: "Round 1 closes and the top 50 teams by average member score move to Round 2.",
@@ -3503,8 +3329,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "round-2-top-5-announcement",
     phase: "round-2",
-    startDate: "2026-06-20",
-    endDate: "2026-06-20",
+    startDate: round3Window.startDate,
+    endDate: round3Window.startDate,
     title: { en: "Round 02 results", vi: "Kết quả Vòng 02" },
     description: {
       en: "The top 5 teams advance to the final round and the next 20 teams qualify for the Emerging round.",
@@ -3557,8 +3383,8 @@ export const timelineItems: TimelineItem[] = [
       vi: "Các đội chung kết thuyết trình trực tiếp, trả lời câu hỏi của giám khảo và nhận công bố xếp hạng cuối cùng tại sân khấu.",
     },
     location: {
-      en: "Rex Hotel Saigon, 141 Nguyen Hue, Sai Gon Ward, Ho Chi Minh City",
-      vi: "Rex Hotel Saigon, 141 Nguyễn Huệ, Phường Sài Gòn, Tp. Hồ Chí Minh",
+      en: "Ho Chi Minh City",
+      vi: "TP. Hồ Chí Minh",
     },
     method: {
       en: "On-site presentation, judge Q&A, and final award announcement",
@@ -3571,8 +3397,8 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "round-3-emerging-awards-announcement",
     phase: "round-3",
-    startDate: "2026-09-10",
-    endDate: "2026-09-10",
+    startDate: "2027-09-17",
+    endDate: "2027-09-17",
     title: { en: "Announcing 10 Emerging award teams", vi: "Công bố 10 đội nhận giải Đội ươm mầm" },
     description: {
       en: "The 10 highest-scoring teams from the Emerging round are announced as Emerging award recipients.",
@@ -3649,8 +3475,6 @@ export const faqItems: FAQItem[] = [
     },
   },
 ];
-
-export const testimonialItems: TestimonialItem[] = homepageTestimonialsSeed;
 
 function cloneDefaultPageContent() {
   return JSON.parse(JSON.stringify(defaultPageContent)) as SitePageContent;
@@ -3849,7 +3673,13 @@ function splitLocalizedTextAtMarker(value: LocalizedText, marker: LocalizedText)
 export function mergePageContentWithDefaults(
   content?: Partial<SitePageContent> | null,
 ): SitePageContent {
-  const nextContent = applyLegacyVietnameseRulesCopyReplacements(mergeJsonShape(cloneDefaultPageContent(), content));
+  const defaults = cloneDefaultPageContent();
+  // Archives are keyed by year. An organizer can reorder them or add a different year,
+  // so an array index must never supply another season's teams, images or copy.
+  if (Array.isArray(content?.organizer?.seasonStories)) defaults.organizer.seasonStories = [];
+  if (Array.isArray(content?.organizer?.seasonArchives)) defaults.organizer.seasonArchives = [];
+  if (Array.isArray(content?.organizer?.gallerySlides)) defaults.organizer.gallerySlides = [];
+  const nextContent = applyLegacyVietnameseRulesCopyReplacements(mergeJsonShape(defaults, content));
   const legacyHeaderLogoImage = content?.siteHeader?.brandLogoImage;
 
   if (legacyHeaderLogoImage && !content?.siteHeader?.brandLogoLightImage) {

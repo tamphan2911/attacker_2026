@@ -717,7 +717,7 @@ export function AdminOrganizerManager() {
               type="button"
               onClick={() =>
                 exportRowsToWorkbook(
-                  "attacker-2026-organizer-team.xlsx",
+                  "attacker-2027-organizer-team.xlsx",
                   "OrganizerTeam",
                   organizerExportRows,
                 )
@@ -926,7 +926,7 @@ export function AdminOrganizerManager() {
               type="button"
               onClick={() =>
                 exportRowsToWorkbook(
-                  "attacker-2026-referees.xlsx",
+                  "attacker-2027-referees.xlsx",
                   "Referees",
                   refereeExportRows,
                 )

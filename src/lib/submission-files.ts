@@ -1,4 +1,4 @@
-const DB_NAME = "attacker-2026-submission-files";
+const DB_NAME = "attacker-2027-submission-files";
 const STORE_NAME = "team-submission-files";
 const DB_VERSION = 1;
 

@@ -46,16 +46,16 @@ function HeaderBrandLogo({
   darkImageSrc: string;
   label: string;
 }) {
-  const lightImage = lightImageSrc || "/header-brand-demo.jpg";
+  const lightImage = lightImageSrc || "/attacker-2027.svg";
   const darkImage = darkImageSrc || lightImage;
 
   return (
-    <span className="relative block h-12 w-[10.75rem] max-w-[58vw] overflow-hidden rounded-[1.15rem] transition duration-300 group-hover:-translate-y-0.5 sm:h-[3.9rem] sm:w-[16.5rem] sm:max-w-none">
+    <span className="relative block h-10 w-[10.75rem] max-w-[58vw] overflow-hidden transition duration-300 group-hover:-translate-y-0.5 sm:h-11 sm:w-[12rem] sm:max-w-none">
       <Image
         src={lightImage}
         alt={label}
         fill
-        sizes="(min-width: 640px) 264px, 58vw"
+        sizes="(min-width: 640px) 192px, 58vw"
         unoptimized={lightImage.startsWith("/api/content-images/")}
         className="object-contain dark:hidden"
       />
@@ -63,7 +63,7 @@ function HeaderBrandLogo({
         src={darkImage}
         alt={label}
         fill
-        sizes="(min-width: 640px) 264px, 58vw"
+        sizes="(min-width: 640px) 192px, 58vw"
         unoptimized={darkImage.startsWith("/api/content-images/")}
         className="hidden object-contain dark:block"
       />
@@ -103,6 +103,7 @@ const primaryNavItems: Array<{
       { href: "/competition/timeline", label: { en: "Timeline", vi: "Lịch trình" } },
       { href: "/competition/sponsors", label: { en: "Sponsors", vi: "Nhà tài trợ" } },
       { href: "/competition/judges", label: { en: "Judges", vi: "Giám khảo" } },
+      { href: "/organizer/seasons/2026", label: { en: "2026 highlights", vi: "Dấu ấn 2026" } },
       { href: "/competition/faq", label: { en: "FAQ", vi: "FAQ" } },
     ],
   },
@@ -417,7 +418,7 @@ export function SiteHeader() {
   const topbarFacebookLabel = pickText(locale, pageContent.siteHeader.facebookLabel);
   const topbarFacebookUrl = pageContent.siteHeader.facebookUrl.trim();
   const headerBrandLogoLightImage =
-    pageContent.siteHeader.brandLogoLightImage || pageContent.siteHeader.brandLogoImage || "/header-brand-demo.jpg";
+    pageContent.siteHeader.brandLogoLightImage || pageContent.siteHeader.brandLogoImage || "/attacker-2027.svg";
   const headerBrandLogoDarkImage =
     pageContent.siteHeader.brandLogoDarkImage || pageContent.siteHeader.brandLogoImage || headerBrandLogoLightImage;
   const topbarSupportLabel = locale === "en" ? "Support message" : "Nhắn hỗ trợ";
@@ -462,9 +463,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50">
       <div className="theme-topbar">
         <div className="mx-auto max-w-7xl px-4 py-2 md:px-8">
-          <div className="flex items-center justify-between gap-4 overflow-hidden lg:flex-nowrap">
+          <div className="flex items-center justify-between gap-4 overflow-hidden xl:flex-nowrap">
             <div className="min-w-0 flex-1 overflow-hidden">
-              <p className="truncate text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-white/92 md:text-[0.72rem] md:tracking-[0.24em]">
+              <p className="text-center text-[0.61rem] font-semibold uppercase tracking-[0.1em] text-white/95 md:text-left lg:text-[0.71rem] lg:tracking-[0.18em]">
                 {pickText(locale, topbarSlogan)}
               </p>
             </div>
@@ -514,16 +515,16 @@ export function SiteHeader() {
       </div>
 
       <div className="theme-navbar relative border-b backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
           <Link href="/" className="group min-w-0 shrink-0" onClick={() => setIsOpen(false)}>
             <HeaderBrandLogo
               lightImageSrc={headerBrandLogoLightImage}
               darkImageSrc={headerBrandLogoDarkImage}
-              label="Attacker 2026"
+              label="Attacker 2027"
             />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 xl:gap-7 xl:flex">
             {primaryNavItems.map((item) => {
               const isActive =
                 isActiveRoute(item.href) ||
@@ -623,7 +624,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <NotificationMenu isLoggedIn={isLoggedIn} locale={locale} />
             <HeaderTooltip
               label={
@@ -738,7 +739,7 @@ export function SiteHeader() {
             ) : (
               <Link
                 href="/auth"
-                className="theme-button-primary inline-flex min-w-[9.75rem] items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition hover:brightness-110"
+                className="theme-button-primary inline-flex min-w-[7rem] items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition hover:brightness-110"
               >
                 {locale === "en" ? "Log in" : "Đăng nhập"}
               </Link>
@@ -753,7 +754,7 @@ export function SiteHeader() {
               setIsProfileMenuOpen(false);
             }}
             className={cn(
-              "theme-panel-strong theme-text-strong inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition lg:hidden",
+              "theme-panel-strong theme-text-strong inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition xl:hidden",
               isOpen ? "shadow-[0_16px_36px_rgba(23,114,208,0.18)]" : "hover:-translate-y-0.5",
             )}
             aria-label={locale === "en" ? "Toggle navigation" : "Mở menu điều hướng"}
@@ -764,7 +765,7 @@ export function SiteHeader() {
         </div>
 
         {isOpen ? (
-          <div className="absolute left-0 right-0 top-full z-40 min-h-[calc(100dvh-7.25rem)] border-t theme-border bg-[rgba(239,247,255,0.94)] px-3 py-3 shadow-[0_28px_70px_rgba(13,37,66,0.18)] backdrop-blur-2xl dark:bg-[rgba(7,18,35,0.94)] lg:hidden">
+          <div className="absolute left-0 right-0 top-full z-40 min-h-[calc(100dvh-7.25rem)] border-t theme-border bg-[rgba(239,247,255,0.94)] px-3 py-3 shadow-[0_28px_70px_rgba(13,37,66,0.18)] backdrop-blur-2xl dark:bg-[rgba(7,18,35,0.94)] xl:hidden">
             <div className="mx-auto max-h-[calc(100dvh-7.25rem)] max-w-md overflow-y-auto overscroll-contain pr-1">
               <div className="grid gap-2 pb-3">
                 {primaryNavItems.map((item) => {

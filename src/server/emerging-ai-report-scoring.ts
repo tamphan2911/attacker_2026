@@ -334,7 +334,7 @@ async function scoreEmergingReportWithOpenAi({
         {
           role: "system",
           content: [
-            "Bạn là trợ lý chấm báo cáo Vòng Đội ươm mầm của Attacker 2026.",
+            "Bạn là trợ lý chấm báo cáo Vòng Đội ươm mầm của Attacker 2027.",
             "Dùng cùng rubric Vòng 2, nhưng trọng tâm là mức độ cải thiện so với báo cáo Vòng 2.",
             "Nếu một tiêu chí không cải thiện rõ, giữ điểm gần bằng hoặc bằng điểm Vòng 2 của tiêu chí đó.",
             "Chỉ tăng điểm khi báo cáo mới có bằng chứng cải thiện cụ thể; không vượt quá điểm tối đa của tiêu chí.",

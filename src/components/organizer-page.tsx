@@ -39,7 +39,7 @@ export function OrganizerContent({
   >(null);
   const organizerContent = pageContent.organizer;
   const heroImage = heroImageOverride || organizerContent.heroImage;
-  const seasonStories = organizerContent.seasonStories;
+  const seasonStories = [...organizerContent.seasonStories].sort((a, b) => b.year.localeCompare(a.year));
   const gallerySlides = organizerContent.gallerySlides;
   const activeGallerySlide = gallerySlides[activeGalleryIndex];
   const expandedGallerySlide =
@@ -149,7 +149,7 @@ export function OrganizerContent({
             key={`${item.value}-${item.label.en}`}
             className="theme-card-shadow-soft px-5 py-5"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-sky-200/80">
+            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.26em]">
               {pickText(locale, item.label)}
             </p>
             <p className="mt-4 text-4xl font-semibold theme-text-strong">

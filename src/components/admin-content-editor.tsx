@@ -79,8 +79,8 @@ const MAX_TESTIMONIAL_AVATAR_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_HERO_SLIDE_IMAGE_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CONTENT_IMAGE_FILE_BYTES = MAX_COMPETITION_LEGACY_IMAGE_BYTES;
 const DEFAULT_COMPETITION_LEGACY_IMAGE = "/theme-hero-1.jpg";
-const DEFAULT_FOOTER_BRAND_IMAGE = "/footer-brand-demo.jpg";
-const DEFAULT_HEADER_BRAND_IMAGE = "/header-brand-demo.jpg";
+const DEFAULT_FOOTER_BRAND_IMAGE = "/icon.png";
+const DEFAULT_HEADER_BRAND_IMAGE = "/attacker-2027.svg";
 
 function formatFileSize(bytes: number) {
   if (bytes >= 1024 * 1024) {
@@ -1000,11 +1000,11 @@ export function ContentHeaderEditor() {
                 <div className="relative h-[3.9rem] w-[16.5rem] max-w-full overflow-hidden rounded-[1.15rem]">
                   <Image
                     src={logoConfig.value}
-                    alt="Attacker 2026"
+                    alt="Attacker 2027"
                     fill
                     sizes="264px"
-                    unoptimized={logoConfig.value.startsWith("/api/content-images/")}
-                    className="object-cover"
+                    unoptimized={logoConfig.value.startsWith("/api/content-images/") || logoConfig.value.endsWith(".svg")}
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -1071,7 +1071,7 @@ export function ContentHeaderEditor() {
                           return;
                         }
 
-                        next.siteHeader.brandLogoDarkImage = DEFAULT_HEADER_BRAND_IMAGE;
+                        next.siteHeader.brandLogoDarkImage = "/attacker-2027-white.svg";
                       }),
                     );
                   }}

@@ -683,7 +683,7 @@ export function AdminRound2SubmissionsManager() {
             type="button"
             onClick={() =>
               exportRowsToWorkbook(
-                "attacker-2026-round2-submissions.xlsx",
+                "attacker-2027-round2-submissions.xlsx",
                 "Round 2",
                 filteredRows.map((row) => ({
                   Team: row.teamName,

@@ -318,7 +318,7 @@ async function scoreEssaysWithOpenAi({
         {
           role: "system",
           content: [
-            "Bạn là trợ lý chấm điểm tự luận cho cuộc thi Attacker 2026.",
+            "Bạn là trợ lý chấm điểm tự luận cho cuộc thi Attacker 2027.",
             "Chấm theo rubric được cung cấp, trả về JSON đúng schema.",
             "Điểm mỗi câu từ 0 đến 10, cho phép một chữ số thập phân.",
             "Nhận xét phải bằng tiếng Việt, giọng chuyên nghiệp, cụ thể, tự nhiên, tránh văn phong chung chung hoặc quá giống AI.",

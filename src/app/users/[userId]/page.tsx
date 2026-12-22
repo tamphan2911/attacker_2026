@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${profile.name} | Attacker 2026`,
+    title: profile.name,
     description: `${profile.name} - ${profile.university}`,
   };
 }

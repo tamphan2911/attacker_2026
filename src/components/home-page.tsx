@@ -2,20 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Award,
-  Badge,
-  BriefcaseBusiness,
-  ChevronLeft,
-  ChevronRight,
-  Crown,
-  GraduationCap,
-  Quote,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Award, Badge, BriefcaseBusiness, Crown, GraduationCap, Quote, Sparkles, Star } from "lucide-react";
+
+import { SeasonHero } from "@/components/season-hero";
+import "./season-home.css";
 
 import { defaultPageContent } from "@/data/site-content";
 import { pickText } from "@/lib/site";
@@ -82,21 +73,12 @@ const testimonialQuoteClasses = [
   "text-[#2563eb] bg-[rgba(37,99,235,0.1)]",
 ] as const;
 
-function pickRewardAmount(locale: "en" | "vi", amount: { en: string; vi: string }, index: number) {
-  if (index === 3) {
-    return locale === "en" ? "5,000,000 VND each team" : "5.000.000 VND mỗi đội";
-  }
-
-  return pickText(locale, amount);
-}
-
 function getHeroImageSignature(content: typeof defaultPageContent) {
   return content.home.heroSlides.map((slide) => slide.image).join("|");
 }
 
 export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPayload }) {
   const { locale, pageContent, sponsors } = useSiteState();
-  const [activeSlide, setActiveSlide] = useState(0);
   const [expandedTestimonials, setExpandedTestimonials] = useState<Set<string>>(() => new Set());
   const shouldUseInitialSiteData =
     Boolean(initialSiteData) && getHeroImageSignature(pageContent) === getHeroImageSignature(defaultPageContent);
@@ -106,32 +88,9 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
     displayPageContent.home.heroSlides.length > 0
       ? displayPageContent.home.heroSlides
       : defaultPageContent.home.heroSlides;
-  const heroDeck = heroSlides.map((slide, index) =>
-    index === 0
-      ? {
-          ...slide,
-          secondaryCta: {
-            ...slide.secondaryCta,
-            href: "/competition#competition-journey",
-          },
-        }
-      : slide,
-  );
   const metricItems =
     displayPageContent.home.metrics.length > 0 ? displayPageContent.home.metrics : defaultPageContent.home.metrics;
-  const visibleMetricItems = metricItems.filter((item) => {
-    const metricText = [
-      item.value,
-      item.label.en,
-      item.label.vi,
-      item.note.en,
-      item.note.vi,
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    return !(metricText.includes("2026") && metricText.includes("momentum"));
-  });
+  const visibleMetricItems = metricItems.filter((item) => !/momentum/i.test(item.label.en));
   const rewardCards =
     displayPageContent.home.rewardCards.length > 0 ? displayPageContent.home.rewardCards : defaultPageContent.home.rewardCards;
   const rewardSection = displayPageContent.home.rewards;
@@ -141,9 +100,9 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
   const testimonialsTitle =
     locale === "vi" ? "Cảm nhận từ các mùa trước" : "Voices from earlier seasons";
   const visibleSponsors = displaySponsors.filter((sponsor) => !sponsor.hidden);
-  const sponsorMarqueeItems = [...visibleSponsors, ...visibleSponsors];
+  const sponsorMarqueeItems = visibleSponsors;
   const testimonialItems = displayPageContent.home.testimonials;
-  const testimonialMarqueeItems = [...testimonialItems, ...testimonialItems];
+  const testimonialMarqueeItems = testimonialItems;
 
   const toggleTestimonial = (key: string) => {
     setExpandedTestimonials((current) => {
@@ -157,114 +116,26 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
     });
   };
 
-  const moveHeroSlide = (direction: "previous" | "next") => {
-    setActiveSlide((current) => {
-      if (direction === "previous") {
-        return (current - 1 + heroDeck.length) % heroDeck.length;
-      }
-
-      return (current + 1) % heroDeck.length;
-    });
-  };
-
-  useEffect(() => {
-    if (heroDeck.length <= 1) {
-      return;
-    }
-
-    const intervalId = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroDeck.length);
-    }, 7000);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
-  }, [heroDeck.length]);
-
   return (
-    <div className="space-y-24 pb-8">
-      <section className="relative left-1/2 hidden w-screen max-w-[1600px] -translate-x-1/2 overflow-hidden md:block md:-mt-8">
-        <div className="relative aspect-[16/7] w-full bg-slate-950">
-          {heroDeck.map((slide, index) => (
-            <div
-              key={`${slide.title.en}-${index}`}
-              className={`absolute inset-0 transition-[opacity,filter] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                index === activeSlide
-                  ? "opacity-100 blur-0"
-                  : "pointer-events-none opacity-0 blur-md"
-              }`}
-            >
-              <Image
-                src={slide.image}
-                alt={pickText(locale, slide.title)}
-                fill
-                priority={index === 0}
-                sizes="(min-width: 1600px) 1600px, 100vw"
-                unoptimized={slide.image.startsWith("/api/hero-slide-images/")}
-                className="object-contain"
-              />
-            </div>
-          ))}
-
-          {heroDeck.length > 1 ? (
-            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 flex items-center justify-between px-5">
-              <button
-                type="button"
-                onClick={() => moveHeroSlide("previous")}
-                aria-label={locale === "en" ? "Previous hero slide" : "Slide trước"}
-                className="pointer-events-auto group/hero-nav inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/18 bg-slate-950/18 text-white/72 opacity-55 shadow-[0_18px_48px_rgba(2,6,23,0.24)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-x-0.5 hover:border-white/38 hover:bg-white/18 hover:text-white hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              >
-                <ChevronLeft className="h-5 w-5 transition-transform duration-300 group-hover/hero-nav:-translate-x-0.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => moveHeroSlide("next")}
-                aria-label={locale === "en" ? "Next hero slide" : "Slide tiếp theo"}
-                className="pointer-events-auto group/hero-nav inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/18 bg-slate-950/18 text-white/72 opacity-55 shadow-[0_18px_48px_rgba(2,6,23,0.24)] backdrop-blur-xl transition-all duration-300 ease-out hover:translate-x-0.5 hover:border-white/38 hover:bg-white/18 hover:text-white hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              >
-                <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover/hero-nav:translate-x-0.5" />
-              </button>
-            </div>
-          ) : null}
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">
-            <div className="pointer-events-auto flex gap-2 rounded-full border border-white/20 bg-slate-950/34 px-3 py-2 shadow-[0_14px_42px_rgba(2,6,23,0.24)] backdrop-blur-md">
-              {heroDeck.map((slide, index) => (
-                <button
-                  key={`${slide.title.en}-${index}`}
-                  type="button"
-                  onClick={() => setActiveSlide(index)}
-                  aria-label={pickText(locale, slide.title)}
-                  className={`h-2.5 rounded-full transition ${
-                    index === activeSlide ? "w-10 bg-white" : "w-2.5 bg-white/42 hover:bg-white/70"
-                  }`}
-                />
-              ))}
-            </div>
+    <div className="season-home pb-8">
+      <SeasonHero slides={heroSlides} locale={locale} />
+      <div id="challenge-format" className="season-stats">
+        {visibleMetricItems.map((item) => (
+          <div key={item.value + item.label.en}>
+            <p className="theme-heading">{item.value}</p>
+            <h2>{pickText(locale, item.label)}</h2>
+            <p>{pickText(locale, item.note)}</p>
           </div>
-        </div>
-      </section>
+        ))}
+      </div>
+      <p className="season-provisional">
+        {locale === "en"
+          ? "The 2027 format, prizes and dates are provisional and based on the 2026 season."
+          : "Thể lệ, giải thưởng và lịch thi 2027 dự kiến dựa trên mùa giải 2026."}
+        <Link href="/competition/timeline">{locale === "en" ? "See timeline" : "Xem lịch thi"} <ArrowRight size={16} /></Link>
+      </p>
 
-      {visibleMetricItems.length > 0 ? (
-      <section className="grid gap-4 max-md:!mt-0 md:grid-cols-2 xl:grid-cols-4">
-        {visibleMetricItems.map((item) => {
-          return (
-          <div
-            key={item.value + item.label.en}
-            className="theme-home-metric-card rounded-[1.7rem] border px-5 py-5 text-center"
-          >
-            <p className="theme-heading text-4xl font-semibold theme-text-strong">{item.value}</p>
-            <p className="mt-3 text-sm font-medium uppercase tracking-[0.22em] theme-eyebrow">
-              {pickText(locale, item.label)}
-            </p>
-            <p className="mt-3 text-sm leading-6 theme-text-soft">{pickText(locale, item.note)}</p>
-          </div>
-          );
-        })}
-      </section>
-      ) : null}
-
-      <section className="theme-home-rewards-shell relative overflow-hidden rounded-[2.4rem] border px-6 py-8 md:px-8 md:py-10">
+      <section id="prizes" className="theme-home-rewards-shell relative scroll-mt-36 overflow-hidden rounded-[2.4rem] border px-6 py-8 md:px-8 md:py-10">
         <div className="absolute -left-20 top-10 h-56 w-56 rounded-full bg-cyan-300/14 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-sky-300/16 blur-3xl" />
 
@@ -301,7 +172,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
                       </div>
                     </div>
                     <p className="theme-text-strong mt-5 text-2xl font-semibold md:text-[1.8rem]">
-                      {pickRewardAmount(locale, item.amount, index)}
+                      {pickText(locale, item.amount)}
                     </p>
                     <p className="theme-text-muted mt-3 text-sm leading-7">
                       {pickText(locale, item.note)}
@@ -356,7 +227,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-[linear-gradient(90deg,var(--shell-start),transparent)]" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-[linear-gradient(270deg,var(--shell-start),transparent)]" />
           <div className="overflow-hidden py-6 md:py-7">
-            <div className="marquee-track flex w-max items-center gap-5 px-4 hover:[animation-play-state:paused] md:gap-6 md:px-6">
+            <div className="season-rail flex items-center gap-5 px-4 hover:[animation-play-state:paused] md:gap-6 md:px-6">
               {sponsorMarqueeItems.map((sponsor, index) => (
                 <div
                   key={`${sponsor.name}-${index}`}
@@ -396,8 +267,8 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
             </div>
           </div>
 
-          <div className="overflow-hidden py-1">
-            <div className="marquee-track flex w-max items-stretch gap-5 px-1 hover:[animation-play-state:paused]">
+          <div className="py-1">
+            <div className="season-rail flex items-stretch gap-5 px-1 hover:[animation-play-state:paused]">
               {testimonialMarqueeItems.map((item, index) => {
                 const currentEmploymentText = item.currentEmployment
                   ? pickText(locale, item.currentEmployment).trim()

@@ -95,6 +95,12 @@ function createAppAuthAdapter(): Adapter {
 export const authOptions: NextAuthOptions = {
   adapter: createAppAuthAdapter(),
   session: { strategy: "jwt" },
+  cookies: {
+    sessionToken: {
+      name: "attacker-2027.session-token",
+      options: { httpOnly: true, sameSite: "lax", path: "/", secure: process.env.NEXTAUTH_URL?.startsWith("https://") ?? process.env.NODE_ENV === "production" },
+    },
+  },
   pages: {
     signIn: "/auth",
   },
@@ -227,7 +233,7 @@ export const authOptions: NextAuthOptions = {
       });
 
       if (!dbUser) {
-        return token;
+        return {};
       }
 
       token.role = dbUser.role;

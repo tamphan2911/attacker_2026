@@ -26,7 +26,7 @@ import {
   ROUND1_TOPICS_SCOPE,
 } from "@/lib/round1-topics";
 import { deleteJudgeImageFile, getJudgeImageStorageKeyFromUrl } from "@/server/judge-image-storage";
-import { DEFAULT_JUDGE_PASSWORD, getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
+import { getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
 import { deleteNewsImageFile, getNewsImageStorageKeyFromUrl } from "@/server/news-image-storage";
 import { ensureRound1SubmissionArchive } from "@/server/round1-submission-archive";
 import { invalidateSiteDataCache } from "@/server/site-data-cache";
@@ -405,7 +405,7 @@ async function ensureJudgeUserForProfile(
         ...baseData,
         passwordHash: nextPassword
           ? await hash(nextPassword, 12)
-          : existingJudgeUser.passwordHash || (await hash(DEFAULT_JUDGE_PASSWORD, 12)),
+          : existingJudgeUser.passwordHash,
       },
     });
 
@@ -415,7 +415,7 @@ async function ensureJudgeUserForProfile(
   const createdJudgeUser = await prisma.user.create({
     data: {
       ...baseData,
-      passwordHash: await hash(nextPassword || DEFAULT_JUDGE_PASSWORD, 12),
+      passwordHash: nextPassword ? await hash(nextPassword, 12) : null,
     },
     select: { id: true },
   });
