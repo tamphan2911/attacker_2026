@@ -18,8 +18,6 @@ import {
   TEAM_MIN_MEMBERS,
   defaultPageContent,
   mergePageContentWithDefaults,
-  judgeProfiles as seedJudgeProfiles,
-  sponsorProfiles as seedSponsorProfiles,
   timelineItems as seedTimelineItems,
 } from "@/data/site-content";
 import {
@@ -265,13 +263,17 @@ function mergeRound1BankMetadata(
 ) {
   const currentBankById = new Map(currentBanks.map((bank) => [bank.id, bank]));
 
-  return metadataBanks.map((bank) => {
+  const activeBanks = metadataBanks.map((bank) => {
     const currentBank = currentBankById.get(bank.id);
     return {
       ...bank,
       questions: currentBank?.questions.length ? currentBank.questions : bank.questions,
     };
   });
+  // The public payload omits drafts. Keep those loaded from the authenticated admin endpoint.
+  return [...activeBanks, ...currentBanks.filter((bank) =>
+    bank.status !== "active" && !metadataBanks.some((item) => item.id === bank.id),
+  )];
 }
 
 function isLocale(value: unknown): value is Locale {
@@ -340,8 +342,8 @@ function createInitialSnapshot(): AppSnapshot {
     round1Topics: [],
     round1Submissions: [],
     newsPosts: [],
-    sponsors: seedSponsorProfiles,
-    judges: seedJudgeProfiles,
+    sponsors: [],
+    judges: [],
     timelineItems: seedTimelineItems,
     pageContent: clonePageContent(defaultPageContent),
   };
@@ -375,9 +377,9 @@ export function SiteStateProvider({
   const [round1Submissions, setRound1Submissions] = useState<Round1Submission[]>([]);
   const [newsPosts, setNewsPosts] = useState<NewsPost[]>(() => initialSiteData?.newsPosts ?? []);
   const [sponsors, setSponsors] = useState<SponsorProfile[]>(
-    () => normalizeSponsorProfiles(initialSiteData?.sponsors ?? seedSponsorProfiles),
+    () => normalizeSponsorProfiles(initialSiteData?.sponsors ?? []),
   );
-  const [judges, setJudges] = useState<JudgeProfile[]>(() => initialSiteData?.judges ?? seedJudgeProfiles);
+  const [judges, setJudges] = useState<JudgeProfile[]>(() => initialSiteData?.judges ?? []);
   const [timelineItems, setTimelineItems] = useState<TimelineItem[]>(() => initialSiteData?.timelineItems ?? seedTimelineItems);
   const [pageContent, setPageContent] = useState<SitePageContent>(() =>
     mergePageContentWithDefaults(initialSiteData?.pageContent ?? clonePageContent(defaultPageContent)),
@@ -546,6 +548,8 @@ export function SiteStateProvider({
         setInvitations([]);
         setLeadershipTransferRequests([]);
         setTeamLockRequests([]);
+        setRound1TestBanks((banks) => banks.filter((bank) => bank.status === "active")
+          .map((bank) => ({ ...bank, questions: [] })));
         setSubmissions([]);
         setRound1Submissions([]);
       }, 0);

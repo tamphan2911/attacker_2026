@@ -34,6 +34,7 @@ async function readSiteDataFromDatabase() {
         orderBy: { publishedAt: "desc" },
       }),
       prisma.round1TestBank.findMany({
+        where: { status: "ACTIVE" },
         select: {
           id: true,
           slug: true,

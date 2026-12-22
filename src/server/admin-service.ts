@@ -6,7 +6,7 @@ import {
 } from "@prisma/client";
 import { hash } from "bcryptjs";
 
-import { DEMO_ADMIN_LOGIN_ID, defaultPageContent, judgeProfiles, mergePageContentWithDefaults, round1TestBanks, sponsorProfiles } from "@/data/site-content";
+import { DEMO_ADMIN_LOGIN_ID, defaultPageContent, mergePageContentWithDefaults, round1TestBanks } from "@/data/site-content";
 import { normalizeStudentClassYear } from "@/lib/class-year";
 import { prisma } from "@/lib/db";
 import {
@@ -319,8 +319,8 @@ export async function readPageContent() {
 const JUDGES_SCOPE = "site-judges";
 const SPONSORS_SCOPE = "site-sponsors";
 
-export function getDefaultJudges() {
-  return judgeProfiles;
+export function getDefaultJudges(): JudgeProfile[] {
+  return [];
 }
 
 function normalizeJudgeProfile(judge: JudgeProfile): JudgeProfile {
@@ -423,8 +423,8 @@ async function ensureJudgeUserForProfile(
   return ok({ userId: createdJudgeUser.id });
 }
 
-export function getDefaultSponsors() {
-  return sponsorProfiles;
+export function getDefaultSponsors(): SponsorProfile[] {
+  return [];
 }
 
 export function getDefaultRound1Topics() {

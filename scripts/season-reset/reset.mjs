@@ -1,7 +1,7 @@
 // Manual, one-off operation. Never import this entry point at application startup.
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { PrismaClient } from "@prisma/client";
 import { connection } from "../season-archive/database.mjs";
@@ -31,7 +31,7 @@ function requireCondition(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-async function prepare(tx, archive) {
+export async function prepare(tx, archive) {
   const cms = await tx.cmsEntry.findMany();
   const entries = new Map(cms.map(entry => [entry.scope, JSON.parse(entry.payload)]));
   requireCondition(!entries.has(markerScope), "2027 rollover already recorded");
@@ -76,7 +76,7 @@ async function staffFingerprint(tx) {
   return digest([users, accounts]);
 }
 
-async function reset(tx, archive, { plan, updates, retainedNews }) {
+export async function reset(tx, archive, { plan, updates, retainedNews }) {
   const staff = await staffFingerprint(tx);
   for (const name of clear) {
     await tx.$executeRawUnsafe('DELETE FROM public."' + name + '"');
@@ -185,7 +185,7 @@ async function main([directory, mode = "--dry-run", ...extra]) {
   }));
 }
 
-main(process.argv.slice(2)).catch(error => {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2)).catch(error => {
   // Prisma errors can include database connection strings or user records.
   console.error(error.name?.startsWith("Prisma") ? "PostgreSQL operation failed " + (error.code ?? "") :
     error instanceof SyntaxError ? "Malformed JSON in archive or CMS" : error.message);

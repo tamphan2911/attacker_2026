@@ -6,7 +6,7 @@ import { readConstructionGateState } from "@/server/construction-gate";
 import { readCachedSiteData } from "@/server/site-data-service";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "Attacker 2027 | Student Fintech Challenge" },
 };
 
 export default async function Page() {
