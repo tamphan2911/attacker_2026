@@ -42,7 +42,7 @@ import { pickText } from "@/lib/site";
 import type { Locale, LocalizedText, NewsContentBlock, NewsPost } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 
 function cloneNewsPost(post: NewsPost): NewsPost {
   return JSON.parse(JSON.stringify(post)) as NewsPost;
@@ -178,7 +178,7 @@ function IconToolButton({
       }`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-control border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal text-slate-600 group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
+      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-600 shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
         {label}
       </span>
     </button>
@@ -206,7 +206,7 @@ function IconToolLink({
       }`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-control border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal text-slate-600 group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
+      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-600 shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
         {label}
       </span>
     </Link>
@@ -293,7 +293,7 @@ function RichParagraphEditor({
   return (
     <div className="space-y-4">
       {(["vi"] as Locale[]).map((language) => (
-        <div key={language} className="space-y-3 rounded-panel border theme-border theme-panel-strong px-4 py-4">
+        <div key={language} className="space-y-3 rounded-[1.5rem] border theme-border theme-panel-strong px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-semibold theme-text-strong">
               {`Paragraph (${language.toUpperCase()})`}
@@ -401,18 +401,18 @@ function NewsDeleteConfirmDialog({
       <button
         type="button"
         aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-        className="absolute inset-0 cursor-default bg-slate-950/55"
+        className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
         onClick={onCancel}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="news-delete-confirm-title"
-        className="relative w-full max-w-xl overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
+        className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
       >
-        <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
+        <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.15),rgba(14,165,233,0.1))] px-6 py-5">
           <div className="flex items-start gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
               <AlertTriangle className="h-5 w-5" />
             </span>
             <div className="min-w-0">
@@ -432,7 +432,7 @@ function NewsDeleteConfirmDialog({
               type="button"
               aria-label={locale === "en" ? "Close" : "Đóng"}
               onClick={onCancel}
-              className="ml-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
+              className="ml-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
             >
               <X className="h-4 w-4" />
             </button>
@@ -440,8 +440,8 @@ function NewsDeleteConfirmDialog({
         </div>
 
         <div className="space-y-4 px-6 py-5">
-          <div className="flex gap-4 rounded-lg border theme-border theme-panel-subtle p-4">
-            <div className="h-20 w-28 shrink-0 overflow-hidden rounded-control border theme-border bg-[var(--panel-strong)]">
+          <div className="flex gap-4 rounded-[1.4rem] border theme-border theme-panel-subtle p-4">
+            <div className="h-20 w-28 shrink-0 overflow-hidden rounded-[1rem] border theme-border bg-[var(--panel-strong)]">
               <img
                 src={post.featuredImageSrc || post.coverImageSrc}
                 alt={pickText(locale, post.featuredImageAlt ?? post.coverImageAlt) || articleTitle}
@@ -449,7 +449,7 @@ function NewsDeleteConfirmDialog({
               />
             </div>
             <div className="min-w-0">
-              <p className="text-[0.68rem] font-semibold theme-eyebrow">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Article" : "Bài viết"}
               </p>
               <p className="mt-1 line-clamp-2 font-semibold theme-text-strong">{articleTitle}</p>
@@ -458,20 +458,20 @@ function NewsDeleteConfirmDialog({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border theme-border theme-panel-subtle p-4">
-              <p className="text-[0.68rem] font-semibold theme-eyebrow">
+            <div className="rounded-[1.2rem] border theme-border theme-panel-subtle p-4">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Published" : "Ngày đăng"}
               </p>
               <p className="mt-1 text-sm font-semibold theme-text-strong">{post.publishedAt}</p>
             </div>
-            <div className="rounded-lg border theme-border theme-panel-subtle p-4">
-              <p className="text-[0.68rem] font-semibold theme-eyebrow">
+            <div className="rounded-[1.2rem] border theme-border theme-panel-subtle p-4">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Author" : "Tác giả"}
               </p>
               <p className="mt-1 truncate text-sm font-semibold theme-text-strong">{post.author || "--"}</p>
             </div>
-            <div className="rounded-lg border theme-border theme-panel-subtle p-4">
-              <p className="text-[0.68rem] font-semibold theme-eyebrow">
+            <div className="rounded-[1.2rem] border theme-border theme-panel-subtle p-4">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Category" : "Danh mục"}
               </p>
               <p className="mt-1 truncate text-sm font-semibold theme-text-strong">
@@ -480,7 +480,7 @@ function NewsDeleteConfirmDialog({
             </div>
           </div>
 
-          <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-600 dark:text-red-100">
+          <div className="rounded-[1.2rem] border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-600 dark:text-red-100">
             {locale === "en"
               ? "Deleting this article cannot be undone from the admin interface."
               : "Sau khi xóa, bạn không thể khôi phục bài viết này từ giao diện admin."}
@@ -491,14 +491,14 @@ function NewsDeleteConfirmDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete article" : "Xóa bài viết"}
@@ -594,7 +594,7 @@ export function AdminNewsList() {
         />
         <Link
           href="/admin/news/new"
-          className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+          className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
         >
           <Plus className="h-4 w-4" />
           {locale === "en" ? "Add news article" : "Thêm bài viết"}
@@ -604,7 +604,7 @@ export function AdminNewsList() {
       <Surface className="px-5 py-5 md:px-6">
         <div className="grid gap-3 xl:grid-cols-[minmax(0,1.4fr)_220px_220px_220px]">
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -614,20 +614,20 @@ export function AdminNewsList() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={locale === "en" ? "Search by title, slug, tag, author..." : "Tìm theo tiêu đề, slug, tag, tác giả..."}
-                className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
               />
             </div>
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Category" : "Danh mục"}
             </span>
             <select
               value={categoryFilter}
               onChange={(event) => setCategoryFilter(event.target.value)}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All categories" : "Tất cả danh mục"}</option>
               {categoryOptions.map((category) => (
@@ -639,14 +639,14 @@ export function AdminNewsList() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Author" : "Tác giả"}
             </span>
             <select
               value={authorFilter}
               onChange={(event) => setAuthorFilter(event.target.value)}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All authors" : "Tất cả tác giả"}</option>
               {authorOptions.map((author) => (
@@ -658,14 +658,14 @@ export function AdminNewsList() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               Tag
             </span>
             <select
               value={tagFilter}
               onChange={(event) => setTagFilter(event.target.value)}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All tags" : "Tất cả tag"}</option>
               {tagOptions.map((tag) => (
@@ -693,7 +693,7 @@ export function AdminNewsList() {
                   locale === "en" ? "Published" : "Ngày đăng",
                   locale === "en" ? "Actions" : "Thao tác",
                 ].map((label) => (
-                  <th key={label} className="px-4 py-3 text-xs font-semibold tracking-normal">
+                  <th key={label} className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                     {label}
                   </th>
                 ))}
@@ -711,7 +711,7 @@ export function AdminNewsList() {
                   <tr key={post.slug} className="border-b theme-border last:border-b-0">
                     <td className="px-4 py-4 text-xs font-semibold theme-text-soft">{startIndex + index + 1}</td>
                     <td className="px-4 py-4">
-                      <div className="h-16 w-24 overflow-hidden rounded-control border theme-border bg-[var(--panel-strong)]">
+                      <div className="h-16 w-24 overflow-hidden rounded-[1rem] border theme-border bg-[var(--panel-strong)]">
                         <img
                           src={post.featuredImageSrc || post.coverImageSrc}
                           alt={pickText(locale, post.featuredImageAlt ?? post.coverImageAlt) || pickText(locale, post.title)}
@@ -737,7 +737,7 @@ export function AdminNewsList() {
                       <div className="flex max-w-[15rem] flex-wrap gap-2">
                         {post.tags.length ? (
                           post.tags.map((tag) => (
-                            <span key={tag} className="rounded-control border theme-border px-2.5 py-1 text-xs theme-text-soft">
+                            <span key={tag} className="rounded-full border theme-border px-2.5 py-1 text-xs theme-text-soft">
                               #{tag}
                             </span>
                           ))
@@ -1200,10 +1200,10 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
       />
 
       <div className="sticky top-[5.75rem] z-50">
-        <div className="rounded-panel border theme-border-strong theme-panel-strong px-5 py-4">
+        <div className="rounded-[1.8rem] border theme-border-strong theme-panel-strong px-5 py-4 shadow-[0_18px_44px_rgba(15,23,42,0.1)] backdrop-blur-xl">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <p className="text-[0.72rem] font-semibold tracking-normal text-sky-700 dark:text-sky-200/80">
+              <p className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-sky-700 dark:text-sky-200/80">
                 {locale === "en" ? "Article actions" : "Tác vụ bài viết"}
               </p>
               <p className="mt-2 text-sm leading-7 theme-text-soft">
@@ -1223,7 +1223,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                 type="button"
                 disabled={!isDirty}
                 onClick={saveDraft}
-                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Newspaper className="h-4 w-4" />
                 {locale === "en" ? "Save article" : "Lưu bài viết"}
@@ -1231,7 +1231,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
               <button
                 type="button"
                 onClick={deleteCurrentPost}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <Trash2 className="h-4 w-4" />
                 {isCreateMode
@@ -1352,7 +1352,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                 <span className="text-sm theme-text-muted">
                   {locale === "en" ? "Cover image" : "Ảnh bìa"}
                 </span>
-                <div className="rounded-panel border theme-border theme-panel px-4 py-4">
+                <div className="rounded-[1.8rem] border theme-border theme-panel px-4 py-4">
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold theme-text-strong">
@@ -1363,11 +1363,11 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                           ? "JPG, PNG, or WEBP only. Maximum size: 2MB."
                           : "Chỉ chấp nhận JPG, PNG hoặc WEBP. Dung lượng tối đa: 2MB."}
                       </p>
-                      <p className="mt-2 text-xs tracking-normal theme-text-faint">
+                      <p className="mt-2 text-xs uppercase tracking-[0.18em] theme-text-faint">
                         {draft.coverImageSrc}
                       </p>
                     </div>
-                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold">
+                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold">
                       <ImagePlus className="h-4 w-4" />
                       {isUploadingCover
                         ? locale === "en"
@@ -1410,7 +1410,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                       }
                     />
 
-                    <div className="overflow-hidden rounded-lg border theme-border">
+                    <div className="overflow-hidden rounded-[1.4rem] border theme-border">
                       <img
                         src={draft.coverImageSrc}
                         alt={pickText(locale, draft.coverImageAlt) || "Cover preview"}
@@ -1419,7 +1419,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                     </div>
 
                     {coverUploadMessage ? (
-                      <div className="rounded-lg border border-sky-300/20 bg-sky-300/10 px-4 py-3 text-sm leading-7 text-sky-700 dark:text-sky-100">
+                      <div className="rounded-[1.3rem] border border-sky-300/20 bg-sky-300/10 px-4 py-3 text-sm leading-7 text-sky-700 dark:text-sky-100">
                         {coverUploadMessage}
                       </div>
                     ) : null}
@@ -1431,7 +1431,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                 <span className="text-sm theme-text-muted">
                   {locale === "en" ? "Featured image" : "Ảnh nổi bật"}
                 </span>
-                <div className="rounded-panel border theme-border theme-panel px-4 py-4">
+                <div className="rounded-[1.8rem] border theme-border theme-panel px-4 py-4">
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold theme-text-strong">
@@ -1442,12 +1442,12 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                           ? "Used in the newsroom list and article previews. JPG, PNG, or WEBP only. Maximum size: 2MB."
                           : "Dùng trong danh sách newsroom và phần xem trước bài viết. Chỉ chấp nhận JPG, PNG hoặc WEBP. Dung lượng tối đa: 2MB."}
                       </p>
-                      <p className="mt-2 text-xs tracking-normal theme-text-faint">
+                      <p className="mt-2 text-xs uppercase tracking-[0.18em] theme-text-faint">
                         {draft.featuredImageSrc || draft.coverImageSrc}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold">
+                      <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold">
                         <ImagePlus className="h-4 w-4" />
                         {isUploadingFeatured
                           ? locale === "en"
@@ -1485,7 +1485,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                               : current,
                           )
                         }
-                        className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                        className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                       >
                         {locale === "en" ? "Use cover image" : "Dùng ảnh bìa"}
                       </button>
@@ -1512,7 +1512,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                       }
                     />
 
-                    <div className="overflow-hidden rounded-lg border theme-border">
+                    <div className="overflow-hidden rounded-[1.4rem] border theme-border">
                       <img
                         src={draft.featuredImageSrc || draft.coverImageSrc}
                         alt={pickText(locale, draft.featuredImageAlt ?? draft.coverImageAlt) || "Featured preview"}
@@ -1521,7 +1521,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                     </div>
 
                     {featuredUploadMessage ? (
-                      <div className="rounded-lg border border-sky-300/20 bg-sky-300/10 px-4 py-3 text-sm leading-7 text-sky-700 dark:text-sky-100">
+                      <div className="rounded-[1.3rem] border border-sky-300/20 bg-sky-300/10 px-4 py-3 text-sm leading-7 text-sky-700 dark:text-sky-100">
                         {featuredUploadMessage}
                       </div>
                     ) : null}
@@ -1575,7 +1575,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                       : current,
                   )
                 }
-                className="theme-button-secondary rounded-control px-4 py-2.5 text-sm font-semibold"
+                className="theme-button-secondary rounded-full px-4 py-2.5 text-sm font-semibold"
               >
                 {locale === "en" ? "Add highlight" : "Thêm điểm nhấn"}
               </button>
@@ -1600,7 +1600,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                             : current,
                         )
                       }
-                      className="theme-button-danger rounded-control px-3 py-2 text-xs font-semibold"
+                      className="theme-button-danger rounded-full px-3 py-2 text-xs font-semibold"
                     >
                       {locale === "en" ? "Remove" : "Xóa"}
                     </button>
@@ -1645,7 +1645,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => appendContentBlock("paragraph")}
-                  className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
+                  className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                 >
                   <Text className="h-4 w-4" />
                   {locale === "en" ? "Add paragraph" : "Thêm đoạn văn"}
@@ -1653,7 +1653,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => appendContentBlock("image")}
-                  className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
+                  className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                 >
                   <ImagePlus className="h-4 w-4" />
                   {locale === "en" ? "Add image" : "Thêm hình ảnh"}
@@ -1701,7 +1701,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                                   : current,
                               );
                             }}
-                            className="theme-admin-select rounded-control border px-3 py-2 text-sm font-semibold outline-none"
+                            className="theme-admin-select rounded-full border px-3 py-2 text-sm font-semibold outline-none"
                           >
                             <option value="paragraph">paragraph</option>
                             <option value="image">image</option>
@@ -1772,7 +1772,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                       </div>
 
                       {isCollapsed ? (
-                        <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-soft">
+                        <div className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-soft">
                           {block.type === "paragraph"
                             ? locale === "en"
                               ? "Paragraph editor collapsed."
@@ -1805,7 +1805,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                           <span className="text-sm theme-text-muted">
                             {locale === "en" ? "Image upload" : "Tải hình ảnh"}
                           </span>
-                          <div className="rounded-panel border theme-border theme-panel px-4 py-4">
+                          <div className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
                             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                               <div className="min-w-0">
                                 <p className="text-sm font-semibold theme-text-strong">
@@ -1819,12 +1819,12 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                                     : "Chỉ chấp nhận JPG, PNG hoặc WEBP. Dung lượng tối đa: 2MB."}
                                 </p>
                                 {block.src ? (
-                                  <p className="mt-2 text-xs tracking-normal theme-text-faint">
+                                  <p className="mt-2 text-xs uppercase tracking-[0.18em] theme-text-faint">
                                     {block.src}
                                   </p>
                                 ) : null}
                               </div>
-                              <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold">
+                              <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold">
                                 <ImagePlus className="h-4 w-4" />
                                 {uploadingContentIndex === index
                                   ? locale === "en"
@@ -1852,7 +1852,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
                             </div>
 
                             {block.src ? (
-                              <div className="mt-4 inline-flex max-w-full overflow-hidden rounded-lg border theme-border bg-white/60 dark:bg-white/[0.03]">
+                              <div className="mt-4 inline-flex max-w-full overflow-hidden rounded-[1.3rem] border theme-border bg-white/60 dark:bg-white/[0.03]">
                                 <img
                                   src={block.src}
                                   alt={pickText(locale, block.alt) || "Body image preview"}
@@ -1863,7 +1863,7 @@ function AdminNewsEditorInner({ slug }: { slug: string }) {
 
                             {contentUploadFeedback?.index === index ? (
                               <div
-                                className={`mt-4 rounded-lg border px-4 py-3 text-sm leading-7 ${
+                                className={`mt-4 rounded-[1.3rem] border px-4 py-3 text-sm leading-7 ${
                                   contentUploadFeedback.tone === "error"
                                     ? "border-rose-300/20 bg-rose-300/10 text-rose-700 dark:text-rose-100"
                                     : "border-sky-300/20 bg-sky-300/10 text-sky-700 dark:text-sky-100"

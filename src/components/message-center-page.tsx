@@ -656,7 +656,7 @@ export function MessageCenterPage() {
   if (!isAuthenticated) {
     return (
       <Surface className="mx-auto max-w-3xl px-6 py-10 text-center">
-        <p className="text-xs font-semibold theme-eyebrow">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
           {locale === "en" ? "Sign in required" : "Cần đăng nhập"}
         </p>
         <h1 className="theme-heading mt-4 text-3xl font-semibold theme-text-strong">
@@ -664,7 +664,7 @@ export function MessageCenterPage() {
         </h1>
         <Link
           href="/auth"
-          className="theme-button-primary mt-7 inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+          className="theme-button-primary mt-7 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
         >
           {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
           <ArrowRight className="h-4 w-4" />
@@ -676,26 +676,26 @@ export function MessageCenterPage() {
   return (
     <div className="flex h-[calc(100dvh-8.5rem)] min-h-0 flex-col gap-4 overflow-hidden">
       {pageNotice ? (
-        <div className="rounded-lg border border-emerald-300/40 bg-emerald-400/12 px-5 py-4 text-sm font-semibold text-emerald-800 dark:text-emerald-100">
+        <div className="rounded-[1.35rem] border border-emerald-300/40 bg-emerald-400/12 px-5 py-4 text-sm font-semibold text-emerald-800 shadow-[0_18px_42px_rgba(16,185,129,0.12)] dark:text-emerald-100">
           {pageNotice}
         </div>
       ) : null}
-      <section className="min-h-0 flex-1 overflow-hidden rounded-panel border theme-border-strong theme-panel">
+      <section className="theme-card-shadow-soft min-h-0 flex-1 overflow-hidden rounded-[2rem] border theme-border-strong theme-panel">
         <div className="grid h-full min-h-0 lg:grid-cols-[360px_minmax(0,1fr)]">
           <aside className="flex min-h-0 flex-col border-b theme-border bg-white/42 p-4 dark:bg-white/4 lg:border-b-0 lg:border-r">
             <div className="flex items-center gap-3 px-1 py-2">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-400/24 bg-sky-500/12 text-sky-600 dark:text-sky-200">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-sky-400/24 bg-sky-500/12 text-sky-600 dark:text-sky-200">
                 <MessageCircle className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold theme-eyebrow">
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                   {locale === "en" ? "Message center" : "Trung tâm tin nhắn"}
                 </p>
               </div>
             </div>
 
             <div className="relative mt-5">
-              <div className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
+              <div className="theme-panel-subtle flex items-center gap-3 rounded-[1.35rem] border theme-border px-4 py-3">
                 <Search className="h-4 w-4 shrink-0 theme-accent" />
                 <input
                   value={searchEmail}
@@ -706,7 +706,7 @@ export function MessageCenterPage() {
               </div>
 
               {(searchResult || hasSearchedExactEmail || isSearchBusy) && searchEmail.trim().includes("@") ? (
-                <div className="shadow-sm absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-lg border theme-border theme-panel">
+                <div className="theme-card-shadow-soft absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-[1.4rem] border theme-border theme-panel backdrop-blur-xl">
                   {isSearchBusy ? (
                     <p className="px-4 py-4 text-sm theme-text-muted">
                       {locale === "en" ? "Checking exact email..." : "Đang kiểm tra email chính xác..."}
@@ -739,7 +739,7 @@ export function MessageCenterPage() {
 
             <div className="mt-5 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
               {isLoading ? (
-                <p className="rounded-lg border theme-border theme-panel-subtle px-4 py-4 text-sm theme-text-muted">
+                <p className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-4 text-sm theme-text-muted">
                   {locale === "en" ? "Loading conversations..." : "Đang tải cuộc trò chuyện..."}
                 </p>
               ) : conversations.length ? (
@@ -751,11 +751,11 @@ export function MessageCenterPage() {
                     <div
                       key={conversation.id}
                       className={cn(
-                        "group flex items-center gap-2 rounded-lg border px-3 py-3 transition",
+                        "group flex items-center gap-2 rounded-[1.35rem] border px-3 py-3 transition",
                         isActive
-                          ? "border-sky-300/38 bg-sky-500/12"
+                          ? "border-sky-300/38 bg-sky-500/12 shadow-[0_16px_38px_rgba(14,165,233,0.12)]"
                           : conversation.unreadCount > 0
-                            ? "border-orange-300/45 bg-orange-400/10"
+                            ? "border-orange-300/45 bg-orange-400/10 shadow-[0_16px_34px_rgba(249,115,22,0.12)]"
                             : conversation.isOrganizer
                               ? "border-cyan-300/35 bg-cyan-400/10 hover:border-cyan-300/50"
                               : "theme-border theme-panel-subtle hover:border-sky-300/26 hover:bg-[rgba(23,114,208,0.06)]",
@@ -779,12 +779,12 @@ export function MessageCenterPage() {
                             </span>
                             <span className="flex shrink-0 items-center gap-1.5">
                               {conversation.isOrganizer ? (
-                                <span className="rounded-control border border-cyan-300/34 bg-cyan-400/12 px-2 py-0.5 text-[0.62rem] font-bold tracking-normal text-cyan-800 dark:text-cyan-100">
+                                <span className="rounded-full border border-cyan-300/34 bg-cyan-400/12 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-cyan-800 dark:text-cyan-100">
                                   {locale === "en" ? "Support" : "Hỗ trợ"}
                                 </span>
                               ) : null}
                               {conversation.unreadCount > 0 ? (
-                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-control bg-rose-700 px-1.5 text-[0.68rem] font-bold text-white">
+                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[linear-gradient(135deg,#fb7185,#f97316)] px-1.5 text-[0.68rem] font-bold text-white shadow-[0_10px_22px_rgba(249,115,22,0.24)]">
                                   {conversation.unreadCount}
                                 </span>
                               ) : null}
@@ -820,7 +820,7 @@ export function MessageCenterPage() {
                   );
                 })
               ) : (
-                <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-5 text-sm theme-text-muted">
+                <div className="rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-5 text-sm theme-text-muted">
                   <Inbox className="mb-3 h-5 w-5 theme-accent" />
                   {locale === "en"
                     ? "No conversations yet. Search an exact email to start one."
@@ -850,14 +850,14 @@ export function MessageCenterPage() {
                       </p>
                     ) : null}
                   </div>
-                  <span className="hidden rounded-control border theme-border theme-panel-subtle px-3 py-1.5 text-xs font-semibold tracking-normal theme-text-soft sm:inline-flex">
+                  <span className="hidden rounded-full border theme-border theme-panel-subtle px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] theme-text-soft sm:inline-flex">
                     {formatMessageSenderRole(locale, activeParticipant.role)}
                   </span>
                 </div>
 
                 <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-4 md:px-5">
                   {showFirstMessageNotice ? (
-                    <div className="rounded-panel border border-amber-300/34 bg-amber-400/12 px-4 py-4">
+                    <div className="rounded-[1.5rem] border border-amber-300/34 bg-amber-400/12 px-4 py-4">
                       <div className="flex gap-3">
                         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-200" />
                         <div>
@@ -875,7 +875,7 @@ export function MessageCenterPage() {
                   ) : null}
 
                   {showReceiverFirstMessageNotice ? (
-                    <div className="rounded-panel border border-sky-300/34 bg-sky-400/12 px-4 py-4">
+                    <div className="rounded-[1.5rem] border border-sky-300/34 bg-sky-400/12 px-4 py-4">
                       <div className="flex gap-3">
                         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-sky-200" />
                         <div>
@@ -893,7 +893,7 @@ export function MessageCenterPage() {
                   ) : null}
 
                   {activeConversation?.isOrganizer && activeMessages.length === 0 ? (
-                    <div className="rounded-panel border border-cyan-300/34 bg-cyan-400/12 px-4 py-4">
+                    <div className="rounded-[1.5rem] border border-cyan-300/34 bg-cyan-400/12 px-4 py-4">
                       <div className="flex gap-3">
                         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-200" />
                         <div>
@@ -911,7 +911,7 @@ export function MessageCenterPage() {
                   ) : null}
 
                   {requestPending ? (
-                    <div className="mx-auto max-w-xl rounded-control border theme-border theme-panel-subtle px-4 py-2 text-center text-xs font-semibold theme-text-soft">
+                    <div className="mx-auto max-w-xl rounded-full border theme-border theme-panel-subtle px-4 py-2 text-center text-xs font-semibold theme-text-soft">
                       {locale === "en"
                         ? "Waiting for the receiver to reply before more messages can be sent."
                         : "Đang chờ người nhận phản hồi trước khi có thể gửi thêm tin nhắn."}
@@ -931,18 +931,18 @@ export function MessageCenterPage() {
                           <div
                             onContextMenu={(event) => openMessageActionMenu(event, message)}
                             className={cn(
-                              "max-w-[72%] rounded-control px-3 py-2",
+                              "max-w-[72%] rounded-[1.05rem] px-3 py-2 shadow-[0_10px_22px_rgba(15,23,42,0.07)]",
                               isDeletedMessage
                                 ? "border border-dashed theme-border theme-panel-subtle theme-text-muted shadow-none"
                                 : isOwnMessage
-                                ? "bg-[var(--action)] text-white"
+                                ? "bg-[linear-gradient(135deg,#38bdf8,#2563eb)] text-white"
                                 : "border theme-border theme-panel-subtle theme-text-strong",
                             )}
                           >
                             {activeConversation?.isOrganizer ? (
                               <p
                                 className={cn(
-                                  "mb-1 text-[0.68rem] font-semibold tracking-normal",
+                                  "mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em]",
                                   isOwnMessage && !isDeletedMessage ? "text-white/72" : "theme-text-faint",
                                 )}
                               >
@@ -984,7 +984,7 @@ export function MessageCenterPage() {
 
                 <div className="border-t theme-border px-5 py-5 md:px-6">
                   {statusMessage ? (
-                    <div className="mb-3 rounded-lg border border-amber-300/34 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-100">
+                    <div className="mb-3 rounded-2xl border border-amber-300/34 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-100">
                       {statusMessage}
                     </div>
                   ) : null}
@@ -1005,7 +1005,7 @@ export function MessageCenterPage() {
                             ? "Type a message..."
                             : "Nhập tin nhắn..."
                       }
-                      className="theme-placeholder min-h-12 flex-1 resize-none rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm leading-6 theme-text-strong outline-none disabled:cursor-not-allowed disabled:opacity-55"
+                      className="theme-placeholder min-h-12 flex-1 resize-none rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-3 text-sm leading-6 theme-text-strong outline-none disabled:cursor-not-allowed disabled:opacity-55"
                     />
                     <button
                       type="button"
@@ -1039,7 +1039,7 @@ export function MessageCenterPage() {
       </section>
       {messageActionMenu ? (
         <div
-          className="fixed z-[90] rounded-control border theme-border-strong theme-panel p-1.5"
+          className="fixed z-[90] rounded-[1rem] border theme-border-strong theme-panel p-1.5 shadow-[0_18px_44px_rgba(15,23,42,0.18)]"
           style={{ left: messageActionMenu.x, top: messageActionMenu.y }}
           onClick={(event) => event.stopPropagation()}
         >
@@ -1049,7 +1049,7 @@ export function MessageCenterPage() {
               setMessageToDelete(messageActionMenu.message);
               setMessageActionMenu(null);
             }}
-            className="flex w-full min-w-44 items-center gap-2 rounded-control px-3 py-2.5 text-left text-sm font-semibold text-rose-700 transition hover:bg-rose-500/10 dark:text-rose-100"
+            className="flex w-full min-w-44 items-center gap-2 rounded-[0.75rem] px-3 py-2.5 text-left text-sm font-semibold text-rose-700 transition hover:bg-rose-500/10 dark:text-rose-100"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete message" : "Xóa tin nhắn"}
@@ -1057,16 +1057,16 @@ export function MessageCenterPage() {
         </div>
       ) : null}
       {messageToDelete ? (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-slate-950/55 px-4">
+        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-slate-950/55 px-4 backdrop-blur-sm">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-message-title"
-            className="shadow-sm w-full max-w-lg rounded-panel border theme-border-strong theme-panel p-5"
+            className="theme-card-shadow-soft w-full max-w-lg rounded-[1.8rem] border theme-border-strong theme-panel p-5"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold theme-eyebrow">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                   {locale === "en" ? "Delete message" : "Xóa tin nhắn"}
                 </p>
                 <h2 id="delete-message-title" className="theme-heading mt-3 text-2xl font-semibold theme-text-strong">
@@ -1084,13 +1084,13 @@ export function MessageCenterPage() {
               </button>
             </div>
 
-            <div className="mt-5 rounded-lg border border-rose-200/60 bg-rose-500/8 px-4 py-4 text-sm leading-7 text-rose-800 dark:border-rose-300/20 dark:bg-rose-400/10 dark:text-rose-100">
+            <div className="mt-5 rounded-[1.3rem] border border-rose-200/60 bg-rose-500/8 px-4 py-4 text-sm leading-7 text-rose-800 dark:border-rose-300/20 dark:bg-rose-400/10 dark:text-rose-100">
               {locale === "en"
                 ? "This deletes the message for everyone in this conversation and replaces it with a deleted-message notice."
                 : "Tin nhắn sẽ bị xóa với tất cả người trong cuộc trò chuyện này và được thay bằng thông báo tin nhắn đã bị xóa."}
             </div>
 
-            <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm leading-6 theme-text-muted">
+            <div className="mt-4 rounded-[1.2rem] border theme-border theme-panel-subtle px-4 py-3 text-sm leading-6 theme-text-muted">
               {messageToDelete.body}
             </div>
 
@@ -1099,7 +1099,7 @@ export function MessageCenterPage() {
                 type="button"
                 onClick={closeMessageDeleteDialog}
                 disabled={isDeletingMessage}
-                className="inline-flex items-center justify-center rounded-control border theme-border theme-panel-subtle px-5 py-3 text-sm font-semibold theme-text-strong transition hover:border-sky-300/30 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-full border theme-border theme-panel-subtle px-5 py-3 text-sm font-semibold theme-text-strong transition hover:border-sky-300/30 disabled:opacity-50"
               >
                 {locale === "en" ? "Close" : "Đóng"}
               </button>
@@ -1107,7 +1107,7 @@ export function MessageCenterPage() {
                 type="button"
                 onClick={confirmDeleteMessage}
                 disabled={isDeletingMessage}
-                className="inline-flex items-center justify-center rounded-control bg-rose-700 px-5 py-3 text-sm font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#fb7185,#ef4444)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_42px_rgba(239,68,68,0.22)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isDeletingMessage
                   ? locale === "en"
@@ -1122,16 +1122,16 @@ export function MessageCenterPage() {
         </div>
       ) : null}
       {conversationToDelete ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 px-4">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 px-4 backdrop-blur-sm">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-conversation-title"
-            className="shadow-sm w-full max-w-lg rounded-panel border theme-border-strong theme-panel p-5"
+            className="theme-card-shadow-soft w-full max-w-lg rounded-[1.8rem] border theme-border-strong theme-panel p-5"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold theme-eyebrow">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                   {locale === "en" ? "Delete conversation" : "Xóa cuộc trò chuyện"}
                 </p>
                 <h2 id="delete-conversation-title" className="theme-heading mt-3 text-2xl font-semibold theme-text-strong">
@@ -1149,7 +1149,7 @@ export function MessageCenterPage() {
               </button>
             </div>
 
-            <div className="mt-5 rounded-lg border border-rose-200/60 bg-rose-500/8 px-4 py-4 text-sm leading-7 text-rose-800 dark:border-rose-300/20 dark:bg-rose-400/10 dark:text-rose-100">
+            <div className="mt-5 rounded-[1.3rem] border border-rose-200/60 bg-rose-500/8 px-4 py-4 text-sm leading-7 text-rose-800 dark:border-rose-300/20 dark:bg-rose-400/10 dark:text-rose-100">
               {locale === "en"
                 ? "This action cannot be reversed. The conversation will be removed only from your message center; the other person will still keep their copy."
                 : "Thao tác này không thể khôi phục. Cuộc trò chuyện chỉ bị xóa khỏi trung tâm tin nhắn của bạn; người còn lại vẫn giữ cuộc trò chuyện của họ."}
@@ -1160,7 +1160,7 @@ export function MessageCenterPage() {
                 type="button"
                 onClick={closeDeleteDialog}
                 disabled={isDeletingConversation}
-                className="inline-flex items-center justify-center rounded-control border theme-border theme-panel-subtle px-5 py-3 text-sm font-semibold theme-text-strong transition hover:border-sky-300/30 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-full border theme-border theme-panel-subtle px-5 py-3 text-sm font-semibold theme-text-strong transition hover:border-sky-300/30 disabled:opacity-50"
               >
                 {locale === "en" ? "Close" : "Đóng"}
               </button>
@@ -1168,7 +1168,7 @@ export function MessageCenterPage() {
                 type="button"
                 onClick={confirmDeleteConversation}
                 disabled={isDeletingConversation}
-                className="inline-flex items-center justify-center rounded-control bg-rose-700 px-5 py-3 text-sm font-semibold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#fb7185,#ef4444)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_42px_rgba(239,68,68,0.22)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isDeletingConversation
                   ? locale === "en"

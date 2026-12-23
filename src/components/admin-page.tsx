@@ -108,7 +108,7 @@ function OverviewSection() {
           },
         ].map((item) => (
           <Surface key={item.label} className="px-5 py-5">
-            <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-sky-200/80">
               {item.label}
             </p>
             <p className="mt-4 text-4xl font-semibold theme-text-strong">{item.value}</p>
@@ -154,7 +154,7 @@ function OverviewSection() {
                   : "Tải tệp `.xlsx` để ban tổ chức review và lập báo cáo offline.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-panel border theme-border theme-panel px-4 py-4">
+            <div key={item.title} className="rounded-[1.75rem] border theme-border theme-panel px-4 py-4">
               <p className="text-lg font-semibold theme-text-strong">{item.title}</p>
               <p className="mt-3 text-sm leading-7 theme-text-muted">{item.body}</p>
             </div>
@@ -194,7 +194,7 @@ function TableHeader({
         <button
           type="button"
           onClick={onExport}
-          className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+          className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
         >
           <Download className="h-4 w-4" />
           {exportLabel}
@@ -226,7 +226,7 @@ function TableFilterField({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}
-      className="theme-placeholder w-full rounded-lg border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none"
+      className="theme-placeholder w-full rounded-xl border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none"
     />
   );
 }
@@ -417,7 +417,7 @@ function UsersTableSection() {
               type="button"
               onClick={() => setBulkDialog("selected")}
               disabled={selectedRows.length === 0 || bulkDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -426,7 +426,7 @@ function UsersTableSection() {
               type="button"
               onClick={() => setBulkDialog("all")}
               disabled={filteredRows.length === 0 || bulkDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete all users" : "Xóa tất cả người dùng"}
@@ -504,7 +504,7 @@ function UsersTableSection() {
                   <select
                     value={filters.role}
                     onChange={(event) => setFilters((current) => ({ ...current, role: event.target.value }))}
-                    className="theme-admin-select w-full rounded-lg border px-3 py-2 text-xs font-semibold outline-none"
+                    className="theme-admin-select w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
                   >
                     <option value="all">{locale === "en" ? "All roles" : "Tất cả vai trò"}</option>
                     <option value="student">{locale === "en" ? "Participant" : "Thí sinh"}</option>
@@ -514,7 +514,7 @@ function UsersTableSection() {
                   <select
                     value={filters.status}
                     onChange={(event) => setFilters((current) => ({ ...current, status: event.target.value }))}
-                    className="theme-admin-select w-full rounded-lg border px-3 py-2 text-xs font-semibold outline-none"
+                    className="theme-admin-select w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
                   >
                     <option value="all">{locale === "en" ? "All statuses" : "Tất cả trạng thái"}</option>
                     <option value="round-1">{locale === "en" ? "Round 1" : "Vòng 1"}</option>
@@ -530,7 +530,7 @@ function UsersTableSection() {
                     onChange={(event) =>
                       setFilters((current) => ({ ...current, emailVerification: event.target.value }))
                     }
-                    className="theme-admin-select w-full rounded-lg border px-3 py-2 text-xs font-semibold outline-none"
+                    className="theme-admin-select w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
                   >
                     <option value="all">{locale === "en" ? "All states" : "Tất cả trạng thái"}</option>
                     <option value="verified">{locale === "en" ? "Verified" : "Đã kích hoạt"}</option>
@@ -678,17 +678,17 @@ function UsersTableSection() {
           <button
             type="button"
             aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-            className="absolute inset-0 cursor-default bg-slate-950/55"
+            className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
             onClick={() => setDeleteCandidate(null)}
           />
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-full max-w-lg overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
+            className="relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
           >
-            <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
+            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.14),rgba(59,130,246,0.08))] px-6 py-5">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
                   <AlertTriangle className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -705,26 +705,26 @@ function UsersTableSection() {
             </div>
 
             <div className="grid gap-3 px-6 py-5 text-sm sm:grid-cols-2">
-              <div className="rounded-lg border theme-border theme-panel-subtle p-4">
-                <p className="text-[0.68rem] font-semibold theme-eyebrow">
+              <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                   {locale === "en" ? "Participant" : "Thí sinh"}
                 </p>
                 <p className="mt-1 font-semibold theme-text-strong">{deleteCandidate.name}</p>
               </div>
-              <div className="rounded-lg border theme-border theme-panel-subtle p-4">
-                <p className="text-[0.68rem] font-semibold theme-eyebrow">
+              <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                   {locale === "en" ? "Student ID" : "Mã sinh viên"}
                 </p>
                 <p className="mt-1 font-semibold theme-text-strong">{deleteCandidate.studentId || "--"}</p>
               </div>
-              <div className="rounded-lg border theme-border theme-panel-subtle p-4 sm:col-span-2">
-                <p className="text-[0.68rem] font-semibold theme-eyebrow">
+              <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4 sm:col-span-2">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                   {locale === "en" ? "Email" : "Email"}
                 </p>
                 <p className="mt-1 break-words font-semibold theme-text-strong">{deleteCandidate.email}</p>
               </div>
-              <div className="rounded-lg border theme-border theme-panel-subtle p-4 sm:col-span-2">
-                <p className="text-[0.68rem] font-semibold theme-eyebrow">
+              <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4 sm:col-span-2">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                   {locale === "en" ? "Team" : "Đội thi"}
                 </p>
                 <p className="mt-1 font-semibold theme-text-strong">{deleteCandidate.teamName || "--"}</p>
@@ -735,7 +735,7 @@ function UsersTableSection() {
               <button
                 type="button"
                 onClick={() => setDeleteCandidate(null)}
-                className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold"
+                className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -745,7 +745,7 @@ function UsersTableSection() {
                   deleteUserByAdmin(deleteCandidate.id);
                   setDeleteCandidate(null);
                 }}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <Trash2 className="h-4 w-4" />
                 {locale === "en" ? "Delete participant" : "Xóa thí sinh"}
@@ -891,7 +891,7 @@ function TeamsTableSection() {
               type="button"
               onClick={() => setBulkDialog("selected")}
               disabled={selectedRows.length === 0 || bulkDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -900,7 +900,7 @@ function TeamsTableSection() {
               type="button"
               onClick={() => setBulkDialog("all")}
               disabled={filteredRows.length === 0 || bulkDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete all teams" : "Xóa tất cả đội"}
@@ -912,7 +912,7 @@ function TeamsTableSection() {
       <Surface className="px-5 py-5 md:px-6">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.45fr)_200px]">
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -928,14 +928,14 @@ function TeamsTableSection() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Stage" : "Vòng"}
             </span>
             <select
               value={stageFilter}
               onChange={(event) => setStageFilter(event.target.value as typeof stageFilter)}
-              className="theme-admin-select theme-field h-11 w-full rounded-lg border px-3 text-sm outline-none"
+              className="theme-admin-select theme-field h-11 w-full rounded-xl border px-3 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All stages" : "Tất cả vòng"}</option>
               <option value="round-1">{locale === "en" ? "Round 1" : "Vòng 1"}</option>

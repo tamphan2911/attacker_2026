@@ -23,7 +23,7 @@ import { GradientAvatar, SectionHeading, StatusPill, Surface } from "@/component
 import type { CompetitionStage, TeamFinalOutcome, TeamProfile, UserProfile, UserRole } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 
 const teamFinalOutcomeOptions: Array<{ value: TeamFinalOutcome; label: { en: string; vi: string } }> = [
   { value: "champion", label: { en: "Champion", vi: "Quán quân" } },
@@ -138,7 +138,7 @@ export function AdminUserEditor({ userId }: { userId: string }) {
           <button
             type="button"
             onClick={() => setDraft(user)}
-            className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -146,7 +146,7 @@ export function AdminUserEditor({ userId }: { userId: string }) {
             type="button"
             disabled={!isDirty || isLocked || supporterRoleBlockedByTeam}
             onClick={() => updateUserByAdmin(user.id, draft)}
-            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save changes" : "Lưu thay đổi"}
           </button>
@@ -154,7 +154,7 @@ export function AdminUserEditor({ userId }: { userId: string }) {
             type="button"
             disabled={isLocked}
             onClick={handleDelete}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete user" : "Xóa người dùng"}
@@ -164,7 +164,7 @@ export function AdminUserEditor({ userId }: { userId: string }) {
 
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Surface className="px-6 py-6 md:px-8 md:py-8">
-          <div className="mb-6 flex items-center gap-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+          <div className="mb-6 flex items-center gap-4 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
             <GradientAvatar
               label={draft.name}
               tone={draft.avatarTone}
@@ -268,7 +268,7 @@ export function AdminUserEditor({ userId }: { userId: string }) {
                   : "Khi đổi thí sinh sang supporter, hệ thống sẽ tạo referal code duy nhất sau khi lưu."}
               </p>
               {supporterRoleBlockedByTeam ? (
-                <p className="rounded-lg border border-amber-300/50 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
+                <p className="rounded-xl border border-amber-300/50 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
                   {locale === "en"
                     ? "This user is still in a team. Remove them from the team or transfer leadership before changing the role to supporter."
                     : "Người dùng này vẫn đang ở trong một đội. Hãy xóa khỏi đội hoặc chuyển đội trưởng trước khi đổi vai trò sang supporter."}
@@ -359,36 +359,36 @@ export function AdminUserEditor({ userId }: { userId: string }) {
         </Surface>
 
         <Surface className="h-fit px-6 py-6">
-          <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
             {locale === "en" ? "Record status" : "Trạng thái bản ghi"}
           </p>
           <div className="mt-5 space-y-4">
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">ID</p>
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">ID</p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">{user.id}</p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Student ID" : "Mã số sinh viên"}
               </p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">{user.studentId || "-"}</p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Providers" : "Nhà cung cấp"}
               </p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">{user.providers.join(", ")}</p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Referal code" : "Referal code"}
               </p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">
                 {draft.supporterReferralCode || (draft.role === "supporter" ? (locale === "en" ? "Generated after saving" : "Tạo sau khi lưu") : "-")}
               </p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Email activation" : "Kích hoạt email"}
               </p>
               <div className="mt-2">
@@ -397,8 +397,8 @@ export function AdminUserEditor({ userId }: { userId: string }) {
                 </StatusPill>
               </div>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Current team" : "Đội hiện tại"}
               </p>
               {team ? (
@@ -409,14 +409,14 @@ export function AdminUserEditor({ userId }: { userId: string }) {
                 <p className="mt-2 text-sm theme-text-soft">-</p>
               )}
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Bio" : "Giới thiệu"}
               </p>
               <p className="mt-2 text-sm leading-7 theme-text-muted">{user.bio || "-"}</p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Protection" : "Bảo vệ"}
               </p>
               {isLocked ? (
@@ -510,7 +510,7 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
           <button
             type="button"
             onClick={() => setDraft(team)}
-            className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -518,14 +518,14 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
             type="button"
             disabled={!isDirty}
             onClick={() => updateTeamByAdmin(team.id, draft)}
-            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save changes" : "Lưu thay đổi"}
           </button>
           <button
             type="button"
             onClick={handleDelete}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete team" : "Xóa đội"}
@@ -535,7 +535,7 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
 
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Surface className="px-6 py-6 md:px-8 md:py-8">
-          <div className="mb-6 flex items-center gap-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+          <div className="mb-6 flex items-center gap-4 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
             <GradientAvatar
               label={draft.name}
               tone={draft.avatarTone}
@@ -688,16 +688,16 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
         </Surface>
 
         <Surface className="h-fit px-6 py-6">
-          <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
             {locale === "en" ? "Team summary" : "Tổng quan đội"}
           </p>
           <div className="mt-5 space-y-4">
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">ID</p>
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">ID</p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">{team.id}</p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Members" : "Thành viên"}
               </p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">{team.memberIds.length}</p>
@@ -709,8 +709,8 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
                 ))}
               </div>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Competition status" : "Trạng thái thi đấu"}
               </p>
               <div className="mt-2">
@@ -722,8 +722,8 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
                 {pickTeamDisplayStatusDescription(locale, draft, new Date(), timelineItems)}
               </p>
             </div>
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs tracking-normal theme-text-soft">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Created" : "Ngày tạo"}
               </p>
               <p className="mt-2 text-sm font-semibold theme-text-strong">

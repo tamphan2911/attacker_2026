@@ -55,7 +55,7 @@ function EssayAiEstimatePanel({
 
   return (
     <div
-      className={`mt-4 rounded-lg border px-4 py-4 ${
+      className={`mt-4 rounded-[1.35rem] border px-4 py-4 ${
         estimate.shouldWarn
           ? "border-amber-400/35 bg-amber-400/10"
           : "theme-border theme-panel-subtle"
@@ -63,7 +63,7 @@ function EssayAiEstimatePanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-normal theme-text-soft">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
             {locale === "en" ? "AI-like content estimate" : "Ước tính nội dung giống AI"}
           </p>
           <p className="mt-2 text-sm leading-6 theme-text-muted">
@@ -83,7 +83,7 @@ function EssayAiEstimatePanel({
           {estimate.reasons.map((reason) => (
             <span
               key={reason}
-              className="inline-flex rounded-control border theme-border bg-white/60 px-3 py-1 text-xs font-medium theme-text-soft dark:bg-white/[0.04]"
+              className="inline-flex rounded-full border theme-border bg-white/60 px-3 py-1 text-xs font-medium theme-text-soft dark:bg-white/[0.04]"
             >
               {reason}
             </span>
@@ -125,7 +125,7 @@ function ReviewPanel({
 }) {
   return (
     <Surface className="xl:sticky xl:top-24 px-5 py-5 md:px-6 md:py-6">
-      <p className="text-xs font-semibold theme-eyebrow">
+      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
         {locale === "en" ? "Judge scoring" : "Phiếu chấm"}
       </p>
       <h2 className="mt-3 text-2xl font-semibold theme-text-strong">{title}</h2>
@@ -133,7 +133,7 @@ function ReviewPanel({
 
       <div className="mt-5 space-y-4">
         <label className="space-y-2">
-          <span className="text-xs font-semibold tracking-normal theme-text-soft">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
             {locale === "en" ? `Score (0-${maxScore})` : `Điểm (0-${maxScore})`}
           </span>
           <input
@@ -143,24 +143,24 @@ function ReviewPanel({
             step={scoreStep}
             value={score}
             onChange={(event) => onScoreChange(event.target.value)}
-            className="theme-placeholder h-12 w-full rounded-lg border theme-border theme-panel px-4 text-sm theme-text-strong outline-none"
+            className="theme-placeholder h-12 w-full rounded-2xl border theme-border theme-panel px-4 text-sm theme-text-strong outline-none"
           />
         </label>
 
         <label className="space-y-2">
-          <span className="text-xs font-semibold tracking-normal theme-text-soft">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
             {locale === "en" ? "Judge note" : "Ghi chú chấm"}
           </span>
           <textarea
             rows={6}
             value={note}
             onChange={(event) => onNoteChange(event.target.value)}
-            className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
+            className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
           />
         </label>
 
         {scoredAt ? (
-          <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+          <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 text-emerald-500" />
               <div>
@@ -174,7 +174,7 @@ function ReviewPanel({
         ) : null}
 
         {message ? (
-          <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+          <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
             <p className="text-sm theme-text-soft">{message}</p>
           </div>
         ) : null}
@@ -183,7 +183,7 @@ function ReviewPanel({
           type="button"
           onClick={() => void onSubmit()}
           disabled={isSaving}
-          className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-60"
+          className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           {isSaving
@@ -300,7 +300,7 @@ export function JudgeRound1ScorePage({
       <Surface className="px-6 py-6 md:px-8 md:py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
               {locale === "en" ? "Judge dashboard / Round 1" : "Bảng chấm / Vòng 1"}
             </p>
             <h1 className="mt-3 text-3xl font-semibold theme-text-strong md:text-[2.6rem]">
@@ -314,7 +314,7 @@ export function JudgeRound1ScorePage({
           </div>
           <Link
             href="/judge-dashboard"
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" />
             {locale === "en" ? "Back to dashboard" : "Quay lại bảng chấm"}
@@ -343,7 +343,7 @@ export function JudgeRound1ScorePage({
             <div className="flex items-center gap-3">
               <NotebookPen className="h-5 w-5 text-sky-500" />
               <div>
-                <p className="text-xs font-semibold theme-eyebrow">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                   {locale === "en" ? "Essay responses" : "Bài làm tự luận"}
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold theme-text-strong">
@@ -355,7 +355,7 @@ export function JudgeRound1ScorePage({
             <div className="mt-6 space-y-5">
               {detail.essays.length ? (
                 detail.essays.map((essay) => (
-                  <div key={essay.questionId} className="rounded-panel border theme-border theme-panel px-5 py-5">
+                  <div key={essay.questionId} className="rounded-[1.8rem] border theme-border theme-panel px-5 py-5">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusPill tone="info">
                         {locale === "en" ? `Essay ${essay.order}` : `Tự luận ${essay.order}`}
@@ -364,16 +364,16 @@ export function JudgeRound1ScorePage({
                     </div>
                     <p className="mt-4 text-lg font-semibold leading-8 theme-text-strong">{pickRound1QuestionText(essay.prompt)}</p>
                     {essay.rubricNote ? (
-                      <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
-                        <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                      <div className="mt-4 rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                           {locale === "en" ? "Rubric note" : "Ghi chú rubric"}
                         </p>
                         <p className="mt-3 text-sm leading-7 theme-text-muted">{pickRound1QuestionText(essay.rubricNote)}</p>
                       </div>
                     ) : null}
                     <EssayAiEstimatePanel answerText={essay.answerText} locale={locale} />
-                    <div className="mt-4 rounded-panel border theme-border bg-white/78 px-4 py-4 dark:bg-white/[0.04]">
-                      <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <div className="mt-4 rounded-[1.5rem] border theme-border bg-white/78 px-4 py-4 dark:bg-white/[0.04]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                         {locale === "en" ? "Candidate answer" : "Câu trả lời của thí sinh"}
                       </p>
                       <p className="mt-3 whitespace-pre-wrap text-sm leading-8 theme-text-body">
@@ -381,8 +381,8 @@ export function JudgeRound1ScorePage({
                       </p>
                     </div>
                     {essay.aiComment ? (
-                      <div className="mt-4 rounded-lg border border-sky-500/20 bg-[var(--brand-tint)] px-4 py-4 text-slate-900 dark:border-sky-300/24 dark:bg-blue-400/10 dark:text-sky-50">
-                        <p className="text-xs font-semibold tracking-normal text-sky-700 dark:text-sky-200">
+                      <div className="mt-4 rounded-[1.35rem] border border-sky-500/20 bg-[linear-gradient(135deg,rgba(239,246,255,0.96),rgba(224,242,254,0.86))] px-4 py-4 text-slate-900 dark:border-sky-300/24 dark:bg-[linear-gradient(135deg,rgba(12,74,110,0.36),rgba(15,23,42,0.26))] dark:text-sky-50">
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sky-700 dark:text-sky-200">
                           {locale === "en" ? "GPT suggested comment" : "Nhận xét gợi ý từ GPT"}
                         </p>
                         <p className="mt-3 whitespace-pre-wrap text-sm leading-7">{essay.aiComment}</p>
@@ -391,7 +391,7 @@ export function JudgeRound1ScorePage({
                   </div>
                 ))
               ) : (
-                <div className="rounded-panel border theme-border theme-panel px-5 py-5">
+                <div className="rounded-[1.8rem] border theme-border theme-panel px-5 py-5">
                   <p className="text-sm leading-7 theme-text-muted">
                     {locale === "en"
                       ? "This submission does not have an archived essay payload yet. Newer Round 1 attempts store full essay content automatically."
@@ -404,7 +404,7 @@ export function JudgeRound1ScorePage({
         </div>
 
         <Surface className="xl:sticky xl:top-24 px-5 py-5 md:px-6 md:py-6">
-          <p className="text-xs font-semibold theme-eyebrow">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
             {locale === "en" ? "Judge scoring" : "Phiếu chấm"}
           </p>
           <h2 className="mt-3 text-2xl font-semibold theme-text-strong">
@@ -421,10 +421,10 @@ export function JudgeRound1ScorePage({
               {detail.essays.map((essay) => (
                 <label
                   key={essay.questionId}
-                  className="flex items-center justify-between gap-3 rounded-lg border theme-border theme-panel px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-[1.2rem] border theme-border theme-panel px-4 py-3"
                 >
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.2em] theme-text-soft">
                       {locale === "en" ? `Essay ${essay.order}` : `Tự luận ${essay.order}`}
                     </span>
                     <span className="mt-1 block truncate text-sm font-semibold theme-text-strong">
@@ -443,14 +443,14 @@ export function JudgeRound1ScorePage({
                     step={0.1}
                     value={questionScores[essay.questionId] ?? ""}
                     onChange={(event) => handleQuestionScoreChange(essay.questionId, event.target.value)}
-                    className="theme-placeholder h-11 w-20 shrink-0 rounded-lg border theme-border theme-panel px-3 text-center text-sm font-semibold theme-text-strong outline-none"
+                    className="theme-placeholder h-11 w-20 shrink-0 rounded-2xl border theme-border theme-panel px-3 text-center text-sm font-semibold theme-text-strong outline-none"
                   />
                 </label>
               ))}
             </div>
 
-            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Auto total" : "Tổng tự động"}
               </p>
               <p className="mt-2 text-3xl font-semibold theme-text-strong">
@@ -459,19 +459,19 @@ export function JudgeRound1ScorePage({
             </div>
 
             <label className="space-y-2">
-              <span className="text-xs font-semibold tracking-normal theme-text-soft">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Judge note" : "Ghi chú chấm"}
               </span>
               <textarea
                 rows={5}
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
               />
             </label>
 
             {scoredAt ? (
-              <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                   <div>
@@ -485,7 +485,7 @@ export function JudgeRound1ScorePage({
             ) : null}
 
             {message ? (
-              <div className="rounded-lg border border-amber-300/60 bg-amber-50 px-4 py-4 text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
+              <div className="rounded-[1.4rem] border border-amber-300/60 bg-amber-50 px-4 py-4 text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
                 <div className="flex items-start gap-3">
                   <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" />
                   <p className="text-sm font-medium">{message}</p>
@@ -497,7 +497,7 @@ export function JudgeRound1ScorePage({
               type="button"
               onClick={() => void handleSubmit()}
               disabled={isSaving}
-              className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {isSaving
@@ -643,7 +643,7 @@ export function JudgeTeamSubmissionScorePage({
       <Surface className="px-6 py-6 md:px-8 md:py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
               {detail.round === "round-2"
                 ? locale === "en"
                   ? "Judge dashboard / Round 2"
@@ -671,7 +671,7 @@ export function JudgeTeamSubmissionScorePage({
           </div>
           <Link
             href="/judge-dashboard"
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" />
             {locale === "en" ? "Back to dashboard" : "Quay lại bảng chấm"}
@@ -701,7 +701,7 @@ export function JudgeTeamSubmissionScorePage({
         <div className="space-y-6">
           <Surface className="px-6 py-6 md:px-8 md:py-8">
             <div>
-              <p className="text-xs font-semibold theme-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                 {locale === "en" ? "Submission summary" : "Tóm tắt bài nộp"}
               </p>
               <h2 className="mt-2 text-2xl font-semibold theme-text-strong">
@@ -721,7 +721,7 @@ export function JudgeTeamSubmissionScorePage({
 
           {isReportRubric ? (
             <Surface className="px-4 py-4 md:px-5 md:py-5">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                 {isEmerging
                   ? locale === "en"
                     ? "Emerging rubric table"
@@ -745,8 +745,8 @@ export function JudgeTeamSubmissionScorePage({
                       : "Dùng các mức hướng dẫn từ rubric chính thức Vòng 2. Điểm từng tiêu chí phải nằm trong mức tối đa riêng của tiêu chí đó."}
                   </p>
                 </div>
-                <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-3">
-                  <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                <div className="rounded-[1.2rem] border theme-border theme-panel-subtle px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] theme-text-soft">
                     {locale === "en" ? "Auto total" : "Tổng tự động"}
                   </p>
                   <p className="mt-1 text-2xl font-semibold theme-text-strong">
@@ -762,15 +762,15 @@ export function JudgeTeamSubmissionScorePage({
                 </div>
               </div>
 
-              <div className="mt-5 overflow-x-auto rounded-lg border theme-border">
+              <div className="mt-5 overflow-x-auto rounded-[1.35rem] border theme-border">
                 <table className="min-w-[1120px] w-full text-left text-xs">
                   <thead className="theme-panel-subtle">
                     <tr className="border-b theme-border">
-                      <th className="theme-admin-sticky-head sticky left-0 z-20 w-[190px] px-4 py-3 font-semibold tracking-normal theme-text-soft">
+                      <th className="theme-admin-sticky-head sticky left-0 z-20 w-[190px] px-4 py-3 font-semibold uppercase tracking-[0.16em] theme-text-soft shadow-[12px_0_24px_rgba(15,23,42,0.08)]">
                         {locale === "en" ? "Criterion" : "Tiêu chí"}
                       </th>
                       {["weak", "average", "good", "excellent"].map((level, index) => (
-                        <th key={level} className="w-[190px] px-4 py-3 font-semibold tracking-normal theme-text-soft">
+                        <th key={level} className="w-[190px] px-4 py-3 font-semibold uppercase tracking-[0.16em] theme-text-soft">
                           {pickLocalizedText(
                             (detail.rubric?.[0]?.levels[index]?.label ?? {
                               en: level,
@@ -780,7 +780,7 @@ export function JudgeTeamSubmissionScorePage({
                           )}
                         </th>
                       ))}
-                      <th className="w-[116px] px-4 py-3 text-right font-semibold tracking-normal theme-text-soft">
+                      <th className="w-[116px] px-4 py-3 text-right font-semibold uppercase tracking-[0.16em] theme-text-soft">
                         {locale === "en" ? "Score" : "Điểm"}
                       </th>
                     </tr>
@@ -788,7 +788,7 @@ export function JudgeTeamSubmissionScorePage({
                   <tbody>
                     {(detail.rubric ?? []).map((criterion) => (
                       <tr key={criterion.id} className="border-b theme-border align-top last:border-b-0">
-                        <td className="theme-admin-sticky-cell sticky left-0 z-10 px-4 py-4">
+                        <td className="theme-admin-sticky-cell sticky left-0 z-10 px-4 py-4 shadow-[12px_0_24px_rgba(15,23,42,0.08)]">
                           <p className="font-semibold theme-text-strong">
                             {pickLocalizedText(criterion.label, locale)}
                           </p>
@@ -828,10 +828,10 @@ export function JudgeTeamSubmissionScorePage({
                                 [criterion.id]: event.target.value,
                               }))
                             }
-                            className="theme-placeholder h-10 w-20 rounded-lg border theme-border theme-panel px-2 text-center text-sm font-semibold theme-text-strong outline-none"
+                            className="theme-placeholder h-10 w-20 rounded-2xl border theme-border theme-panel px-2 text-center text-sm font-semibold theme-text-strong outline-none"
                             aria-label={`${pickLocalizedText(criterion.label, locale)} score, 0 to ${criterion.maxScore}`}
                           />
-                          <p className="mt-2 text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                          <p className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] theme-text-soft">
                             {`0-${criterion.maxScore}`}
                           </p>
                         </td>
@@ -847,15 +847,15 @@ export function JudgeTeamSubmissionScorePage({
         {isReportRubric ? (
           <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
             <Surface className="px-5 py-5">
-              <p className="text-xs font-semibold theme-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                 {locale === "en" ? "Submission info" : "Thông tin bài nộp"}
               </p>
               <div className="mt-4 space-y-3">
-                <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-3">
+                <div className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-3">
                   <div className="flex items-start gap-3">
                     <FileText className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                         {locale === "en" ? "Report title" : "Tên bài nộp"}
                       </p>
                       <p className="mt-1 text-sm font-semibold leading-6 theme-text-strong">
@@ -866,11 +866,11 @@ export function JudgeTeamSubmissionScorePage({
                     </div>
                   </div>
                 </div>
-                <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-3">
+                <div className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-3">
                   <div className="flex items-start gap-3">
                     <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                         {locale === "en" ? "Submitted by" : "Người nộp"}
                       </p>
                       <p className="mt-1 text-sm font-semibold theme-text-strong">
@@ -886,11 +886,11 @@ export function JudgeTeamSubmissionScorePage({
                     </div>
                   </div>
                 </div>
-                <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-3">
+                <div className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-3">
                   <div className="flex items-start gap-3">
                     <Scale className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                         {locale === "en" ? "Version / file" : "Phiên bản / tệp"}
                       </p>
                       <p className="mt-1 text-sm font-semibold theme-text-strong">
@@ -912,7 +912,7 @@ export function JudgeTeamSubmissionScorePage({
               {detail.resourceUrl ? (
                 <a
                   href={detail.resourceUrl}
-                  className="theme-button-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-control px-4 py-3 text-sm font-semibold"
+                  className="theme-button-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold"
                 >
                   <Download className="h-4 w-4" />
                   {locale === "en" ? "Download report" : "Tải báo cáo"}
@@ -921,11 +921,11 @@ export function JudgeTeamSubmissionScorePage({
             </Surface>
 
             <Surface className="px-5 py-5">
-              <p className="text-xs font-semibold theme-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                 {locale === "en" ? "Review controls" : "Điều khiển chấm"}
               </p>
-              <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs font-semibold tracking-normal theme-text-soft">
+              <div className="mt-4 rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                   {locale === "en" ? "Auto total" : "Tổng tự động"}
                 </p>
                 <p className="mt-2 text-3xl font-semibold theme-text-strong">
@@ -941,7 +941,7 @@ export function JudgeTeamSubmissionScorePage({
               </div>
 
               <label className="mt-4 block space-y-2">
-                <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                   {locale === "en" ? "Judge note" : "Ghi chú chấm"}
                 </span>
                 <textarea
@@ -957,12 +957,12 @@ export function JudgeTeamSubmissionScorePage({
                         ? "Explain bonus points or key scoring rationale."
                         : "Nêu lý do điểm thưởng hoặc lập luận chấm chính."
                   }
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
                 />
               </label>
 
               {scoredAt ? (
-                <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+                <div className="mt-4 rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-4">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                     <div>
@@ -977,7 +977,7 @@ export function JudgeTeamSubmissionScorePage({
 
               {message ? (
                 <div
-                  className={`mt-4 rounded-lg border px-4 py-4 ${
+                  className={`mt-4 rounded-[1.25rem] border px-4 py-4 ${
                     messageTone === "warning"
                       ? "border-amber-300/45 bg-amber-400/12 text-amber-900 dark:border-amber-200/25 dark:bg-amber-300/12 dark:text-amber-100"
                       : "border-rose-300/45 bg-rose-500/10 text-rose-900 dark:border-rose-200/25 dark:bg-rose-300/12 dark:text-rose-100"
@@ -994,7 +994,7 @@ export function JudgeTeamSubmissionScorePage({
                 type="button"
                 onClick={() => void handleSubmit()}
                 disabled={isSaving}
-                className="theme-button-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-60"
+                className="theme-button-primary mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
               >
                 <Save className="h-4 w-4" />
                 {locale === "en"

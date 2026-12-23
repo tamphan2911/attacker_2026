@@ -9,7 +9,7 @@ import { defaultSystemEmailTemplates } from "@/data/system-email-templates";
 import type { SystemEmailTemplate, SystemEmailTemplates } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 
 function cloneTemplates(value: SystemEmailTemplates) {
   return JSON.parse(JSON.stringify(value)) as SystemEmailTemplates;
@@ -124,15 +124,15 @@ function TemplateSelectorCard({
       onClick={onClick}
       aria-pressed={active}
       className={[
-        "group w-full rounded-panel border px-5 py-5 text-left transition md:px-6",
+        "group w-full rounded-[1.75rem] border px-5 py-5 text-left transition md:px-6",
         active
-          ? "border-[var(--line-strong)] bg-[var(--panel-subtle)] dark:bg-[var(--panel-subtle)]"
+          ? "border-[var(--line-strong)] bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(235,244,255,0.96))] shadow-[0_20px_44px_var(--shadow-soft)] dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))]"
           : "theme-panel theme-border hover:border-[var(--line-strong)] hover:bg-[var(--panel-strong)]",
       ].join(" ")}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${accentClassName}`}>
+          <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${accentClassName}`}>
             <Icon className="h-4.5 w-4.5" />
           </span>
           <div className="min-w-0">
@@ -272,7 +272,7 @@ export function AdminEmailTemplatesManager() {
             <button
               type="button"
               onClick={handleReset}
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
             >
               <RotateCcw className="h-4 w-4" />
               Đặt lại bản nháp
@@ -281,7 +281,7 @@ export function AdminEmailTemplatesManager() {
               type="button"
               disabled={!isDirty || isSaving || isLoading}
               onClick={() => void handleSave()}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {isSaving ? "Đang lưu..." : "Lưu mẫu email"}

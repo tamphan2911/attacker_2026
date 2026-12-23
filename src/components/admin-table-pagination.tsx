@@ -75,7 +75,7 @@ export function AdminTablePagination({
 
   return (
     <div className="flex flex-col gap-3 border-t theme-border px-4 py-4 md:flex-row md:items-center md:justify-between">
-      <p className="text-xs font-medium tracking-normal theme-text-soft">
+      <p className="text-xs font-medium uppercase tracking-[0.18em] theme-text-soft">
         {locale === "en"
           ? `Showing ${from}-${to} of ${totalRows}`
           : `Hiển thị ${from}-${to} / ${totalRows}`}
@@ -96,7 +96,7 @@ export function AdminTablePagination({
             <button
               type="button"
               onClick={() => onPageChange(1)}
-              className="inline-flex h-10 min-w-10 items-center justify-center rounded-control border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong"
+              className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong"
             >
               1
             </button>
@@ -110,9 +110,9 @@ export function AdminTablePagination({
             type="button"
             onClick={() => onPageChange(value)}
             className={cn(
-              "inline-flex h-10 min-w-10 items-center justify-center rounded-control border px-3 text-sm font-semibold transition",
+              "inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold transition",
               value === page
-                ? "border-sky-300/26 bg-[var(--navy)] text-white"
+                ? "border-sky-300/26 bg-[linear-gradient(135deg,#0a1d34,#1772d0)] text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]"
                 : "theme-border theme-panel theme-text-strong hover:bg-[var(--panel-strong)]",
             )}
           >
@@ -128,7 +128,7 @@ export function AdminTablePagination({
             <button
               type="button"
               onClick={() => onPageChange(pageCount)}
-              className="inline-flex h-10 min-w-10 items-center justify-center rounded-control border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong"
+              className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong"
             >
               {pageCount}
             </button>

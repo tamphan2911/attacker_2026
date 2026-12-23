@@ -217,7 +217,7 @@ export function AdminRound2GptScoresManager() {
             type="button"
             disabled={selectedRows.length === 0}
             onClick={() => setPendingDelete({ mode: "selected", rows: selectedRows })}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -226,7 +226,7 @@ export function AdminRound2GptScoresManager() {
             type="button"
             disabled={rows.length === 0}
             onClick={() => setPendingDelete({ mode: "all", rows })}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete all GPT" : "Xóa toàn bộ GPT"}
@@ -243,7 +243,7 @@ export function AdminRound2GptScoresManager() {
       <Surface className="px-5 py-5 md:px-6">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_220px_260px]">
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
               <Search className="h-4 w-4" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -251,18 +251,18 @@ export function AdminRound2GptScoresManager() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={locale === "en" ? "Team, file, model, error..." : "Đội, tệp, model, lỗi..."}
-              className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-field h-12 w-full rounded-[1.15rem] border px-4 text-sm outline-none"
             />
           </label>
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
               <Route className="h-4 w-4" />
               {locale === "en" ? "Round" : "Vòng"}
             </span>
             <select
               value={roundFilter}
               onChange={(event) => setRoundFilter(event.target.value)}
-              className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-field h-12 w-full rounded-[1.15rem] border px-4 text-sm outline-none"
             >
               <option value="">{locale === "en" ? "All rounds" : "Tất cả vòng"}</option>
               {(["round-2", "round-3"] as const).map((round) => (
@@ -271,14 +271,14 @@ export function AdminRound2GptScoresManager() {
             </select>
           </label>
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
               <Bot className="h-4 w-4" />
               {locale === "en" ? "Status" : "Trạng thái"}
             </span>
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
-              className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-field h-12 w-full rounded-[1.15rem] border px-4 text-sm outline-none"
             >
               <option value="">{locale === "en" ? "All statuses" : "Tất cả trạng thái"}</option>
               {(["scored", "failed", "scoring", "skipped-human", "not-started"] as const).map((status) => (
@@ -320,7 +320,7 @@ export function AdminRound2GptScoresManager() {
                   locale === "en" ? "Updated" : "Cập nhật",
                   locale === "en" ? "Delete" : "Xóa",
                 ].map((label) => (
-                  <th key={label} className="px-4 py-3 text-xs font-semibold tracking-normal">
+                  <th key={label} className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                     {label}
                   </th>
                 ))}
@@ -375,7 +375,7 @@ export function AdminRound2GptScoresManager() {
                     <td className="px-4 py-4 align-top">
                       <div className="space-y-2">
                         {row.judgeSlots.map((judge, judgeIndex) => (
-                          <div key={judge.judgeUserId} className="rounded-lg border theme-border theme-panel-subtle px-3 py-2">
+                          <div key={judge.judgeUserId} className="rounded-2xl border theme-border theme-panel-subtle px-3 py-2">
                             <p className="text-xs font-semibold theme-text-strong">
                               {locale === "en" ? `Judge ${judgeIndex + 1}` : `Giám khảo ${judgeIndex + 1}`}: {judge.judgeName}
                             </p>
@@ -390,7 +390,7 @@ export function AdminRound2GptScoresManager() {
                       <a
                         href={`/api/team-submissions/${row.submissionId}/file`}
                         download={row.resourceLabel}
-                        className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs font-semibold"
+                        className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold"
                       >
                         <Download className="h-3.5 w-3.5" />
                         {row.resourceLabel}

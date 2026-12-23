@@ -194,7 +194,7 @@ function ForumAuthorIdentity({
     </>
   );
 
-  const className = "group flex min-w-0 items-center gap-3 rounded-control transition hover:opacity-90";
+  const className = "group flex min-w-0 items-center gap-3 rounded-[1rem] transition hover:opacity-90";
 
   if (canLinkForumAuthor(author)) {
     return (
@@ -226,12 +226,12 @@ function ForumCategorySelect({
 }) {
   return (
     <label className="space-y-2">
-      <span className="text-xs font-semibold tracking-normal theme-text-soft">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">{label}</span>
       <div className="relative">
         <select
           value={value}
           onChange={(event) => onChange(event.target.value as ForumThreadCategory)}
-          className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm font-semibold outline-none"
+          className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm font-semibold outline-none"
         >
           {forumCategoryOrder.map((category) => (
             <option
@@ -290,9 +290,9 @@ function ForumModerationWarning({
   }
 
   return (
-    <div className={`rounded-lg border border-amber-400/26 bg-amber-400/15 px-4 py-4 text-left dark:bg-amber-400/10 dark:shadow-none ${className}`}>
+    <div className={`rounded-[1.4rem] border border-amber-400/26 bg-[linear-gradient(135deg,rgba(251,191,36,0.16),rgba(255,255,255,0.88))] px-4 py-4 text-left shadow-[0_18px_34px_rgba(120,53,15,0.08)] dark:bg-[linear-gradient(135deg,rgba(251,191,36,0.16),rgba(15,23,42,0.82))] dark:shadow-none ${className}`}>
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-400/18 text-amber-800 dark:text-amber-100">
+        <div className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400/18 text-amber-800 dark:text-amber-100">
           <AlertTriangle className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1">
@@ -310,16 +310,16 @@ function ForumModerationWarning({
             {issues.map((issue, index) => (
               <div
                 key={`${issue.field}-${issue.category}-${index}`}
-                className="rounded-control border border-amber-500/18 bg-white/72 px-3.5 py-3 dark:bg-white/[0.05]"
+                className="rounded-[1.15rem] border border-amber-500/18 bg-white/72 px-3.5 py-3 dark:bg-white/[0.05]"
               >
-                <p className="text-xs font-semibold theme-eyebrow">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                   {getForumModerationFieldLabel(locale, issue.field)} · {getForumModerationCategoryLabel(locale, issue.category)}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {issue.terms.map((term) => (
                     <span
                       key={term}
-                      className="rounded-control border border-amber-500/24 bg-amber-500/12 px-2.5 py-1 text-[0.72rem] font-medium text-slate-950 dark:text-amber-100"
+                      className="rounded-full border border-amber-500/24 bg-amber-500/12 px-2.5 py-1 text-[0.72rem] font-medium text-slate-950 dark:text-amber-100"
                     >
                       {term}
                     </span>
@@ -358,12 +358,12 @@ function ForumIconButton({
         tone === "danger"
           ? "theme-button-danger"
           : tone === "success"
-            ? "border-emerald-600/24 bg-emerald-500/12 text-emerald-900 transition hover:bg-emerald-500/18 active:translate-y-0 dark:border-emerald-300/24 dark:text-emerald-100"
+            ? "border-emerald-600/24 bg-emerald-500/12 text-emerald-900 transition hover:-translate-y-0.5 hover:bg-emerald-500/18 active:translate-y-0 dark:border-emerald-300/24 dark:text-emerald-100"
             : "theme-button-secondary"
       }`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-10 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-control border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal text-slate-700 group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
+      <span className="pointer-events-none absolute -top-10 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-700 shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
         {label}
       </span>
     </button>
@@ -935,7 +935,7 @@ export function ForumPage() {
       <section className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
         <Surface className="overflow-hidden px-0 py-0 xl:sticky xl:top-24 xl:self-start">
           <div className="border-b theme-border px-5 py-5">
-            <div className="theme-news-search flex items-center gap-3 rounded-lg border px-4 py-3">
+            <div className="theme-news-search flex items-center gap-3 rounded-[1.4rem] border px-4 py-3">
               <span className="theme-news-search-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                 <Search className="h-4 w-4" />
               </span>
@@ -950,7 +950,7 @@ export function ForumPage() {
               <button
                 type="button"
                 onClick={() => setCategoryFilter("all")}
-                className={`rounded-control border px-3 py-2 text-xs font-semibold tracking-normal ${
+                className={`rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] ${
                   categoryFilter === "all" ? "theme-kicker" : "theme-chip"
                 }`}
               >
@@ -961,7 +961,7 @@ export function ForumPage() {
                   key={category}
                   type="button"
                   onClick={() => setCategoryFilter(category)}
-                  className={`rounded-control border px-3 py-2 text-xs font-semibold tracking-normal ${
+                  className={`rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] ${
                     categoryFilter === category ? "theme-kicker" : "theme-chip"
                   }`}
                 >
@@ -969,7 +969,7 @@ export function ForumPage() {
                 </button>
               ))}
             </div>
-            <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+            <div className="mt-4 rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-semibold theme-text-strong">
                   {filteredThreads.length} {pickText(locale, pageContent.forum.matchingThreadsSuffix)}
@@ -998,7 +998,7 @@ export function ForumPage() {
 	                        setIsThreadEditOpen(false);
 	                        setEditingReplyId("");
 	                      }}
-                      className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold"
+                      className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
                     >
                       <ChevronLeft className="h-4 w-4" />
                       {pickText(locale, pageContent.forum.backToThreadListLabel)}
@@ -1006,17 +1006,17 @@ export function ForumPage() {
                     <h2 className="theme-heading min-w-0 flex-1 text-xl font-semibold leading-[1.2] theme-text-strong md:text-2xl">
                       {selectedThreadFromList.title}
                     </h2>
-                    <span className="theme-chip rounded-control px-3 py-1 text-[0.66rem]">
+                    <span className="theme-chip rounded-full px-3 py-1 text-[0.66rem]">
                       {pickText(locale, pageContent.forum.lastActivityLabel)} ·{" "}
                       {formatForumTimestamp(locale, selectedThreadFromList.lastActivityAt)}
                     </span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className="theme-kicker rounded-control px-3 py-1 text-[0.66rem] tracking-normal">
+                    <span className="theme-kicker rounded-full px-3 py-1 text-[0.66rem] tracking-[0.2em]">
                       {getForumCategoryLabel(locale, pageContent.forum, selectedThreadFromList.category)}
                     </span>
                     {selectedThreadFromList.status === "closed" ? (
-                      <span className="rounded-control border border-amber-600/24 bg-amber-400/18 px-3 py-1 text-[0.66rem] font-semibold tracking-normal text-amber-950 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100 dark:shadow-none">
+                      <span className="rounded-full border border-amber-600/24 bg-amber-400/18 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-amber-950 shadow-[0_10px_24px_rgba(245,158,11,0.08)] dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100 dark:shadow-none">
                         {pickText(locale, pageContent.forum.closedByOwnerLabel)}
                       </span>
                     ) : null}
@@ -1031,7 +1031,7 @@ export function ForumPage() {
                     subtitle={selectedThreadFromList.university || getForumRoleLabel(locale, selectedThreadFromList.author.role)}
                     avatarClassName="h-11 w-11 rounded-full"
                   />
-                  <span className="theme-chip rounded-control px-3 py-1 text-[0.72rem]">
+                  <span className="theme-chip rounded-full px-3 py-1 text-[0.72rem]">
                     <UsersRound className="mr-1 inline h-3.5 w-3.5" />
                     {selectedThreadFromList.replyCount} {pickText(locale, pageContent.forum.repliesSuffix)}
                   </span>
@@ -1040,25 +1040,25 @@ export function ForumPage() {
 
               <div className="space-y-4 px-5 py-5 md:px-6">
                 {isLoadingThreadDetail ? (
-                  <div className="flex items-center gap-3 rounded-lg border theme-border px-4 py-4 theme-panel-subtle">
+                  <div className="flex items-center gap-3 rounded-[1.4rem] border theme-border px-4 py-4 theme-panel-subtle">
                     <LoaderCircle className="h-4 w-4 animate-spin theme-accent" />
                     <span className="text-sm theme-text-body">
                       {pickText(locale, pageContent.forum.loadingDiscussionLabel)}
                     </span>
                   </div>
                 ) : detailError ? (
-                  <div className="rounded-lg border border-rose-500/18 bg-rose-500/10 px-4 py-4 text-sm text-rose-800 dark:text-rose-100">
+                  <div className="rounded-[1.4rem] border border-rose-500/18 bg-rose-500/10 px-4 py-4 text-sm text-rose-800 dark:text-rose-100">
                     {detailError}
                   </div>
                 ) : activeThread ? (
                   <>
-	                    <div className="rounded-lg border theme-border bg-[var(--panel-subtle)] px-4 py-4 dark:bg-[var(--panel-subtle)] dark:shadow-none">
+	                    <div className="rounded-[1.4rem] border theme-border bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(241,247,253,0.88))] px-4 py-4 shadow-[0_14px_30px_rgba(13,37,66,0.05)] dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] dark:shadow-none">
 	                      <div className="flex flex-wrap items-center justify-between gap-3">
-	                        <p className="text-xs font-semibold theme-eyebrow">
+	                        <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
 	                          {locale === "en" ? "Main thread post" : "Nội dung"}
 	                        </p>
 	                        <div className="flex flex-wrap items-center gap-2">
-	                          <span className="theme-chip rounded-control px-3 py-1 text-[0.68rem]">
+	                          <span className="theme-chip rounded-full px-3 py-1 text-[0.68rem]">
 	                            {formatForumTimestamp(locale, selectedThreadFromList.createdAt)}
 	                          </span>
 	                          {canCloseActiveThread ? (
@@ -1089,8 +1089,8 @@ export function ForumPage() {
 	                        </p>
 	                      ) : null}
 	                      {activeThread.contactNote ? (
-                        <div className="mt-4 rounded-control border theme-border bg-white/76 px-4 py-3 dark:bg-white/[0.05]">
-                          <p className="text-xs font-semibold theme-eyebrow">
+                        <div className="mt-4 rounded-[1.15rem] border theme-border bg-white/76 px-4 py-3 dark:bg-white/[0.05]">
+                          <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                             {locale === "en" ? "Preferred contact note" : "Ghi chú liên hệ"}
                           </p>
                           <p className="mt-2 text-sm leading-6 theme-text-body">{activeThread.contactNote}</p>
@@ -1099,7 +1099,7 @@ export function ForumPage() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold theme-eyebrow">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                         {pickText(locale, pageContent.forum.repliesSectionLabel)}
                       </p>
                       <div className="mt-4 space-y-3">
@@ -1120,7 +1120,7 @@ export function ForumPage() {
 	                              return (
 	                                <div
 	                                  key={reply.id}
-	                                  className="rounded-lg border border-slate-900/10 bg-slate-950/[0.035] px-4 py-3 text-sm theme-text-muted dark:border-white/10 dark:bg-white/[0.045]"
+	                                  className="rounded-[1.35rem] border border-slate-900/10 bg-slate-950/[0.035] px-4 py-3 text-sm theme-text-muted dark:border-white/10 dark:bg-white/[0.045]"
 	                                >
 	                                  {locale === "en" ? "This reply has been deleted by" : "Phản hồi này đã bị xóa bởi"}{" "}
 	                                  <span className="font-semibold theme-text-strong">{reply.deletedByName ?? "moderator"}</span>{" "}
@@ -1132,7 +1132,7 @@ export function ForumPage() {
 	                            return (
 	                              <div
 	                                key={reply.id}
-	                                className="rounded-lg border theme-border bg-white/70 px-4 py-4 dark:bg-white/[0.04] dark:shadow-none"
+	                                className="rounded-[1.45rem] border theme-border bg-white/70 px-4 py-4 shadow-[0_12px_28px_rgba(13,37,66,0.04)] dark:bg-white/[0.04] dark:shadow-none"
 	                              >
 	                                <div className="flex items-start justify-between gap-3">
 	                                  <div className="flex min-w-0 items-center gap-3">
@@ -1205,7 +1205,7 @@ export function ForumPage() {
 	                                        setReplyEditDraft(event.target.value);
 	                                        setReplyEditModerationIssues([]);
 	                                      }}
-	                                      className="theme-field min-h-[120px] w-full rounded-lg border px-4 py-3 text-sm leading-7 outline-none"
+	                                      className="theme-field min-h-[120px] w-full rounded-[1.25rem] border px-4 py-3 text-sm leading-7 outline-none"
 	                                    />
 	                                    <ForumModerationWarning
 	                                      locale={locale}
@@ -1229,7 +1229,7 @@ export function ForumPage() {
 	                            );
 	                          })
                         ) : (
-                          <div className="rounded-lg border theme-border px-4 py-4 theme-panel-subtle">
+                          <div className="rounded-[1.4rem] border theme-border px-4 py-4 theme-panel-subtle">
                             <p className="text-sm theme-text-muted">
                               {pickText(locale, pageContent.forum.noReplyYetLabel)}
                             </p>
@@ -1241,13 +1241,13 @@ export function ForumPage() {
 	                      ) : null}
 	                    </div>
 
-                    <div className="rounded-panel border theme-border px-5 py-5 theme-panel-subtle">
-                      <div className="rounded-lg border theme-border bg-[var(--panel-subtle)] px-5 py-5 dark:bg-[var(--panel-subtle)]">
-                      <p className="text-xs font-semibold theme-eyebrow">
+                    <div className="rounded-[1.6rem] border theme-border px-5 py-5 theme-panel-subtle">
+                      <div className="rounded-[1.45rem] border theme-border bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(244,249,255,0.84))] px-5 py-5 dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                         {pickText(locale, pageContent.forum.joinConversationLabel)}
                       </p>
                       {!canReplyToActiveThread ? (
-                        <div className="mt-4 rounded-lg border theme-border px-4 py-4 bg-white/76 dark:bg-white/[0.05]">
+                        <div className="mt-4 rounded-[1.35rem] border theme-border px-4 py-4 bg-white/76 dark:bg-white/[0.05]">
                           <p className="text-sm leading-7 theme-text-body">
                             {activeThread.status === "closed"
                               ? pickText(locale, pageContent.forum.closedThreadNotice)
@@ -1256,7 +1256,7 @@ export function ForumPage() {
                           {activeThread.status === "open" && !isAuthenticated ? (
                             <Link
                               href="/auth"
-                              className="theme-button-secondary mt-4 inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                              className="theme-button-secondary mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                             >
                               {pickText(locale, pageContent.forum.signInNowLabel)}
                               <ArrowRight className="h-4 w-4" />
@@ -1270,7 +1270,7 @@ export function ForumPage() {
                             onChange={(event) => setReplyDraft(event.target.value)}
                             onKeyDown={handleReplyKeyDown}
                             placeholder={pickText(locale, pageContent.forum.replyPlaceholder)}
-                            className="theme-field mt-4 min-h-[140px] w-full rounded-lg border px-4 py-3 text-sm leading-7 outline-none"
+                            className="theme-field mt-4 min-h-[140px] w-full rounded-[1.35rem] border px-4 py-3 text-sm leading-7 outline-none"
                           />
                           <ForumModerationWarning
                             locale={locale}
@@ -1285,7 +1285,7 @@ export function ForumPage() {
                               type="button"
                               onClick={() => void handleReply()}
                               disabled={isPostingReply || !replyDraft.trim()}
-                              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+                              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
                             >
                               {isPostingReply ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <MessageSquare className="h-4 w-4" />}
                               {pickText(locale, pageContent.forum.postReplyLabel)}
@@ -1305,11 +1305,11 @@ export function ForumPage() {
               <div className="border-b theme-border px-6 py-6 md:px-7">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="theme-chip rounded-control px-3 py-1 text-[0.68rem]">
+                    <span className="theme-chip rounded-full px-3 py-1 text-[0.68rem]">
                       <MessageSquare className="mr-1 inline h-3.5 w-3.5" />
                       {filteredThreads.length} {pickText(locale, pageContent.forum.activeThreadsSuffix)}
                     </span>
-                    <span className="theme-chip rounded-control px-3 py-1 text-[0.68rem]">
+                    <span className="theme-chip rounded-full px-3 py-1 text-[0.68rem]">
                       {pickText(locale, pageContent.forum.sortedByRecentActivityLabel)}
                     </span>
                   </div>
@@ -1319,7 +1319,7 @@ export function ForumPage() {
                       type="button"
                       onClick={() => setIsComposerOpen(true)}
                       disabled={!canPostOnForum}
-                      className="inline-flex items-center gap-3 rounded-control border border-sky-500/24 bg-[var(--brand-tint)] px-4 py-2.5 text-sm font-semibold text-white transition active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 dark:border-sky-300/18 dark:bg-blue-700"
+                      className="inline-flex items-center gap-3 rounded-full border border-sky-500/24 bg-[linear-gradient(135deg,rgba(37,99,235,0.98),rgba(14,165,233,0.9))] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_rgba(37,99,235,0.24)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_40px_rgba(37,99,235,0.28)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 dark:border-sky-300/18 dark:bg-[linear-gradient(135deg,rgba(14,165,233,0.88),rgba(37,99,235,0.78))] dark:shadow-[0_18px_34px_rgba(2,8,20,0.28)]"
                     >
                       <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/18 ring-1 ring-white/18">
                         <Sparkles className="h-4 w-4" />
@@ -1329,7 +1329,7 @@ export function ForumPage() {
                     {!canPostOnForum ? (
                       <Link
                         href="/auth"
-                        className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                        className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                       >
                         {pickText(locale, pageContent.forum.signInToParticipateLabel)}
                         <ArrowRight className="h-4 w-4" />
@@ -1342,18 +1342,18 @@ export function ForumPage() {
 
               <div className="space-y-6 px-6 py-6 md:px-7">
                 {isLoadingThreads ? (
-                  <div className="flex items-center gap-3 rounded-lg border theme-border px-4 py-4 theme-panel-subtle">
+                  <div className="flex items-center gap-3 rounded-[1.4rem] border theme-border px-4 py-4 theme-panel-subtle">
                     <LoaderCircle className="h-4 w-4 animate-spin theme-accent" />
                     <span className="text-sm theme-text-body">
                       {pickText(locale, pageContent.forum.loadingThreadsLabel)}
                     </span>
                   </div>
                 ) : listError ? (
-                  <div className="rounded-lg border border-rose-500/18 bg-rose-500/10 px-4 py-4 text-sm text-rose-800 dark:text-rose-100">
+                  <div className="rounded-[1.4rem] border border-rose-500/18 bg-rose-500/10 px-4 py-4 text-sm text-rose-800 dark:text-rose-100">
                     {listError}
                   </div>
                 ) : filteredThreads.length === 0 ? (
-                  <div className="rounded-lg border theme-border px-4 py-5 theme-panel-subtle">
+                  <div className="rounded-[1.4rem] border theme-border px-4 py-5 theme-panel-subtle">
                     <p className="text-sm font-semibold theme-text-strong">
                       {pickText(locale, pageContent.forum.noMatchingThreadTitle)}
                     </p>
@@ -1383,10 +1383,10 @@ export function ForumPage() {
                               setActiveThreadSlug(thread.slug);
                             }
                           }}
-                          className={`group relative w-full cursor-pointer overflow-hidden rounded-lg border px-4 py-3 text-left outline-none transition-all duration-200 focus-visible:ring-4 focus-visible:ring-sky-400/18 ${
+                          className={`group relative w-full cursor-pointer overflow-hidden rounded-[1.25rem] border px-4 py-3 text-left outline-none transition-all duration-200 focus-visible:ring-4 focus-visible:ring-sky-400/18 ${
                             isClosedThread
-                              ? "border-amber-600/24 bg-amber-50/82 hover:border-amber-500/44 dark:border-amber-300/18 dark:bg-amber-300/[0.07] dark:shadow-none dark:hover:border-amber-200/34 dark:hover:bg-amber-300/[0.1]"
-                              : "theme-border theme-panel-subtle hover:border-sky-400/36 hover:bg-[var(--panel)] dark:hover:border-sky-200/24 dark:hover:bg-white/[0.07]"
+                              ? "border-amber-600/24 bg-amber-50/82 shadow-[0_12px_26px_rgba(245,158,11,0.06)] hover:-translate-y-0.5 hover:border-amber-500/44 hover:shadow-[0_18px_34px_rgba(245,158,11,0.14)] dark:border-amber-300/18 dark:bg-amber-300/[0.07] dark:shadow-none dark:hover:border-amber-200/34 dark:hover:bg-amber-300/[0.1]"
+                              : "theme-border theme-panel-subtle hover:-translate-y-0.5 hover:border-sky-400/36 hover:bg-[var(--panel)] hover:shadow-[0_18px_36px_rgba(14,165,233,0.12)] dark:hover:border-sky-200/24 dark:hover:bg-white/[0.07]"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -1394,7 +1394,7 @@ export function ForumPage() {
                               label={thread.author.name}
                               tone={thread.author.avatarTone}
                               imageSrc={thread.author.avatarImageSrc}
-                              className="h-10 w-10 rounded-full transition-transform duration-200"
+                              className="h-10 w-10 rounded-full transition-transform duration-200 group-hover:scale-105"
                             />
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1408,10 +1408,10 @@ export function ForumPage() {
                               </div>
 
                               <div className="mt-2 flex flex-wrap items-center gap-2">
-                                <span className="theme-kicker rounded-control px-3 py-1 text-[0.66rem] tracking-normal">
+                                <span className="theme-kicker rounded-full px-3 py-1 text-[0.66rem] tracking-[0.2em]">
                                   {getForumCategoryLabel(locale, pageContent.forum, thread.category)}
                                 </span>
-                                <span className="theme-chip rounded-control px-3 py-1 text-[0.66rem] tracking-normal">
+                                <span className="theme-chip rounded-full px-3 py-1 text-[0.66rem] tracking-[0.2em]">
                                   {thread.status === "open"
                                     ? locale === "en"
                                       ? "Open"
@@ -1421,20 +1421,20 @@ export function ForumPage() {
                                       : "Đã đóng"}
                                 </span>
                                 {isClosedThread ? (
-                                  <span className="rounded-control border border-amber-600/24 bg-amber-400/18 px-3 py-1 text-[0.66rem] font-semibold tracking-normal text-amber-950 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100">
+                                  <span className="rounded-full border border-amber-600/24 bg-amber-400/18 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-amber-950 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100">
                                     {pickText(locale, pageContent.forum.closedByOwnerLabel)}
                                   </span>
                                 ) : null}
-                                <span className="theme-chip rounded-control px-3 py-1 text-[0.66rem]">
+                                <span className="theme-chip rounded-full px-3 py-1 text-[0.66rem]">
                                   <UsersRound className="mr-1 inline h-3.5 w-3.5" />
                                   {thread.replyCount} {pickText(locale, pageContent.forum.repliesSuffix)}
                                 </span>
-                                <span className="theme-chip rounded-control px-3 py-1 text-[0.66rem]">
+                                <span className="theme-chip rounded-full px-3 py-1 text-[0.66rem]">
                                   {getForumRoleLabel(locale, thread.author.role)}
                                 </span>
                               </div>
 
-                              <div className="mt-3 grid gap-2 rounded-control border theme-border bg-white/72 px-3.5 py-2.5 transition-colors group-hover:border-sky-400/24 group-hover:bg-sky-50/60 dark:bg-white/[0.05] dark:group-hover:border-sky-200/16 dark:group-hover:bg-sky-300/[0.06]">
+                              <div className="mt-3 grid gap-2 rounded-[1rem] border theme-border bg-white/72 px-3.5 py-2.5 transition-colors group-hover:border-sky-400/24 group-hover:bg-sky-50/60 dark:bg-white/[0.05] dark:group-hover:border-sky-200/16 dark:group-hover:bg-sky-300/[0.06]">
                                 <p className="line-clamp-2 text-sm leading-6 theme-text-body">
                                   {trimForumPreview(thread.lastMessagePreview || thread.body, 140)}
                                 </p>
@@ -1472,7 +1472,7 @@ export function ForumPage() {
                             type="button"
                             onClick={() => setCurrentPage((current) => Math.max(1, current - 1))}
                             disabled={currentListPage === 1}
-                            className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold disabled:opacity-60"
+                            className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-60"
                           >
                             <ChevronLeft className="h-4 w-4" />
                             {locale === "en" ? "Previous" : "Trước"}
@@ -1481,7 +1481,7 @@ export function ForumPage() {
                             type="button"
                             onClick={() => setCurrentPage((current) => Math.min(totalPages, current + 1))}
                             disabled={currentListPage === totalPages}
-                            className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold disabled:opacity-60"
+                            className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-60"
                           >
                             {locale === "en" ? "Next" : "Tiếp"}
                             <ChevronRight className="h-4 w-4" />
@@ -1498,10 +1498,10 @@ export function ForumPage() {
       </section>
 
 	      {pendingDeleteReply ? (
-	        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4">
-	          <div className="theme-panel shadow-sm w-full max-w-lg rounded-panel border px-6 py-6">
+	        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4 backdrop-blur-sm">
+	          <div className="theme-panel theme-card-shadow w-full max-w-lg rounded-[1.8rem] border px-6 py-6">
 	            <div className="flex items-start gap-4">
-	              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-rose-500/24 bg-rose-500/12 text-rose-800 dark:text-rose-100">
+	              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-rose-500/24 bg-rose-500/12 text-rose-800 dark:text-rose-100">
 	                <Trash2 className="h-5 w-5" />
 	              </span>
 	              <div className="min-w-0 flex-1">
@@ -1519,7 +1519,7 @@ export function ForumPage() {
 	              <button
 	                type="button"
 	                onClick={() => setPendingDeleteReply(null)}
-	                className="theme-button-secondary inline-flex items-center justify-center rounded-control border px-4 py-2.5 text-sm font-semibold"
+	                className="theme-button-secondary inline-flex items-center justify-center rounded-full border px-4 py-2.5 text-sm font-semibold"
 	              >
 	                {locale === "en" ? "Cancel" : "Hủy"}
 	              </button>
@@ -1527,7 +1527,7 @@ export function ForumPage() {
 	                type="button"
 	                disabled={Boolean(isDeletingReplyId)}
 	                onClick={() => void handleDeleteReply(pendingDeleteReply)}
-	                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+	                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
 	              >
 	                {isDeletingReplyId ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
 	                {locale === "en" ? "Delete reply" : "Xóa phản hồi"}
@@ -1538,10 +1538,10 @@ export function ForumPage() {
 	      ) : null}
 
 	      {pendingCloseThread ? (
-	        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4">
-	          <div className="theme-panel shadow-sm w-full max-w-lg rounded-panel border px-6 py-6">
+	        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4 backdrop-blur-sm">
+	          <div className="theme-panel theme-card-shadow w-full max-w-lg rounded-[1.8rem] border px-6 py-6">
 	            <div className="flex items-start gap-4">
-	              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-amber-500/24 bg-amber-400/14 text-amber-900 dark:text-amber-100">
+	              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/24 bg-amber-400/14 text-amber-900 dark:text-amber-100">
 	                <Lock className="h-5 w-5" />
 	              </span>
 	              <div className="min-w-0 flex-1">
@@ -1557,7 +1557,7 @@ export function ForumPage() {
 	              <button
 	                type="button"
 	                onClick={() => setPendingCloseThread(null)}
-	                className="theme-button-secondary inline-flex items-center justify-center rounded-control border px-4 py-2.5 text-sm font-semibold"
+	                className="theme-button-secondary inline-flex items-center justify-center rounded-full border px-4 py-2.5 text-sm font-semibold"
 	              >
 	                {pickText(locale, pageContent.forum.cancelLabel)}
 	              </button>
@@ -1565,7 +1565,7 @@ export function ForumPage() {
 	                type="button"
 	                disabled={isClosingThread}
 	                onClick={() => void handleCloseThread()}
-	                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+	                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
 	              >
 	                {isClosingThread ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
 	                {pickText(locale, pageContent.forum.closeThreadLabel)}
@@ -1576,12 +1576,12 @@ export function ForumPage() {
 	      ) : null}
 
 	      {isThreadEditOpen && activeThread ? (
-        <div className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-[rgba(7,18,35,0.58)] p-4 md:p-8">
+        <div className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-[rgba(7,18,35,0.58)] p-4 backdrop-blur-sm md:p-8">
           <div className="mx-auto max-w-3xl py-2 md:py-4">
             <Surface className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden px-0 py-0 md:max-h-[calc(100vh-4rem)]">
               <div className="flex items-center justify-between border-b theme-border px-6 py-5">
                 <div>
-                  <p className="text-xs font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                     {locale === "en" ? "Edit existing thread" : "Chỉnh sửa bài đăng hiện có"}
                   </p>
                   <p className="mt-2 text-lg font-semibold theme-text-strong">
@@ -1606,7 +1606,7 @@ export function ForumPage() {
               <div className="overflow-y-auto overscroll-contain px-6 py-6">
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="space-y-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.threadTitleFieldLabel)}
                     </span>
                     <input
@@ -1615,7 +1615,7 @@ export function ForumPage() {
                         setThreadEditDraft((current) => ({ ...current, title: event.target.value }));
                         setThreadEditModerationIssues([]);
                       }}
-                      className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                      className="theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
                     />
                   </label>
 
@@ -1634,7 +1634,7 @@ export function ForumPage() {
                   />
 
                   <label className="space-y-2 md:col-span-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.mainPostFieldLabel)}
                     </span>
                     <textarea
@@ -1643,12 +1643,12 @@ export function ForumPage() {
                         setThreadEditDraft((current) => ({ ...current, body: event.target.value }));
                         setThreadEditModerationIssues([]);
                       }}
-                      className="theme-field min-h-[180px] w-full rounded-control border px-4 py-3 text-sm leading-7 outline-none"
+                      className="theme-field min-h-[180px] w-full rounded-[1rem] border px-4 py-3 text-sm leading-7 outline-none"
                     />
                   </label>
 
                   <label className="space-y-2 md:col-span-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.contactNoteFieldLabel)}
                     </span>
                     <input
@@ -1658,7 +1658,7 @@ export function ForumPage() {
                         setThreadEditModerationIssues([]);
                       }}
                       placeholder={pickText(locale, pageContent.forum.contactNotePlaceholder)}
-                      className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                      className="theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
                     />
                   </label>
                 </div>
@@ -1674,7 +1674,7 @@ export function ForumPage() {
                     type="button"
                     onClick={() => void handleSaveThreadEdit()}
                     disabled={isSavingThreadEdit || !threadEditDraft.title.trim() || !threadEditDraft.body.trim()}
-                    className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+                    className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
                   >
                     {isSavingThreadEdit ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                     {locale === "en" ? "Save changes" : "Lưu thay đổi"}
@@ -1682,7 +1682,7 @@ export function ForumPage() {
                   <button
                     type="button"
                     onClick={closeThreadEditModal}
-                    className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                    className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                   >
                     {pickText(locale, pageContent.forum.cancelLabel)}
                   </button>
@@ -1694,12 +1694,12 @@ export function ForumPage() {
       ) : null}
 
 	      {isComposerOpen ? (
-        <div className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-[rgba(7,18,35,0.58)] p-4 md:p-8">
+        <div className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-[rgba(7,18,35,0.58)] p-4 backdrop-blur-sm md:p-8">
           <div className="mx-auto max-w-3xl py-2 md:py-4">
             <Surface className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden px-0 py-0 md:max-h-[calc(100vh-4rem)]">
               <div className="flex items-center justify-between border-b theme-border px-6 py-5">
                 <div>
-                  <p className="text-xs font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                     {pickText(locale, pageContent.forum.newThreadEyebrow)}
                   </p>
                   <p className="mt-2 text-lg font-semibold theme-text-strong">
@@ -1722,13 +1722,13 @@ export function ForumPage() {
               <div className="overflow-y-auto overscroll-contain px-6 py-6">
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="space-y-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.threadTitleFieldLabel)}
                     </span>
                     <input
                       value={threadDraft.title}
                       onChange={(event) => setThreadDraft((current) => ({ ...current, title: event.target.value }))}
-                      className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                      className="theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
                     />
                   </label>
 
@@ -1746,25 +1746,25 @@ export function ForumPage() {
                   />
 
                   <label className="space-y-2 md:col-span-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.mainPostFieldLabel)}
                     </span>
                     <textarea
                       value={threadDraft.body}
                       onChange={(event) => setThreadDraft((current) => ({ ...current, body: event.target.value }))}
-                      className="theme-field min-h-[180px] w-full rounded-control border px-4 py-3 text-sm leading-7 outline-none"
+                      className="theme-field min-h-[180px] w-full rounded-[1rem] border px-4 py-3 text-sm leading-7 outline-none"
                     />
                   </label>
 
                   <label className="space-y-2 md:col-span-2">
-                    <span className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {pickText(locale, pageContent.forum.contactNoteFieldLabel)}
                     </span>
                     <input
                       value={threadDraft.contactNote}
                       onChange={(event) => setThreadDraft((current) => ({ ...current, contactNote: event.target.value }))}
                       placeholder={pickText(locale, pageContent.forum.contactNotePlaceholder)}
-                      className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                      className="theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
                     />
                   </label>
                 </div>
@@ -1780,7 +1780,7 @@ export function ForumPage() {
                     type="button"
                     onClick={() => void handleCreateThread()}
                     disabled={isCreatingThread}
-                    className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+                    className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
                   >
                     {isCreatingThread ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CirclePlus className="h-4 w-4" />}
                     {pickText(locale, pageContent.forum.publishThreadLabel)}
@@ -1791,7 +1791,7 @@ export function ForumPage() {
                       resetComposer();
                       setComposerError("");
                     }}
-                    className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                    className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                   >
                     {pickText(locale, pageContent.forum.clearFormLabel)}
                   </button>

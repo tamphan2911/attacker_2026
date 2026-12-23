@@ -29,21 +29,21 @@ function FooterBrand({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md">
+      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl border border-white/25 shadow-[0_16px_36px_rgba(23,114,208,0.18)]">
         <Image
           src={logoImage}
-          alt=""
+          alt={pickText(locale, title)}
           fill
           sizes="44px"
           unoptimized={logoImage.startsWith("/api/content-images/")}
-          className="object-contain"
+          className="object-cover"
         />
       </div>
       <div className="min-w-0">
-        <p className="theme-text-strong text-lg font-bold tracking-tight">
+        <p className="theme-eyebrow text-[0.72rem] font-semibold uppercase tracking-[0.34em]">
           {pickText(locale, title)}
         </p>
-        <p className="text-sm theme-text-soft">{pickText(locale, subtitle)}</p>
+        <p className="theme-heading text-sm theme-text-soft">{pickText(locale, subtitle)}</p>
       </div>
     </div>
   );
@@ -53,65 +53,65 @@ export function SiteFooter() {
   const { locale, pageContent } = useSiteState();
   const footer = pageContent.footer;
   const contact = pageContent.contact;
-  const contactLinkClass = "inline-flex items-start gap-2.5 underline-offset-4 hover:underline [&>svg]:mt-0.5 [&>svg]:shrink-0";
+  const footerNavItems = navItems;
 
   return (
-    <footer className="theme-footer mt-6 border-t md:mt-12">
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 md:px-8 md:pt-12">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_1fr_1fr]">
-          <div className="space-y-4">
+    <footer className="theme-footer mt-24 border-t">
+      <div className="mx-auto max-w-7xl px-4 py-14 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.8fr_0.75fr_1fr]">
+          <div className="space-y-5">
             <FooterBrand
               locale={locale}
               logoImage={footer.brandLogoImage}
               title={footer.brandTitle}
               subtitle={footer.brandSubtitle}
             />
-            <p className="max-w-sm text-sm leading-6 theme-text-muted">
+            <p className="max-w-xl text-sm leading-7 theme-text-muted">
               {pickText(locale, footer.description)}
             </p>
-            <Link href="/competition" className="theme-button-primary inline-flex rounded-md px-4 py-3 text-sm font-semibold transition-colors">
+            <Link href="/competition" className="theme-button-primary inline-flex rounded-full px-5 py-2.5 text-sm font-semibold transition hover:brightness-110">
               {pickText(locale, footer.ctaLabel)}
             </Link>
           </div>
 
-          <nav aria-label={pickText(locale, footer.navigateHeading)}>
-            <h2 className="theme-text-strong mb-4 text-base font-semibold">
+          <div>
+            <p className="theme-eyebrow mb-4 text-xs font-semibold uppercase tracking-[0.3em]">
               {pickText(locale, footer.navigateHeading)}
-            </h2>
-            <div className="grid justify-items-start gap-3">
-              {navItems.map((item) => (
+            </p>
+            <div className="space-y-3">
+              {footerNavItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm theme-text-muted underline-offset-4 hover:underline"
+                  className="block text-sm theme-text-muted transition hover:text-[var(--text-strong)]"
                 >
                   {pickText(locale, item.label)}
                 </Link>
               ))}
             </div>
-          </nav>
+          </div>
 
           <div>
-            <h2 className="theme-text-strong mb-4 text-base font-semibold">
+            <p className="theme-eyebrow mb-4 text-xs font-semibold uppercase tracking-[0.3em]">
               {pickText(locale, footer.contactHeading)}
-            </h2>
-            <div className="grid justify-items-start gap-3 text-sm theme-text-muted [overflow-wrap:anywhere]">
+            </p>
+            <div className="space-y-3 text-sm theme-text-muted">
               <a
-                className={contactLinkClass}
+                className="inline-flex items-center gap-3 transition hover:text-[var(--text-strong)]"
                 href={`mailto:${contact.officialEmailValue}`}
               >
                 <Mail className="h-4 w-4 theme-accent" />
                 <span>{contact.officialEmailValue}</span>
               </a>
               <a
-                className={contactLinkClass}
+                className="inline-flex items-center gap-3 transition hover:text-[var(--text-strong)]"
                 href={`tel:${contact.primaryHotlineValue}`}
               >
                 <PhoneCall className="h-4 w-4 theme-accent" />
                 <span>{contact.primaryHotlineValue}</span>
               </a>
               <a
-                className={contactLinkClass}
+                className="inline-flex items-center gap-3 transition hover:text-[var(--text-strong)]"
                 href={contact.attackerFacebookUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -120,7 +120,7 @@ export function SiteFooter() {
                 <span>{pickText(locale, footer.attackerFacebookLabel)}</span>
               </a>
               <a
-                className={contactLinkClass}
+                className="inline-flex items-center gap-3 transition hover:text-[var(--text-strong)]"
                 href={contact.ftcFacebookUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -132,27 +132,27 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="theme-text-strong mb-4 text-base font-semibold">
+            <p className="theme-eyebrow mb-4 text-xs font-semibold uppercase tracking-[0.3em]">
               {pickText(locale, footer.snapshotHeading)}
-            </h2>
-            <dl className="space-y-3">
+            </p>
+            <div className="space-y-3">
               {footer.snapshotItems.map((item, index) => (
                 <div
                   key={`${index}-${pickText(locale, item.label)}`}
-                  className="theme-border border-t pt-3 first:border-0 first:pt-0"
+                  className="theme-panel-subtle rounded-[1.15rem] border theme-border px-4 py-3"
                 >
-                  <dt className="text-sm font-medium theme-text-strong">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                     {pickText(locale, item.label)}
-                  </dt>
-                  <dd className="mt-1 text-sm leading-6 theme-text-muted">
+                  </p>
+                  <p className="mt-2 text-sm leading-6 theme-text-muted">
                     {pickText(locale, item.value)}
-                  </dd>
+                  </p>
                 </div>
               ))}
-            </dl>
+            </div>
             <Link
               href="/competition/timeline"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold theme-accent"
             >
               <CalendarRange className="h-4 w-4" />
               {pickText(locale, footer.timelineLinkLabel)}
@@ -160,7 +160,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-9 border-t theme-border pt-5 text-sm theme-text-soft">
+        <div className="mt-10 flex flex-col gap-3 border-t theme-border pt-6 text-sm theme-text-soft md:flex-row md:items-center md:justify-between">
           <p>{pickText(locale, footer.copyright)}</p>
         </div>
       </div>

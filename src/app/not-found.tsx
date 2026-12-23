@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center">
-      <p className="theme-accent font-mono text-sm font-semibold">404</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-200/80">404</p>
       <h1 className="max-w-xl text-4xl font-semibold tracking-tight theme-text-strong">
         We couldn’t find that page.
       </h1>
@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="theme-button-primary px-6 py-3 text-sm"
+        className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950"
       >
         Back home
       </Link>

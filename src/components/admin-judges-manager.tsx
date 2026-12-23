@@ -33,10 +33,10 @@ function cn(...values: Array<string | undefined | false>) {
 }
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 
 const tableFieldClassName =
-  "w-full rounded-lg border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none";
+  "w-full rounded-xl border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none";
 
 const roundLabels: Record<CompetitionRoundKey, LocalizedText> = {
   "round-1": { en: "Round 1", vi: "Vòng 1" },
@@ -245,9 +245,9 @@ function RoundSelection({
               type="button"
               onClick={() => onToggle(round)}
               className={cn(
-                "rounded-control border px-4 py-2 text-sm font-semibold transition",
+                "rounded-full border px-4 py-2 text-sm font-semibold transition",
                 selected
-                  ? "border-sky-300/28 bg-[var(--navy)] text-white"
+                  ? "border-sky-300/28 bg-[linear-gradient(135deg,#0a1d34,#1772d0)] text-white shadow-[0_14px_34px_rgba(23,114,208,0.16)]"
                   : "theme-border theme-panel theme-text-muted hover:text-[var(--text-strong)]",
               )}
             >
@@ -339,7 +339,7 @@ function JudgeFormFields({
                   {locale === "en" ? "Avatar upload" : "Tải ảnh đại diện"}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
+                  <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
                     <ImagePlus className="h-4 w-4" />
                     {isUploadingImage
                       ? locale === "en"
@@ -450,10 +450,10 @@ function JudgeFormFields({
         </div>
 
         <Surface className="h-fit space-y-4 px-5 py-5">
-          <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
             {locale === "en" ? "Preview" : "Xem trước"}
           </p>
-          <div className="overflow-hidden rounded-panel border theme-border">
+          <div className="overflow-hidden rounded-[1.6rem] border theme-border">
             <div
               aria-hidden="true"
               className="h-48 bg-cover bg-center"
@@ -492,11 +492,11 @@ function JudgeDeleteDialog({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[rgba(2,6,23,0.52)] px-4">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[rgba(2,6,23,0.52)] px-4 backdrop-blur-sm">
       <Surface className="w-full max-w-lg px-6 py-6 md:px-7 md:py-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-normal text-rose-700 dark:text-rose-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700 dark:text-rose-200/80">
               {locale === "en" ? "Delete judge" : "Xóa giám khảo"}
             </p>
             <p className="theme-heading mt-3 text-2xl font-semibold theme-text-strong">
@@ -522,14 +522,14 @@ function JudgeDeleteDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete judge" : "Xóa giám khảo"}
@@ -556,12 +556,12 @@ function AddJudgeModal({
   onSave: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[rgba(2,6,23,0.5)] px-4 py-8">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[rgba(2,6,23,0.5)] px-4 py-8 backdrop-blur-sm">
       <div className="mx-auto w-full max-w-6xl">
         <Surface className="px-6 py-6 md:px-7 md:py-7">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
                 {locale === "en" ? "New judge" : "Giám khảo mới"}
               </p>
               <p className="theme-heading mt-3 text-2xl font-semibold theme-text-strong">
@@ -594,7 +594,7 @@ function AddJudgeModal({
           </div>
 
           {validationMessage ? (
-            <div className="mt-5 rounded-lg border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
+            <div className="mt-5 rounded-[1.35rem] border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
               {validationMessage}
             </div>
           ) : null}
@@ -603,14 +603,14 @@ function AddJudgeModal({
             <button
               type="button"
               onClick={onClose}
-              className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
             >
               {locale === "en" ? "Cancel" : "Hủy"}
             </button>
             <button
               type="button"
               onClick={onSave}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               {locale === "en" ? "Add judge" : "Thêm giám khảo"}
@@ -750,7 +750,7 @@ export function AdminJudgesList() {
   return (
     <div className="space-y-8">
       <div id={ADMIN_TITLE_ID} className="scroll-mt-32 space-y-2">
-        <p className="theme-eyebrow text-sm font-semibold">
+        <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
           {locale === "en" ? "Admin / Judges" : "Admin / Giám khảo"}
         </p>
         <h1 className="theme-heading text-3xl font-semibold theme-text-strong md:text-[2.6rem]">
@@ -762,7 +762,7 @@ export function AdminJudgesList() {
         {roundStats.map((item) => (
           <Surface key={item.round} className="px-5 py-5">
             <div className="flex items-center justify-between gap-4">
-              <div className="theme-brand-fill flex h-12 w-12 items-center justify-center rounded-lg text-white">
+              <div className="theme-brand-gradient flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_18px_40px_rgba(23,114,208,0.2)]">
                 <Sparkles className="h-5 w-5" />
               </div>
               <StatusPill>{pickText(locale, roundLabels[item.round])}</StatusPill>
@@ -791,14 +791,14 @@ export function AdminJudgesList() {
                     setPage(1);
                   }}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-control px-4 py-2 text-xs font-semibold transition",
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition",
                     activePanel === panel
-                      ? "bg-[var(--navy)] text-white"
+                      ? "bg-[linear-gradient(135deg,#0a1d34,#1772d0)] text-white shadow-[0_14px_30px_rgba(23,114,208,0.18)]"
                       : "theme-text-muted hover:bg-[var(--panel-strong)] hover:opacity-85",
                   )}
                 >
                   {getJudgePanelLabel(locale, panel)}
-                  <span className="rounded-control bg-white/18 px-2 py-0.5 text-[10px]">
+                  <span className="rounded-full bg-white/18 px-2 py-0.5 text-[10px]">
                     {judges.filter((judge) => judgeBelongsToPanel(judge, panel)).length}
                   </span>
                 </button>
@@ -811,7 +811,7 @@ export function AdminJudgesList() {
               setAddValidationMessage("");
               setIsAddOpen(true);
             }}
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             {locale === "en" ? "New judge" : "Giám khảo mới"}
@@ -821,7 +821,7 @@ export function AdminJudgesList() {
         <div className="mt-5 overflow-x-auto">
           <table className="min-w-[1260px] border-separate border-spacing-y-3 text-sm">
             <thead>
-              <tr className="text-left text-[0.72rem] font-semibold tracking-normal theme-text-soft">
+              <tr className="text-left text-[0.72rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
 	                <th style={{ left: 0, width: 72, minWidth: 72 }} className={cn("px-4 py-2", firstStickyHeadClass)}>#</th>
 	                <th style={{ left: 72, minWidth: 368 }} className={cn("px-4 py-2", secondStickyHeadClass)}>{locale === "en" ? "Judge" : "Giám khảo"}</th>
                 <th className="min-w-[16rem] px-4 py-2">{locale === "en" ? "Organization" : "Tổ chức"}</th>
@@ -883,7 +883,7 @@ export function AdminJudgesList() {
                     <div className="flex items-center gap-4">
                       <div
                         aria-hidden="true"
-                        className="h-14 w-14 rounded-lg border theme-border bg-cover bg-center"
+                        className="h-14 w-14 rounded-2xl border theme-border bg-cover bg-center"
                         style={{ backgroundImage: `url(${judge.imageSrc})` }}
                       />
                       <div className="min-w-0">
@@ -907,7 +907,7 @@ export function AdminJudgesList() {
                       {judge.rounds.map((round) => (
                         <span
                           key={`${judge.id}-${round}`}
-                          className="inline-flex items-center gap-2 rounded-control border theme-border theme-panel px-3 py-1.5 text-xs font-semibold theme-text-strong"
+                          className="inline-flex items-center gap-2 rounded-full border theme-border theme-panel px-3 py-1.5 text-xs font-semibold theme-text-strong"
                         >
                           <span className="h-2 w-2 rounded-full bg-[var(--brand)]" />
                           {pickText(locale, roundLabels[round])}
@@ -1195,7 +1195,7 @@ export function AdminJudgeEditor({ judgeId }: { judgeId: string }) {
               setJudgeAccountPassword("");
               setDraft(draftFromJudge(judge));
             }}
-            className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -1205,14 +1205,14 @@ export function AdminJudgeEditor({ judgeId }: { judgeId: string }) {
             onClick={() => {
               void saveJudge();
             }}
-            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save judge" : "Lưu giám khảo"}
           </button>
           <button
             type="button"
             onClick={() => setShowDeleteDialog(true)}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete" : "Xóa"}
@@ -1221,10 +1221,10 @@ export function AdminJudgeEditor({ judgeId }: { judgeId: string }) {
       </div>
 
       <Surface className="px-6 py-6 md:px-7 md:py-7">
-        <div className="mb-6 rounded-panel border theme-border theme-panel-subtle px-5 py-5">
+        <div className="mb-6 rounded-[1.6rem] border theme-border theme-panel-subtle px-5 py-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-700/18 bg-sky-500/12 text-sky-700 dark:border-sky-300/18 dark:bg-sky-300/12 dark:text-sky-100">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-sky-700/18 bg-sky-500/12 text-sky-700 dark:border-sky-300/18 dark:bg-sky-300/12 dark:text-sky-100">
                 <KeyRound className="h-4.5 w-4.5" />
               </span>
               <div>
@@ -1297,7 +1297,7 @@ export function AdminJudgeEditor({ judgeId }: { judgeId: string }) {
           }}
         />
         {validationMessage ? (
-          <div className="mt-5 rounded-lg border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
+          <div className="mt-5 rounded-[1.35rem] border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
             {validationMessage}
           </div>
         ) : null}

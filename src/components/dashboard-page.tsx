@@ -77,10 +77,10 @@ const avatarTones = [
 ];
 
 const invitationAcceptButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-control border border-sky-300/65 bg-[var(--action)] px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:border-sky-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-sky-200/24 dark:shadow-none";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-sky-300/65 bg-[linear-gradient(135deg,#38bdf8,#2563eb)] px-4 py-3 text-sm font-semibold text-white shadow-[0_16px_34px_rgba(37,99,235,0.22)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_20px_42px_rgba(37,99,235,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-sky-200/24 dark:shadow-none";
 
 const invitationDeclineButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-control border border-slate-300/70 bg-white/86 px-4 py-3 text-sm font-semibold text-slate-700 transition duration-200 hover:border-rose-300/80 hover:bg-rose-50 hover:text-rose-700 active:translate-y-0 dark:border-white/12 dark:bg-white/8 dark:text-slate-100 dark:shadow-none dark:hover:border-rose-200/28 dark:hover:bg-rose-300/12 dark:hover:text-rose-100";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-300/70 bg-white/86 px-4 py-3 text-sm font-semibold text-slate-700 shadow-[0_12px_28px_rgba(15,23,42,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-rose-300/80 hover:bg-rose-50 hover:text-rose-700 hover:shadow-[0_16px_34px_rgba(244,63,94,0.12)] active:translate-y-0 dark:border-white/12 dark:bg-white/8 dark:text-slate-100 dark:shadow-none dark:hover:border-rose-200/28 dark:hover:bg-rose-300/12 dark:hover:text-rose-100";
 
 interface TeamFormState {
   name: string;
@@ -198,9 +198,9 @@ function PhoneRequirementNotice({
   actionLabel: string;
 }) {
   return (
-    <div className="rounded-lg border border-amber-300/30 bg-amber-400/15 px-4 py-4 dark:bg-amber-400/10">
+    <div className="rounded-[1.45rem] border border-amber-300/30 bg-[linear-gradient(135deg,rgba(251,191,36,0.14),rgba(255,255,255,0.78))] px-4 py-4 shadow-[0_18px_38px_rgba(120,53,15,0.08)] dark:bg-[linear-gradient(135deg,rgba(251,191,36,0.16),rgba(15,23,42,0.74))]">
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400/18 text-amber-700 dark:text-amber-100">
+        <div className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400/18 text-amber-700 dark:text-amber-100">
           <Phone className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ function PhoneRequirementNotice({
           <p className="mt-2 text-sm leading-7 theme-text-muted">{description}</p>
           <Link
             href="/profile/edit"
-            className="mt-3 inline-flex items-center gap-2 rounded-control border border-amber-400/35 bg-white/80 px-4 py-2 text-sm font-semibold text-amber-800 transition hover:bg-white dark:bg-white/8 dark:text-amber-100 dark:hover:bg-white/12"
+            className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-white/80 px-4 py-2 text-sm font-semibold text-amber-800 transition hover:bg-white dark:bg-white/8 dark:text-amber-100 dark:hover:bg-white/12"
           >
             {actionLabel}
             <ArrowRight className="h-4 w-4" />
@@ -235,7 +235,7 @@ function CollapseToggleButton({
       title={label}
       aria-expanded={!collapsed}
       onClick={onToggle}
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:border-sky-400/40 hover:bg-white hover:text-sky-700 active:translate-y-0 dark:bg-white/8 dark:shadow-none dark:hover:bg-white/12 dark:hover:text-sky-100"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft shadow-[0_12px_28px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white hover:text-sky-700 active:translate-y-0 dark:bg-white/8 dark:shadow-none dark:hover:bg-white/12 dark:hover:text-sky-100"
     >
       <ChevronDown className={`h-4 w-4 transition-transform duration-300 ease-out ${collapsed ? "" : "rotate-180"}`} />
     </button>
@@ -620,7 +620,7 @@ export function DashboardPage() {
   if (!isAuthenticated) {
     return (
       <Surface className="mx-auto max-w-3xl px-6 py-10 text-center">
-        <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
           {locale === "en" ? "Sign in required" : "Cần đăng nhập"}
         </p>
         <h1 className="theme-heading mt-4 text-3xl font-semibold theme-text-strong">
@@ -628,7 +628,7 @@ export function DashboardPage() {
         </h1>
         <Link
           href="/auth"
-          className="mt-7 inline-flex items-center justify-center gap-2 rounded-control border border-sky-300/45 bg-[var(--brand-tint)] px-5 py-3 text-sm font-semibold text-white transition active:translate-y-0 dark:border-white/12"
+          className="mt-7 inline-flex items-center justify-center gap-2 rounded-full border border-sky-300/45 bg-[linear-gradient(135deg,rgba(56,189,248,0.95),rgba(37,99,235,0.95))] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_42px_rgba(37,99,235,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(37,99,235,0.28)] active:translate-y-0 dark:border-white/12"
         >
           <LockKeyhole className="h-4 w-4" />
           {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
@@ -643,7 +643,7 @@ export function DashboardPage() {
       <Surface className="mx-auto max-w-4xl px-6 py-10 md:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl">
-            <p className="theme-eyebrow text-sm font-semibold">
+            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
               {currentUser.role === "judge"
                 ? locale === "en"
                   ? "Judge dashboard"
@@ -675,7 +675,7 @@ export function DashboardPage() {
             {currentUser.role === "judge" ? (
               <Link
                 href="/judge-dashboard"
-                className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+                className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {locale === "en" ? "Open judge dashboard" : "Mở bảng chấm giám khảo"}
@@ -684,7 +684,7 @@ export function DashboardPage() {
             {canAccessAdminMode ? (
               <Link
                 href="/admin"
-                className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+                className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {locale === "en" ? "Open admin mode" : "Mở admin mode"}
@@ -692,7 +692,7 @@ export function DashboardPage() {
             ) : null}
             <Link
               href="/profile"
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
             >
               {locale === "en" ? "Open profile" : "Mở hồ sơ"}
             </Link>
@@ -931,7 +931,7 @@ export function DashboardPage() {
           sectionId: "round-1-section",
           icon: ShieldCheck,
           buttonClass:
-            "border-sky-600/24 bg-[var(--brand-tint)] text-sky-800 hover:border-sky-600/34 hover:bg-[var(--brand-tint)] dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
+            "border-sky-600/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.18),rgba(59,130,246,0.12))] text-sky-800 hover:border-sky-600/34 hover:bg-[linear-gradient(135deg,rgba(14,165,233,0.24),rgba(59,130,246,0.16))] dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
         },
         ...(hasTeamReachedRound(currentTeam, "round-2")
           ? [
@@ -940,7 +940,7 @@ export function DashboardPage() {
                 sectionId: "round-2-section",
                 icon: FolderClock,
                 buttonClass:
-                  "border-emerald-600/24 bg-emerald-500/10 text-emerald-800 hover:border-emerald-600/34 hover:bg-emerald-500/10 dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
+                  "border-emerald-600/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.18),rgba(52,211,153,0.12))] text-emerald-800 hover:border-emerald-600/34 hover:bg-[linear-gradient(135deg,rgba(16,185,129,0.24),rgba(52,211,153,0.16))] dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
               },
             ]
           : []),
@@ -952,7 +952,7 @@ export function DashboardPage() {
                 sectionId: "round-3-section",
                 icon: Crown,
                 buttonClass:
-                  "border-amber-600/24 bg-amber-400/15 text-amber-800 hover:border-amber-600/34 hover:bg-amber-400/15 dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
+                  "border-amber-600/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.18),rgba(249,115,22,0.12))] text-amber-800 hover:border-amber-600/34 hover:bg-[linear-gradient(135deg,rgba(245,158,11,0.24),rgba(249,115,22,0.16))] dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
               },
             ]
           : []),
@@ -1142,8 +1142,8 @@ export function DashboardPage() {
     <div className="space-y-8">
       {hasActionInbox ? (
         <section id="team-actions" className="scroll-mt-28 space-y-4">
-          <div className="rounded-panel border border-sky-400/28 bg-[var(--brand-tint)] px-6 py-6 md:px-8">
-            <p className="text-xs font-semibold tracking-normal text-sky-200/85">
+          <div className="rounded-[2rem] border border-sky-400/28 bg-[linear-gradient(135deg,rgba(24,92,188,0.18),rgba(14,165,233,0.08))] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl md:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-sky-200/85">
               {locale === "en" ? "Action inbox" : "Hộp thư hành động"}
             </p>
             <p className="mt-4 theme-heading text-2xl font-semibold theme-text-strong md:text-[2.1rem]">
@@ -1266,7 +1266,7 @@ export function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => respondToRound1TeamLock(request.id, "accept")}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-950"
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-950"
                           >
                             <ShieldCheck className="h-4 w-4" />
                             {locale === "en" ? "Approve lock" : "Đồng ý khóa đội"}
@@ -1274,7 +1274,7 @@ export function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => respondToRound1TeamLock(request.id, "decline")}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong"
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong"
                           >
                             {locale === "en" ? "Decline" : "Từ chối"}
                           </button>
@@ -1336,7 +1336,7 @@ export function DashboardPage() {
                             type="button"
                             disabled={acceptLeadershipDisabled}
                             onClick={() => respondToLeadershipTransfer(request.id, "accept")}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <Crown className="h-4 w-4" />
                             {locale === "en" ? "Accept leadership" : "Chấp nhận đội trưởng"}
@@ -1344,7 +1344,7 @@ export function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => respondToLeadershipTransfer(request.id, "decline")}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong"
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong"
                           >
                             {locale === "en" ? "Decline" : "Từ chối"}
                           </button>
@@ -1358,7 +1358,7 @@ export function DashboardPage() {
               {outgoingLeadershipTransfer ? (
                 <Surface className="border border-violet-300/20 px-5 py-5">
                   <div className="flex items-start gap-4">
-                    <div className="theme-brand-fill flex h-14 w-14 items-center justify-center rounded-lg text-white">
+                    <div className="theme-brand-gradient flex h-14 w-14 items-center justify-center rounded-2xl text-white">
                       <Crown className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1382,7 +1382,7 @@ export function DashboardPage() {
               {currentTeam && currentTeam.round1LockStatus === "pending" && isLeader ? (
                 <Surface className="border border-cyan-300/20 px-5 py-5">
                   <div className="flex items-start gap-4">
-                    <div className="theme-brand-fill flex h-14 w-14 items-center justify-center rounded-lg text-white">
+                    <div className="theme-brand-gradient flex h-14 w-14 items-center justify-center rounded-2xl text-white">
                       <LockKeyhole className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1412,7 +1412,7 @@ export function DashboardPage() {
               {currentTeam && currentTeam.round1LockStatus === "declined" ? (
                 <Surface className="border border-rose-300/20 px-5 py-5">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-rose-500/14 text-rose-200">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/14 text-rose-200">
                       <LockKeyhole className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1452,11 +1452,11 @@ export function DashboardPage() {
                       label={teamForm.name || currentTeam.name}
                       tone={teamForm.avatarTone}
                       imageSrc={teamForm.avatarImageSrc}
-                      className="h-16 w-16 rounded-lg text-lg md:h-20 md:w-20"
+                      className="h-16 w-16 rounded-[1.35rem] text-lg md:h-20 md:w-20"
                     />
                     {isLeader ? (
                       <label
-                        className="theme-button-primary absolute -bottom-2 -right-2 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/50 p-0 transition"
+                        className="theme-button-primary absolute -bottom-2 -right-2 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/50 p-0 shadow-[0_14px_30px_rgba(14,165,233,0.28)] transition hover:-translate-y-0.5"
                         aria-label={locale === "en" ? "Upload team avatar" : "Tải avatar đội"}
                         title={locale === "en" ? "Upload team avatar" : "Tải avatar đội"}
                       >
@@ -1479,7 +1479,7 @@ export function DashboardPage() {
                       {currentTeam ? currentTeam.name : pickText(locale, pageContent.workspace.noTeamTitle)}
                     </h1>
                     {currentTeam ? (
-                      <span className="inline-flex items-center rounded-control border theme-border theme-panel px-3 py-1 text-xs font-semibold tracking-normal theme-text-soft">
+                      <span className="inline-flex items-center rounded-full border theme-border theme-panel px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] theme-text-soft">
                         {locale === "en" ? "Team code" : "Mã đội"} · {currentTeam.tag}
                       </span>
                     ) : null}
@@ -1526,7 +1526,7 @@ export function DashboardPage() {
                                 ? "/round-1"
                                 : "/dashboard#round1-lock"
                           }
-                          className="theme-button-primary inline-flex items-center justify-center gap-1.5 rounded-control px-3.5 py-2 text-xs font-semibold"
+                          className="theme-button-primary inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold"
                         >
                           <ArrowRight className="h-3.5 w-3.5" />
                           {hasAnyTeamRound1Result
@@ -1545,13 +1545,13 @@ export function DashboardPage() {
                       {canAccessAdminMode ? (
                         <Link
                           href="/admin"
-                          className="inline-flex items-center justify-center gap-1.5 rounded-control border theme-border theme-panel px-3.5 py-2 text-xs font-semibold theme-text-strong"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full border theme-border theme-panel px-3.5 py-2 text-xs font-semibold theme-text-strong"
                         >
                           Admin
                         </Link>
                       ) : null}
                       {roundJumpTargets.length > 0 ? (
-                        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-control border theme-border theme-panel px-1 py-1">
+                        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-[1.1rem] border theme-border theme-panel px-1 py-1">
                           {roundJumpTargets.map((target) => {
                             const Icon = target.icon;
                             const roundLabel = pickRoundLabel(locale, target.round);
@@ -1567,14 +1567,14 @@ export function DashboardPage() {
                                       : `Cuộn tới ${pickRoundLabel(locale, target.round)}`
                                   }
                                   onClick={() => scrollToDashboardSection(target.sectionId)}
-                                  className={`inline-flex items-center gap-1.5 rounded-control border px-2 py-1.5 text-[0.72rem] font-semibold transition active:translate-y-0 ${target.buttonClass}`}
+                                  className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1.5 text-[0.72rem] font-semibold transition hover:-translate-y-0.5 active:translate-y-0 ${target.buttonClass}`}
                                 >
                                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/58 dark:bg-white/12">
                                     <Icon className="h-3.5 w-3.5" />
                                   </span>
                                   <span>{roundLabel}</span>
                                 </button>
-                                <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                                <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                                   {locale === "en"
                                     ? `Scroll to ${roundLabel}`
                                     : `Cuộn tới ${roundLabel}`}
@@ -1583,10 +1583,10 @@ export function DashboardPage() {
                                 {target.round === "round-1" && activeRound1Attempt ? (
                                   <Link
                                     href="/round-1"
-                                    className="relative inline-flex items-center gap-1.5 rounded-control border border-sky-200/70 bg-[var(--action)] px-3.5 py-2 text-[0.72rem] font-bold text-white transition active:translate-y-0 dark:border-sky-200/20"
+                                    className="relative inline-flex items-center gap-1.5 rounded-full border border-sky-200/70 bg-[linear-gradient(135deg,#38bdf8,#2563eb)] px-3.5 py-2 text-[0.72rem] font-bold text-white shadow-[0_16px_34px_rgba(37,99,235,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(37,99,235,0.36)] active:translate-y-0 dark:border-sky-200/20"
                                     aria-label={locale === "en" ? "Continue your active Round 1 test" : "Tiếp tục bài thi Vòng 1 đang làm"}
                                   >
-                                    <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-300" />
+                                    <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-300 shadow-[0_0_0_4px_rgba(251,191,36,0.24)]" />
                                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/18">
                                       <PlayCircle className="h-3.5 w-3.5" />
                                     </span>
@@ -1602,10 +1602,10 @@ export function DashboardPage() {
                     </div>
                   ) : null}
                   {showRound1SubmittedNotice ? (
-                    <div className="mt-4 max-w-4xl rounded-lg border border-sky-700/18 bg-[var(--brand-tint)] px-4 py-4 text-slate-950 dark:border-sky-300/22 dark:bg-blue-400/10 dark:text-sky-100 dark:shadow-none">
+                    <div className="mt-4 max-w-4xl rounded-[1.45rem] border border-sky-700/18 bg-[linear-gradient(135deg,rgba(224,242,254,0.92),rgba(219,234,254,0.78))] px-4 py-4 text-slate-950 shadow-[0_18px_42px_rgba(14,116,144,0.10)] dark:border-sky-300/22 dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.16),rgba(37,99,235,0.12))] dark:text-sky-100 dark:shadow-none">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-start gap-3">
-                          <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-600/18 bg-white/68 text-sky-700 dark:border-sky-200/18 dark:bg-white/10 dark:text-sky-100 dark:shadow-none">
+                          <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-600/18 bg-white/68 text-sky-700 shadow-[0_12px_28px_rgba(14,116,144,0.10)] dark:border-sky-200/18 dark:bg-white/10 dark:text-sky-100 dark:shadow-none">
                             {currentRound1Submission?.isForfeited ? (
                               <AlertTriangle className="h-4.5 w-4.5" />
                             ) : (
@@ -1635,7 +1635,7 @@ export function DashboardPage() {
                         </div>
                         <a
                           href="#round1-result"
-                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-sky-700/18 bg-white/72 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-white active:translate-y-0 dark:border-sky-200/18 dark:bg-white/10 dark:text-sky-50 dark:hover:bg-white/14"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-sky-700/18 bg-white/72 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-white active:translate-y-0 dark:border-sky-200/18 dark:bg-white/10 dark:text-sky-50 dark:hover:bg-white/14"
                         >
                           <ArrowRight className="h-3.5 w-3.5" />
                           {locale === "en" ? "Open result" : "Xem kết quả"}
@@ -1648,13 +1648,13 @@ export function DashboardPage() {
             </div>
 
             <div className="grid min-w-0 gap-3">
-              <div className="min-w-0 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <div className="min-w-0 rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
                 <div className="flex items-start gap-3">
-                  <div className="theme-brand-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold text-white">
+                  <div className="theme-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] text-sm font-semibold text-white">
                     {currentTeam ? <ShieldCheck className="h-6 w-6" /> : teamReadinessCount}
                   </div>
                   <div className="min-w-0 flex-1 overflow-hidden">
-                    <p className="text-[0.68rem] tracking-normal theme-text-soft">
+                    <p className="text-[0.68rem] uppercase tracking-[0.2em] theme-text-soft">
                       {locale === "en" ? "Current stage" : "Vị trí hiện tại"}
                     </p>
                     <p className="mt-2 max-w-full text-base font-semibold leading-6 theme-text-strong break-words [overflow-wrap:anywhere]">
@@ -1673,7 +1673,7 @@ export function DashboardPage() {
           <section className="space-y-6">
             <Surface className="px-6 py-6 md:px-8 md:py-8">
               <div className="flex items-start justify-between gap-4">
-                <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
                   {locale === "en" ? "Roster & actions" : "Đội hình và thao tác"}
                 </p>
                 <CollapseToggleButton
@@ -1694,8 +1694,8 @@ export function DashboardPage() {
               <CollapsibleBlockContent collapsed={isRosterActionsCollapsed}>
               <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(360px,1.1fr)_minmax(0,0.9fr)]">
                 <div className="space-y-4 xl:order-2">
-                  <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                    <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+                  <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-200/80">
                       {locale === "en" ? "Official roster" : "Đội hình chính thức"}
                     </p>
                     <p className="mt-2 text-sm font-semibold theme-text-strong">
@@ -1706,7 +1706,7 @@ export function DashboardPage() {
                         <Link
                           key={member.id}
                           href={`/users/${member.id}`}
-                          className="flex items-center justify-between gap-3 rounded-panel border theme-border theme-panel px-4 py-4 transition hover:border-sky-400/40"
+                          className="flex items-center justify-between gap-3 rounded-[1.5rem] border theme-border theme-panel px-4 py-4 transition hover:-translate-y-0.5 hover:border-sky-400/40"
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <GradientAvatar label={member.name} tone={member.avatarTone} imageSrc={member.avatarImageSrc} />
@@ -1732,9 +1732,9 @@ export function DashboardPage() {
                   </div>
 
 	                  {isLeader && !teamRosterLocked ? (
-	                    <div className="rounded-panel border border-rose-400/22 bg-rose-500/10 px-4 py-4 dark:bg-rose-400/10">
+	                    <div className="rounded-[1.5rem] border border-rose-400/22 bg-[linear-gradient(135deg,rgba(244,63,94,0.1),rgba(255,255,255,0.72))] px-4 py-4 shadow-[0_18px_44px_rgba(244,63,94,0.08)] dark:bg-[linear-gradient(135deg,rgba(244,63,94,0.14),rgba(15,23,42,0.76))]">
                       <div className="flex items-start gap-3">
-                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-rose-400/24 bg-rose-400/12 text-rose-700 dark:text-rose-100">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] border border-rose-400/24 bg-rose-400/12 text-rose-700 dark:text-rose-100">
                           <UserMinus2 className="h-5 w-5" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -1755,7 +1755,7 @@ export function DashboardPage() {
                             type="button"
                             disabled={kickMemberOptions.length === 0}
                             onClick={() => setIsKickMenuOpen((current) => !current)}
-                            className="flex w-full items-center justify-between gap-3 rounded-lg border theme-border theme-panel px-4 py-3.5 text-left text-sm font-semibold theme-text-strong outline-none transition hover:border-rose-400/32 hover:bg-white/78 focus:border-rose-400/44 focus:ring-4 focus:ring-rose-400/12 disabled:cursor-not-allowed disabled:opacity-45 dark:hover:bg-white/8"
+                            className="flex w-full items-center justify-between gap-3 rounded-2xl border theme-border theme-panel px-4 py-3.5 text-left text-sm font-semibold theme-text-strong outline-none transition hover:border-rose-400/32 hover:bg-white/78 focus:border-rose-400/44 focus:ring-4 focus:ring-rose-400/12 disabled:cursor-not-allowed disabled:opacity-45 dark:hover:bg-white/8"
                           >
                             <span className="min-w-0">
                               <span className="block truncate">
@@ -1780,7 +1780,7 @@ export function DashboardPage() {
                           </button>
 
                           {isKickMenuOpen ? (
-                            <div className="theme-auth-university-menu theme-panel-strong relative z-20 mt-2 rounded-lg border theme-border p-2">
+                            <div className="theme-auth-university-menu theme-panel-strong relative z-20 mt-2 rounded-[1.35rem] border theme-border p-2 shadow-[0_18px_42px_rgba(15,23,42,0.12)]">
                               <div className="max-h-52 space-y-1 overflow-y-auto overscroll-contain pr-1">
                                 {kickMemberOptions.length > 0 ? (
                                   kickMemberOptions.map((member) => (
@@ -1792,7 +1792,7 @@ export function DashboardPage() {
                                         setKickTargetId(member.id);
                                         setIsKickMenuOpen(false);
                                       }}
-                                      className={`flex w-full items-center justify-between gap-3 rounded-control px-3 py-3 text-left text-sm transition hover:bg-rose-500/10 ${
+                                      className={`flex w-full items-center justify-between gap-3 rounded-[1rem] px-3 py-3 text-left text-sm transition hover:bg-rose-500/10 ${
                                         kickTargetId === member.id ? "bg-rose-500/10" : ""
                                       }`}
                                     >
@@ -1802,13 +1802,13 @@ export function DashboardPage() {
                                           {member.major} · {member.university}
                                         </span>
                                       </span>
-                                      <span className="shrink-0 text-[11px] font-semibold tracking-normal theme-text-faint">
+                                      <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.22em] theme-text-faint">
                                         {locale === "en" ? "Pick" : "Chọn"}
                                       </span>
                                     </button>
                                   ))
                                 ) : (
-                                  <div className="rounded-control px-3 py-3 text-sm leading-6 theme-text-muted">
+                                  <div className="rounded-[1rem] px-3 py-3 text-sm leading-6 theme-text-muted">
                                     {locale === "en"
                                       ? "There is no non-leader member available to remove."
                                       : "Không có thành viên không phải đội trưởng để đưa ra khỏi đội."}
@@ -1845,7 +1845,7 @@ export function DashboardPage() {
                             setPendingKickMemberId(selectedKickTarget.id);
                             setKickReason("");
                           }}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-400/30 bg-rose-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
+                          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-400/30 bg-rose-500 px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(244,63,94,0.2)] transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           <UserMinus2 className="h-4 w-4" />
                           {locale === "en" ? "Kick out member" : "Đưa ra khỏi đội"}
@@ -1855,7 +1855,7 @@ export function DashboardPage() {
                   ) : null}
 
                   {sentInvitations.length > 0 ? (
-                    <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+                    <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
                       <p className="text-sm font-semibold theme-text-strong">
                         {locale === "en" ? "Pending sent invites" : "Lời mời đã gửi"}
                       </p>
@@ -1869,10 +1869,10 @@ export function DashboardPage() {
                           return (
                             <div
                               key={invitation.id}
-                              className="flex items-center justify-between gap-3 rounded-lg border theme-border bg-white/60 px-3 py-3 text-sm dark:bg-white/4"
+                              className="flex items-center justify-between gap-3 rounded-[1.2rem] border theme-border bg-white/60 px-3 py-3 text-sm dark:bg-white/4"
                             >
                               <div className="flex min-w-0 items-center gap-3">
-                                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/24 bg-sky-400/12 text-sky-700 dark:text-sky-100">
+                                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-400/24 bg-sky-400/12 text-sky-700 dark:text-sky-100">
                                   <MailPlus className="h-4 w-4" />
                                 </span>
                                 <div className="min-w-0">
@@ -1903,7 +1903,7 @@ export function DashboardPage() {
                 </div>
 
                 <div className="space-y-4 xl:order-1">
-              <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
                 <p className="text-sm font-semibold theme-text-strong">
                   {locale === "en" ? "Team actions" : "Thao tác của đội"}
                 </p>
@@ -1923,7 +1923,7 @@ export function DashboardPage() {
                         type="button"
                         disabled={!isLeader || Boolean(outgoingLeadershipTransfer) || teamRosterLocked}
                         onClick={() => setIsLeadershipMenuOpen((current) => !current)}
-                        className="flex w-full items-center justify-between gap-3 rounded-lg border theme-border theme-panel px-4 py-3.5 text-left text-sm font-semibold theme-text-strong outline-none transition hover:border-sky-400/34 hover:bg-white/78 focus:border-sky-400/50 focus:ring-4 focus:ring-sky-400/12 disabled:cursor-not-allowed disabled:opacity-45 dark:hover:bg-white/8"
+                        className="flex w-full items-center justify-between gap-3 rounded-2xl border theme-border theme-panel px-4 py-3.5 text-left text-sm font-semibold theme-text-strong outline-none transition hover:border-sky-400/34 hover:bg-white/78 focus:border-sky-400/50 focus:ring-4 focus:ring-sky-400/12 disabled:cursor-not-allowed disabled:opacity-45 dark:hover:bg-white/8"
                       >
                         <span className="min-w-0">
                           <span className="block truncate">
@@ -1941,7 +1941,7 @@ export function DashboardPage() {
                       </button>
 
                       {isLeadershipMenuOpen ? (
-                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.55rem)] z-30 rounded-lg border theme-border p-2">
+                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.55rem)] z-30 rounded-[1.35rem] border theme-border p-2 shadow-[0_22px_55px_rgba(15,23,42,0.14)]">
                           <div className="max-h-64 space-y-1 overflow-y-auto pr-1">
                             {leadershipTransferOptions.length > 0 ? (
                               leadershipTransferOptions.map((member) => (
@@ -1953,7 +1953,7 @@ export function DashboardPage() {
                                     setLeadershipTargetId(member.id);
                                     setIsLeadershipMenuOpen(false);
                                   }}
-                                  className={`flex w-full items-center justify-between gap-3 rounded-control px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)] ${
+                                  className={`flex w-full items-center justify-between gap-3 rounded-[1rem] px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)] ${
                                     leadershipTargetId === member.id ? "bg-sky-500/10" : ""
                                   }`}
                                 >
@@ -1963,13 +1963,13 @@ export function DashboardPage() {
                                       {member.major} · {member.university}
                                     </span>
                                   </span>
-                                  <span className="shrink-0 text-[11px] font-semibold tracking-normal theme-text-faint">
+                                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.22em] theme-text-faint">
                                     {locale === "en" ? "Pick" : "Chọn"}
                                   </span>
                                 </button>
                               ))
                             ) : (
-                              <div className="rounded-control px-3 py-3 text-sm leading-6 theme-text-muted">
+                              <div className="rounded-[1rem] px-3 py-3 text-sm leading-6 theme-text-muted">
                                 {locale === "en" ? "No teammate is available for transfer." : "Chưa có thành viên phù hợp để chuyển quyền."}
                               </div>
                             )}
@@ -2008,7 +2008,7 @@ export function DashboardPage() {
                         setLeadershipTargetId("");
                         setIsLeadershipMenuOpen(false);
                       }}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Crown className="h-4 w-4" />
                       {locale === "en" ? "Send leadership request" : "Gửi yêu cầu đội trưởng"}
@@ -2017,7 +2017,7 @@ export function DashboardPage() {
                       type="button"
                       disabled={teamRosterLocked}
                       onClick={leaveCurrentTeam}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <LogOut className="h-4 w-4" />
                       {locale === "en" ? "Leave current team" : "Rời đội hiện tại"}
@@ -2025,7 +2025,7 @@ export function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-lg border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
+                <div className="mt-4 rounded-[1.25rem] border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
                   {teamRosterLocked
                     ? currentTeam.round1LockStatus === "pending"
                       ? locale === "en"
@@ -2044,7 +2044,7 @@ export function DashboardPage() {
                 </div>
 
                 {outgoingLeadershipTransfer ? (
-                  <div className="mt-4 rounded-lg border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
+                  <div className="mt-4 rounded-[1.25rem] border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
                     {locale === "en"
                       ? `Waiting for ${users.find((user) => user.id === outgoingLeadershipTransfer.toUserId)?.name ?? "the selected member"} to accept the leadership transfer request.`
                       : `Đang chờ ${users.find((user) => user.id === outgoingLeadershipTransfer.toUserId)?.name ?? "thành viên được chọn"} chấp nhận yêu cầu chuyển đội trưởng.`}
@@ -2052,7 +2052,7 @@ export function DashboardPage() {
                 ) : null}
               </div>
 
-              <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-semibold theme-text-strong">
@@ -2097,7 +2097,7 @@ export function DashboardPage() {
                   <span className="sr-only">
                     {locale === "en" ? "Search available students" : "Tìm sinh viên còn trống"}
                   </span>
-                  <div className="flex items-center gap-3 rounded-lg border theme-border theme-panel px-4 py-3">
+                  <div className="flex items-center gap-3 rounded-2xl border theme-border theme-panel px-4 py-3">
                     <Search className="h-4 w-4 theme-text-faint" />
                     <input
                       value={inviteSearch}
@@ -2121,7 +2121,7 @@ export function DashboardPage() {
                     return (
                       <div
                         key={user.id}
-                        className="flex flex-col gap-4 rounded-lg border theme-border bg-white/60 px-4 py-4 dark:bg-white/4 md:flex-row md:items-center md:justify-between"
+                        className="flex flex-col gap-4 rounded-[1.35rem] border theme-border bg-white/60 px-4 py-4 dark:bg-white/4 md:flex-row md:items-center md:justify-between"
                       >
                         <div className="flex items-center gap-3">
                           <GradientAvatar label={user.name} tone={user.avatarTone} imageSrc={user.avatarImageSrc} />
@@ -2142,7 +2142,7 @@ export function DashboardPage() {
                           type="button"
                           disabled={!canOpenInviteConfirm}
                           onClick={() => setPendingInviteUserId(user.id)}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
+                          className="inline-flex items-center justify-center gap-2 rounded-2xl border theme-border-strong theme-panel px-4 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <UserPlus2 className="h-4 w-4" />
                           {alreadyInvited
@@ -2162,7 +2162,7 @@ export function DashboardPage() {
                   })}
 
                   {filteredAvailableUsers.length === 0 ? (
-                    <div className="rounded-lg border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
+                    <div className="rounded-[1.35rem] border theme-border bg-white/60 px-4 py-4 text-sm leading-7 theme-text-muted dark:bg-white/4">
                       {teamRosterLocked
                         ? locale === "en"
                           ? "Roster changes are locked right now, so the invite list is intentionally disabled."
@@ -2196,7 +2196,7 @@ export function DashboardPage() {
             <Surface className="px-6 py-6 md:px-8 md:py-8">
               <div id="round1-lock" />
               <div className="flex items-center justify-between gap-4">
-                <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
                   {locale === "en" ? "Round 1 team lock" : "Khóa đội cho Vòng 1"}
                 </p>
                 <CollapseToggleButton
@@ -2266,8 +2266,8 @@ export function DashboardPage() {
                 </div>
 
               <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                  <p className="text-xs tracking-normal theme-text-soft">
+                <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                  <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                     {locale === "en" ? "Current members" : "Thành viên hiện tại"}
                   </p>
                   <p className="mt-3 text-3xl font-semibold theme-text-strong">
@@ -2279,8 +2279,8 @@ export function DashboardPage() {
                       : "Đội đã qua Vòng 1 nên đội hình đã được chốt và không thể chỉnh sửa."}
                   </p>
                 </div>
-                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                  <p className="text-xs tracking-normal theme-text-soft">
+                <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                  <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                     {locale === "en" ? "Leader action" : "QUYỀN ĐỘI TRƯỞNG"}
                   </p>
                   <p className="mt-3 text-lg font-semibold theme-text-strong">
@@ -2298,8 +2298,8 @@ export function DashboardPage() {
                       : "Chỉ đội trưởng hiện tại mới có thể gửi hoặc khởi động lại yêu cầu khóa đội."}
                   </p>
                 </div>
-                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                  <p className="text-xs tracking-normal theme-text-soft">
+                <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                  <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                     {locale === "en" ? "Approval progress" : "Xác nhận khóa đội"}
                   </p>
                   <p className="mt-3 text-3xl font-semibold theme-text-strong">
@@ -2314,8 +2314,8 @@ export function DashboardPage() {
                       : "Đội trưởng gửi yêu cầu khóa đội. Tất cả thành viên cần xác nhận để hoàn tất việc khóa đội."}
                   </p>
                 </div>
-                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                  <p className="text-xs tracking-normal theme-text-soft">
+                <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                  <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                     {locale === "en" ? "Round 1 access" : "Quyền vào Vòng 1"}
                   </p>
                   <p className="mt-3 text-lg font-semibold theme-text-strong">
@@ -2343,7 +2343,7 @@ export function DashboardPage() {
                 </div>
               </div>
 
-              <div className="mt-8 rounded-panel border theme-border theme-panel px-5 py-5">
+              <div className="mt-8 rounded-[1.8rem] border theme-border theme-panel px-5 py-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm font-semibold theme-text-strong">
                     {locale === "en" ? "Member approval board" : "Bảng xác nhận thành viên"}
@@ -2382,7 +2382,7 @@ export function DashboardPage() {
                       return (
                         <div
                           key={member.id}
-                          className="w-[260px] shrink-0 rounded-lg border theme-border theme-panel-subtle px-4 py-4"
+                          className="w-[260px] shrink-0 rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4"
                         >
                           <div className="flex items-center gap-3">
                             <GradientAvatar
@@ -2439,7 +2439,7 @@ export function DashboardPage() {
                     type="button"
                     disabled={!canInitiateTeamLock}
                     onClick={initiateRound1TeamLock}
-                    className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                    className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <LockKeyhole className="h-4 w-4" />
                     {currentTeam.round1LockStatus === "declined"
@@ -2455,7 +2455,7 @@ export function DashboardPage() {
                 {canStartRound1Exam ? (
                   <Link
                     href="/round-1"
-                    className="inline-flex items-center justify-center gap-2 rounded-control border border-sky-300/60 bg-[var(--brand-tint)] px-5 py-3 text-sm font-semibold text-sky-950 transition hover:border-sky-400/70 hover:bg-[var(--brand-tint)] dark:border-sky-200/24 dark:bg-blue-400/10 dark:text-sky-50 dark:shadow-none"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-sky-300/60 bg-[linear-gradient(135deg,rgba(224,242,254,0.96),rgba(186,230,253,0.92)_48%,rgba(147,197,253,0.86))] px-5 py-3 text-sm font-semibold text-sky-950 shadow-[0_14px_34px_rgba(56,189,248,0.18)] transition hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-[linear-gradient(135deg,rgba(240,249,255,0.98),rgba(186,230,253,0.96)_48%,rgba(125,211,252,0.9))] hover:shadow-[0_18px_42px_rgba(56,189,248,0.26)] dark:border-sky-200/24 dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.24),rgba(59,130,246,0.18))] dark:text-sky-50 dark:shadow-none"
                   >
                     <ArrowRight className="h-4 w-4" />
                     {locale === "en" ? "Enter Round 1 exam" : "Vào bài thi Vòng 1"}
@@ -2494,7 +2494,7 @@ export function DashboardPage() {
             <section id="round1-result" className="scroll-mt-36">
               <Surface className="px-6 py-6 md:px-8 md:py-8">
                 <div className="flex items-center justify-between gap-4">
-                  <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
                     {locale === "en" ? "Round 1 result" : "Kết quả Vòng 1"}
                   </p>
                   <CollapseToggleButton
@@ -2542,32 +2542,32 @@ export function DashboardPage() {
                   </div>
 
                 <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                  <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                    <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Multiple-choice average" : "Trung bình trắc nghiệm"}
                     </p>
                     <p className="mt-3 text-3xl font-semibold theme-text-strong">
                       {formatAverageScore(teamRound1ObjectiveAverage, ROUND1_OBJECTIVE_MAX_SCORE, locale)}
                     </p>
                   </div>
-                  <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                    <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Essay average" : "Trung bình tự luận"}
                     </p>
                     <p className="mt-3 text-3xl font-semibold theme-text-strong">
                       {formatAverageScore(teamRound1EssayAverage, ROUND1_ESSAY_MAX_SCORE, locale)}
                     </p>
                   </div>
-                  <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                    <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Total score" : "Tổng điểm"}
                     </p>
                     <p className="mt-3 text-3xl font-semibold theme-text-strong">
                       {formatAverageScore(teamRound1TotalAverage, ROUND1_TOTAL_MAX_SCORE, locale)}
                     </p>
                   </div>
-                  <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
+                    <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Average time" : "Thời gian trung bình"}
                     </p>
                     <p className="mt-3 text-lg font-semibold theme-text-strong">
@@ -2580,7 +2580,7 @@ export function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="mt-8 overflow-hidden rounded-panel border theme-border">
+                <div className="mt-8 overflow-hidden rounded-[1.7rem] border theme-border">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-sm">
                       <thead className="border-b theme-border bg-[var(--panel-strong)] theme-text-soft">
@@ -2618,7 +2618,7 @@ export function DashboardPage() {
                                     label={member.name}
                                     tone={member.avatarTone}
                                     imageSrc={member.avatarImageSrc}
-                                    className="h-10 w-10 rounded-control"
+                                    className="h-10 w-10 rounded-[1rem]"
                                   />
                                   <div className="min-w-0">
                                     <p className="font-semibold theme-text-strong">{member.name}</p>
@@ -2788,7 +2788,7 @@ export function DashboardPage() {
       ) : (
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
           <Surface className="px-6 py-6 md:px-8 md:py-8">
-            <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
               {locale === "en" ? "Create team" : "Tạo đội"}
             </p>
             {!hasProfilePhoneNumber ? (
@@ -2810,7 +2810,7 @@ export function DashboardPage() {
                 <input
                   value={teamForm.name}
                   onChange={(event) => setTeamForm((current) => ({ ...current, name: event.target.value }))}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               </label>
               <label className="space-y-2">
@@ -2823,7 +2823,7 @@ export function DashboardPage() {
                       tag: event.target.value.toUpperCase().slice(0, 4),
                     }))
                   }
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               </label>
               <label className="space-y-2 md:col-span-2">
@@ -2831,7 +2831,7 @@ export function DashboardPage() {
                 <input
                   value={teamForm.track}
                   onChange={(event) => setTeamForm((current) => ({ ...current, track: event.target.value }))}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               </label>
               <label className="space-y-2 md:col-span-2">
@@ -2840,14 +2840,14 @@ export function DashboardPage() {
                   value={teamForm.bio}
                   rows={5}
                   onChange={(event) => setTeamForm((current) => ({ ...current, bio: event.target.value }))}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               </label>
             </div>
             <div className="mt-6">
               <p className="text-sm theme-text-muted">{locale === "en" ? "Team avatar" : "Avatar đội"}</p>
               <div className="mt-3 flex flex-wrap gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong">
                   <Upload className="h-4 w-4" />
                   {locale === "en" ? "Upload team photo" : "Tải ảnh đội lên"}
                   <input
@@ -2863,7 +2863,7 @@ export function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => setTeamForm((current) => ({ ...current, avatarImageSrc: undefined }))}
-                    className="rounded-lg border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong"
+                    className="rounded-2xl border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong"
                   >
                     {locale === "en" ? "Remove photo" : "Gỡ ảnh"}
                   </button>
@@ -2881,7 +2881,7 @@ export function DashboardPage() {
                     key={tone}
                     type="button"
                     onClick={() => setTeamForm((current) => ({ ...current, avatarTone: tone }))}
-                    className={`rounded-control border px-2 py-2 ${tone === teamForm.avatarTone ? "border-white/70" : "theme-border"}`}
+                    className={`rounded-full border px-2 py-2 ${tone === teamForm.avatarTone ? "border-white/70" : "theme-border"}`}
                   >
                     <GradientAvatar label={teamForm.name || "Team"} tone={tone} />
                   </button>
@@ -2892,14 +2892,14 @@ export function DashboardPage() {
               type="button"
               disabled={!hasProfilePhoneNumber}
               onClick={handleTeamSave}
-              className="theme-button-primary mt-6 w-full rounded-lg px-5 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+              className="theme-button-primary mt-6 w-full rounded-[1.4rem] px-5 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             >
               {locale === "en" ? "Create team" : "Tạo đội"}
             </button>
           </Surface>
 
           <Surface className="px-6 py-6">
-            <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
               {locale === "en" ? "Invitation inbox" : "Hộp thư lời mời"}
             </p>
             <div className="mt-6 space-y-4">
@@ -2914,7 +2914,7 @@ export function DashboardPage() {
                   }
 
                   return (
-                    <div key={invitation.id} className="rounded-panel border theme-border theme-panel px-4 py-4">
+                    <div key={invitation.id} className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
                       <div className="flex items-center gap-3">
                         <GradientAvatar label={team.name} tone={team.avatarTone} imageSrc={team.avatarImageSrc} />
                         <div>
@@ -2953,7 +2953,7 @@ export function DashboardPage() {
                   );
                 })
               ) : (
-                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted">
+                <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted">
                   {locale === "en"
                     ? "No invitations yet. Create your team or switch preview users to test invite behavior."
                     : "Chưa có lời mời nào. Hãy tạo đội hoặc đổi tài khoản preview để kiểm tra hành vi lời mời."}
@@ -2965,15 +2965,15 @@ export function DashboardPage() {
       )}
       {pendingKickMember ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="kick-member-title"
         >
-          <div className="theme-panel shadow-sm w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
+          <div className="theme-panel theme-card-shadow w-full max-w-2xl overflow-hidden rounded-[2rem] border theme-border">
             <div className="flex items-start justify-between gap-4 border-b theme-border px-5 py-5 md:px-6">
               <div>
-                <p className="text-xs font-semibold tracking-normal text-rose-600 dark:text-rose-200/85">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-600 dark:text-rose-200/85">
                   {locale === "en" ? "Member removal" : "Đưa thành viên ra khỏi đội"}
                 </p>
                 <h2 id="kick-member-title" className="mt-2 theme-heading text-2xl font-semibold theme-text-strong">
@@ -2999,7 +2999,7 @@ export function DashboardPage() {
             </div>
 
             <div className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(0,1fr)_250px] md:px-6">
-              <div className="rounded-panel border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
+              <div className="rounded-[1.5rem] border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
                 <div className="flex items-start gap-4">
                   <GradientAvatar
                     label={pendingKickMember.name}
@@ -3031,7 +3031,7 @@ export function DashboardPage() {
                         ? "Explain clearly why this member is being removed."
                         : "Nhập rõ lý do đưa thành viên này ra khỏi đội."
                     }
-                    className="theme-placeholder mt-3 w-full resize-none rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none transition focus:border-rose-400/45 focus:ring-4 focus:ring-rose-400/12"
+                    className="theme-placeholder mt-3 w-full resize-none rounded-[1.35rem] border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none transition focus:border-rose-400/45 focus:ring-4 focus:ring-rose-400/12"
                   />
                   <span className="mt-2 block text-right text-xs theme-text-soft">
                     {kickReason.trim().length > 0
@@ -3045,9 +3045,9 @@ export function DashboardPage() {
                 </label>
               </div>
 
-              <div className="rounded-panel border border-rose-400/28 bg-rose-400/10 px-4 py-4">
+              <div className="rounded-[1.5rem] border border-rose-400/28 bg-rose-400/10 px-4 py-4">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-500 text-white">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-rose-500 text-white shadow-[0_14px_34px_rgba(244,63,94,0.24)]">
                     <AlertTriangle className="h-4 w-4" />
                   </span>
                   <div>
@@ -3061,8 +3061,8 @@ export function DashboardPage() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 rounded-control border theme-border bg-white/55 px-3 py-3 text-sm dark:bg-white/5">
-                  <p className="text-xs tracking-normal theme-text-soft">
+                <div className="mt-4 rounded-[1.15rem] border theme-border bg-white/55 px-3 py-3 text-sm dark:bg-white/5">
+                  <p className="text-xs uppercase tracking-[0.2em] theme-text-soft">
                     {locale === "en" ? "Notification" : "Thông báo"}
                   </p>
                   <p className="mt-2 leading-6 theme-text-muted">
@@ -3082,7 +3082,7 @@ export function DashboardPage() {
                   setPendingKickMemberId(null);
                   setKickReason("");
                 }}
-                className="inline-flex items-center justify-center rounded-lg border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex items-center justify-center rounded-2xl border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -3090,7 +3090,7 @@ export function DashboardPage() {
                 type="button"
                 disabled={!kickReason.trim() || isKickMemberPending}
                 onClick={() => void handleConfirmKickMember()}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-400/30 bg-rose-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-400/30 bg-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(244,63,94,0.22)] transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <UserMinus2 className="h-4 w-4" />
                 {isKickMemberPending
@@ -3107,15 +3107,15 @@ export function DashboardPage() {
       ) : null}
       {pendingInviteUser ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="invite-confirm-title"
         >
-          <div className="theme-panel shadow-sm w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
+          <div className="theme-panel theme-card-shadow w-full max-w-2xl overflow-hidden rounded-[2rem] border theme-border">
             <div className="flex items-start justify-between gap-4 border-b theme-border px-5 py-5 md:px-6">
               <div>
-                <p className="text-xs font-semibold tracking-normal text-sky-600 dark:text-sky-200/80">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-600 dark:text-sky-200/80">
                   {locale === "en" ? "Invite confirmation" : "Xác nhận lời mời"}
                 </p>
                 <h2 id="invite-confirm-title" className="mt-2 theme-heading text-2xl font-semibold theme-text-strong">
@@ -3138,7 +3138,7 @@ export function DashboardPage() {
             </div>
 
             <div className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(0,1fr)_260px] md:px-6">
-              <div className="rounded-panel border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
+              <div className="rounded-[1.5rem] border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
                 <div className="flex items-start gap-4">
                   <GradientAvatar
                     label={pendingInviteUser.name}
@@ -3156,14 +3156,14 @@ export function DashboardPage() {
                   </div>
                 </div>
                 <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
-                  <div className="rounded-control border theme-border theme-panel-subtle px-3 py-3">
-                    <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border theme-panel-subtle px-3 py-3">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "University" : "Trường"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{pendingInviteUser.university || "—"}</p>
                   </div>
-                  <div className="rounded-control border theme-border theme-panel-subtle px-3 py-3">
-                    <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border theme-panel-subtle px-3 py-3">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Major" : "Ngành"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{pendingInviteUser.major || "—"}</p>
@@ -3172,13 +3172,13 @@ export function DashboardPage() {
               </div>
 
               <div
-                className={`rounded-panel border px-4 py-4 ${
+                className={`rounded-[1.5rem] border px-4 py-4 ${
                   pendingInviteUserInAnotherTeam
                     ? "border-amber-400/35 bg-amber-400/12"
                     : "border-emerald-400/30 bg-emerald-400/12"
                 }`}
               >
-                <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
                   {locale === "en" ? "Team status" : "Trạng thái đội"}
                 </p>
                 <p className="mt-3 text-lg font-semibold theme-text-strong">
@@ -3200,7 +3200,7 @@ export function DashboardPage() {
                       : "Sinh viên này hiện chưa thuộc đội khác trong workspace."}
                 </p>
                 {pendingInviteUserInAnotherTeam && pendingInviteUserTeam ? (
-                  <div className="mt-4 rounded-control border theme-border bg-white/55 px-3 py-3 text-sm dark:bg-white/5">
+                  <div className="mt-4 rounded-[1.15rem] border theme-border bg-white/55 px-3 py-3 text-sm dark:bg-white/5">
                     <p className="font-semibold theme-text-strong">{pendingInviteUserTeam.name}</p>
                     <p className="mt-1 theme-text-soft">
                       {locale === "en" ? "Team code" : "Mã đội"} · {pendingInviteUserTeam.tag}
@@ -3214,7 +3214,7 @@ export function DashboardPage() {
             </div>
 
             {inviteConfirmBlockingReason ? (
-              <div className="mx-5 rounded-lg border border-amber-400/35 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100 md:mx-6">
+              <div className="mx-5 rounded-[1.25rem] border border-amber-400/35 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100 md:mx-6">
                 {inviteConfirmBlockingReason}
               </div>
             ) : null}
@@ -3223,7 +3223,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setPendingInviteUserId(null)}
-                className="inline-flex items-center justify-center rounded-lg border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+                className="inline-flex items-center justify-center rounded-2xl border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -3231,7 +3231,7 @@ export function DashboardPage() {
                 type="button"
                 disabled={!canConfirmPendingInvite}
                 onClick={handleConfirmInvite}
-                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <UserPlus2 className="h-4 w-4" />
                 {locale === "en" ? "Send invitation" : "Gửi lời mời"}
@@ -3242,15 +3242,15 @@ export function DashboardPage() {
       ) : null}
       {pendingRecallInvitation ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="recall-invite-title"
         >
-          <div className="theme-panel shadow-sm w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
+          <div className="theme-panel theme-card-shadow w-full max-w-2xl overflow-hidden rounded-[2rem] border theme-border">
             <div className="flex items-start justify-between gap-4 border-b theme-border px-5 py-5 md:px-6">
               <div>
-                <p className="text-xs font-semibold tracking-normal text-rose-600 dark:text-rose-200/85">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-600 dark:text-rose-200/85">
                   {locale === "en" ? "Recall invitation" : "Thu hồi lời mời"}
                 </p>
                 <h2 id="recall-invite-title" className="mt-2 theme-heading text-2xl font-semibold theme-text-strong">
@@ -3273,7 +3273,7 @@ export function DashboardPage() {
             </div>
 
             <div className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(0,1fr)_260px] md:px-6">
-              <div className="rounded-panel border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
+              <div className="rounded-[1.5rem] border theme-border bg-white/60 px-4 py-4 dark:bg-white/4">
                 <div className="flex items-start gap-4">
                   <GradientAvatar
                     label={pendingRecallTargetUser?.name ?? pendingRecallInvitation.toUserId}
@@ -3295,14 +3295,14 @@ export function DashboardPage() {
                   </div>
                 </div>
                 <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
-                  <div className="rounded-control border theme-border theme-panel-subtle px-3 py-3">
-                    <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border theme-panel-subtle px-3 py-3">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "University" : "Trường"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{pendingRecallTargetUser?.university || "—"}</p>
                   </div>
-                  <div className="rounded-control border theme-border theme-panel-subtle px-3 py-3">
-                    <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border theme-panel-subtle px-3 py-3">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
                       {locale === "en" ? "Major" : "Ngành"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{pendingRecallTargetUser?.major || "—"}</p>
@@ -3310,13 +3310,13 @@ export function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-panel border border-rose-400/28 bg-rose-400/10 px-4 py-4">
-                <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">
+              <div className="rounded-[1.5rem] border border-rose-400/28 bg-rose-400/10 px-4 py-4">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
                   {locale === "en" ? "Invitation details" : "Thông tin lời mời"}
                 </p>
                 <div className="mt-4 space-y-3 text-sm">
-                  <div className="rounded-control border theme-border bg-white/55 px-3 py-3 dark:bg-white/5">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border bg-white/55 px-3 py-3 dark:bg-white/5">
+                    <p className="text-xs uppercase tracking-[0.2em] theme-text-soft">
                       {locale === "en" ? "Team" : "Đội"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{currentTeam?.name ?? pendingRecallInvitation.teamId}</p>
@@ -3324,8 +3324,8 @@ export function DashboardPage() {
                       {locale === "en" ? "Team code" : "Mã đội"} · {currentTeam?.tag ?? "—"}
                     </p>
                   </div>
-                  <div className="rounded-control border theme-border bg-white/55 px-3 py-3 dark:bg-white/5">
-                    <p className="text-xs tracking-normal theme-text-soft">
+                  <div className="rounded-[1.15rem] border theme-border bg-white/55 px-3 py-3 dark:bg-white/5">
+                    <p className="text-xs uppercase tracking-[0.2em] theme-text-soft">
                       {locale === "en" ? "Sent by" : "Người gửi"}
                     </p>
                     <p className="mt-2 font-semibold theme-text-strong">{pendingRecallSender?.name ?? pendingRecallInvitation.fromUserId}</p>
@@ -3335,7 +3335,7 @@ export function DashboardPage() {
             </div>
 
             {!canConfirmRecallInvitation ? (
-              <div className="mx-5 rounded-lg border border-amber-400/35 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100 md:mx-6">
+              <div className="mx-5 rounded-[1.25rem] border border-amber-400/35 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100 md:mx-6">
                 {locale === "en"
                   ? "Only the sender or current team leader can recall this invitation."
                   : "Chỉ người gửi hoặc đội trưởng hiện tại mới có thể thu hồi lời mời này."}
@@ -3346,7 +3346,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setPendingRecallInvitationId(null)}
-                className="inline-flex items-center justify-center rounded-lg border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+                className="inline-flex items-center justify-center rounded-2xl border theme-border-strong theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -3354,7 +3354,7 @@ export function DashboardPage() {
                 type="button"
                 disabled={!canConfirmRecallInvitation}
                 onClick={handleConfirmRecallInvitation}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-400/30 bg-rose-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-400/30 bg-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(244,63,94,0.22)] transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Undo2 className="h-4 w-4" />
                 {locale === "en" ? "Recall invitation" : "Thu hồi lời mời"}
@@ -3504,7 +3504,7 @@ function SubmissionRoundCard({
             <StatusPill tone={submissionClosed ? "warning" : "success"}>
               {activeRoundLabel}
             </StatusPill>
-            <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
               {locale === "en"
                 ? "Submission center"
                 : round === "round-2"
@@ -3517,7 +3517,7 @@ function SubmissionRoundCard({
             {resultLink ? (
               <Link
                 href={resultLink.href}
-                className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
+                className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
               >
                 {resultLink.label}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -3554,9 +3554,9 @@ function SubmissionRoundCard({
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           {latestSubmission ? (
-            <div className="rounded-lg border border-emerald-200/80 bg-emerald-500/10 px-4 py-4 dark:border-emerald-300/24 dark:bg-emerald-400/10">
+            <div className="rounded-[1.35rem] border border-emerald-200/80 bg-[linear-gradient(135deg,rgba(209,250,229,0.96),rgba(219,234,254,0.9),rgba(240,253,244,0.88))] px-4 py-4 shadow-[0_18px_42px_rgba(16,185,129,0.14)] dark:border-emerald-300/24 dark:bg-[linear-gradient(135deg,rgba(6,95,70,0.34),rgba(30,64,175,0.24),rgba(20,83,45,0.22))] dark:shadow-[0_18px_42px_rgba(16,185,129,0.1)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs font-semibold tracking-normal text-emerald-700 dark:text-emerald-100">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-100">
                   {locale === "en" ? "Current valid version" : "Phiên bản hợp lệ hiện tại"}
                 </p>
                 <StatusPill tone="success">{`v${latestSubmission.version}`}</StatusPill>
@@ -3578,39 +3578,39 @@ function SubmissionRoundCard({
               </div>
             </div>
           ) : (
-            <div className="rounded-panel border theme-border theme-panel-subtle px-5 py-5 text-sm leading-7 theme-text-muted">
+            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-5 py-5 text-sm leading-7 theme-text-muted">
               {locale === "en"
                 ? "No report has been submitted for this round yet."
                 : "Chưa có báo cáo nào được nộp cho vòng này."}
             </div>
           )}
 
-          <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+          <div className="rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
             <p className="text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Older version history" : "Lịch sử phiên bản cũ"}
             </p>
             <div className="mt-3">
               {historicalSubmissions.length > 0 ? (
-                <div className="overflow-x-auto rounded-control border theme-border">
+                <div className="overflow-x-auto rounded-[1.15rem] border theme-border">
                   <table className="min-w-[820px] w-full text-left text-xs">
                     <thead className="bg-slate-900/[0.04] theme-text-soft dark:bg-white/[0.06]">
                       <tr>
-                        <th className="px-4 py-3 font-semibold tracking-normal">
+                        <th className="px-4 py-3 font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "Version" : "Phiên bản"}
                         </th>
-                        <th className="px-4 py-3 font-semibold tracking-normal">
+                        <th className="px-4 py-3 font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "Title" : "Tiêu đề"}
                         </th>
-                        <th className="px-4 py-3 font-semibold tracking-normal">
+                        <th className="px-4 py-3 font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "Submitted" : "Thời gian"}
                         </th>
-                        <th className="px-4 py-3 font-semibold tracking-normal">
+                        <th className="px-4 py-3 font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "Submitted by" : "Người nộp"}
                         </th>
-                        <th className="px-4 py-3 font-semibold tracking-normal">
+                        <th className="px-4 py-3 font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "File" : "Tệp"}
                         </th>
-                        <th className="px-4 py-3 text-right font-semibold tracking-normal">
+                        <th className="px-4 py-3 text-right font-semibold uppercase tracking-[0.16em]">
                           {locale === "en" ? "Size" : "Dung lượng"}
                         </th>
                       </tr>
@@ -3658,8 +3658,8 @@ function SubmissionRoundCard({
         <div
           className={
             submissionClosed
-              ? "rounded-panel border border-amber-300/55 bg-amber-400/15 px-5 py-5 text-amber-950 dark:border-amber-200/25 dark:bg-amber-300/12 dark:text-amber-100"
-              : "rounded-panel border theme-border theme-panel px-5 py-5"
+              ? "rounded-[1.5rem] border border-amber-300/55 bg-[linear-gradient(135deg,rgba(251,191,36,0.18),rgba(245,158,11,0.1))] px-5 py-5 text-amber-950 shadow-[0_18px_42px_rgba(245,158,11,0.12)] dark:border-amber-200/25 dark:bg-amber-300/12 dark:text-amber-100"
+              : "rounded-[1.5rem] border theme-border theme-panel px-5 py-5"
           }
         >
           {submissionClosed ? (
@@ -3692,7 +3692,7 @@ function SubmissionRoundCard({
             </div>
           ) : canSubmit ? (
             <div className="mt-5 space-y-4">
-              <p className="text-sm font-semibold tracking-normal text-sky-200/80">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-200/80">
                 {locale === "en" ? "Submit new version" : "Nộp phiên bản mới"}
               </p>
               <label className="space-y-2">
@@ -3701,12 +3701,12 @@ function SubmissionRoundCard({
                   value={form.title}
                   disabled={isUploading}
                   onChange={(event) => onFormChange({ title: event.target.value })}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong outline-none disabled:cursor-wait disabled:opacity-65"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong outline-none disabled:cursor-wait disabled:opacity-65"
                 />
               </label>
               <label className="space-y-2">
                 <span className="text-sm theme-text-muted">{locale === "en" ? "Submission file" : "Tệp báo cáo"}</span>
-                <label className={`flex items-center justify-between gap-3 rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong ${isUploading ? "cursor-wait opacity-70" : "cursor-pointer"}`}>
+                <label className={`flex items-center justify-between gap-3 rounded-2xl border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong ${isUploading ? "cursor-wait opacity-70" : "cursor-pointer"}`}>
                   <span className="truncate">
                     {form.resourceFile
                       ? form.resourceFile.name
@@ -3714,7 +3714,7 @@ function SubmissionRoundCard({
                         ? "Choose a PDF file"
                         : "Chọn tệp PDF"}
                   </span>
-                  <span className="rounded-control border theme-border px-3 py-1 text-xs font-semibold theme-text-soft">
+                  <span className="rounded-full border theme-border px-3 py-1 text-xs font-semibold theme-text-soft">
                     {locale === "en" ? "Browse" : "Chọn tệp"}
                   </span>
                   <input
@@ -3738,16 +3738,16 @@ function SubmissionRoundCard({
                   </p>
                 ) : null}
                 {isUploading ? (
-                  <div className="rounded-control border border-sky-400/35 bg-[var(--brand-tint)] px-3 py-3 dark:border-sky-300/24 dark:bg-sky-300/12">
+                  <div className="rounded-[1.15rem] border border-sky-400/35 bg-[linear-gradient(135deg,rgba(56,189,248,0.16),rgba(37,99,235,0.08))] px-3 py-3 shadow-[0_16px_34px_rgba(14,165,233,0.13)] dark:border-sky-300/24 dark:bg-sky-300/12">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-[0.68rem] font-semibold tracking-normal text-sky-700 dark:text-sky-200">
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-sky-700 dark:text-sky-200">
                         {locale === "en" ? "Uploading report" : "Đang tải báo cáo"}
                       </p>
                       <span className="text-xs font-semibold theme-text-strong">{uploadProgress}%</span>
                     </div>
                     <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/12">
                       <div
-                        className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-300 ease-out"
+                        className="h-full rounded-full bg-[linear-gradient(90deg,#38bdf8,#2563eb,#14b8a6)] shadow-[0_0_18px_rgba(56,189,248,0.48)] transition-[width] duration-300 ease-out"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
@@ -3766,14 +3766,14 @@ function SubmissionRoundCard({
                   rows={4}
                   disabled={isUploading}
                   onChange={(event) => onFormChange({ summary: event.target.value })}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong outline-none disabled:cursor-wait disabled:opacity-65"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel-subtle px-4 py-3 text-sm theme-text-strong outline-none disabled:cursor-wait disabled:opacity-65"
                 />
               </label>
               <button
                 type="button"
                 disabled={isUploading}
                 onClick={onSubmit}
-                className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
+                className="theme-button-primary inline-flex w-full items-center justify-center gap-2 rounded-[1.4rem] px-5 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
               >
                 <Upload className="h-4 w-4" />
                 {isUploading
@@ -3787,7 +3787,7 @@ function SubmissionRoundCard({
             </div>
           ) : (
             <div
-              className="rounded-lg border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted"
+              className="rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted"
             >
               <p className="font-semibold">{lockMessage}</p>
             </div>

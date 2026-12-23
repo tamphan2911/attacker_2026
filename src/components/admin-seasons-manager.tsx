@@ -64,7 +64,7 @@ function SeasonEditorTopBar({
           <button
             type="button"
             onClick={onReset}
-            className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+            className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -72,7 +72,7 @@ function SeasonEditorTopBar({
             type="button"
             disabled={!isDirty}
             onClick={onSave}
-            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save season content" : "Lưu nội dung mùa thi"}
           </button>
@@ -255,7 +255,7 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
       />
 
       <Surface className="space-y-5 px-5 py-5 md:px-6 md:py-6">
-        <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+        <div className="rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold theme-text-strong">
@@ -286,7 +286,7 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
                     }
                   }}
                   placeholder={locale === "en" ? "e.g. 2027" : "Ví dụ: 2027"}
-                  className="theme-placeholder min-h-12 flex-1 rounded-lg border theme-border theme-panel px-4 py-3 text-sm font-semibold theme-text-strong outline-none"
+                  className="theme-placeholder min-h-12 flex-1 rounded-2xl border theme-border theme-panel px-4 py-3 text-sm font-semibold theme-text-strong outline-none"
                 />
                 <button
                   type="button"
@@ -294,7 +294,7 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
                   onClick={() => {
                     void addSeason();
                   }}
-                  className="theme-button-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                  className="theme-button-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus className="h-4 w-4" />
                   {locale === "en" ? "Add season" : "Thêm mùa"}
@@ -321,14 +321,14 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
             return (
               <div
                 key={slotYear}
-                className="group rounded-lg border theme-border theme-panel-subtle px-4 py-4 transition hover:border-sky-300/40 hover:bg-[rgba(23,114,208,0.06)]"
+                className="group rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4 transition hover:border-sky-300/40 hover:bg-[rgba(23,114,208,0.06)]"
               >
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/admin/seasons/${slotYear}`}
                     className="flex min-w-0 flex-1 items-center gap-3"
                   >
-                    <span className="theme-brand-fill flex h-11 w-11 items-center justify-center rounded-lg text-white">
+                    <span className="theme-brand-gradient flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]">
                       <Images className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
@@ -350,7 +350,7 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
                     onClick={() => {
                       void deleteSeason(slotYear);
                     }}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-rose-300/30 bg-rose-500/10 text-rose-600 transition hover:border-rose-300/60 hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-300/30 bg-rose-500/10 text-rose-600 transition hover:-translate-y-0.5 hover:border-rose-300/60 hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
                     aria-label={
                       locale === "en"
                         ? `Delete season ${displayYear}`
@@ -365,7 +365,7 @@ export function AdminSeasonsManager({ year }: { year?: string }) {
             );
           })}
           {seasonYears.length === 0 ? (
-            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-5 text-sm theme-text-muted md:col-span-2">
+            <div className="rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-5 text-sm theme-text-muted md:col-span-2">
               {locale === "en"
                 ? "No seasons yet. Add the first season above."
                 : "Chưa có mùa thi. Hãy thêm mùa đầu tiên ở phía trên."}

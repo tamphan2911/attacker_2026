@@ -3344,13 +3344,13 @@ function ToastRail({
           ) : toast.tone === "warning" ? (
             <TriangleAlert className="h-4 w-4 text-amber-300" />
           ) : (
-            <Info className="h-4 w-4 text-[var(--ice)]" />
+            <Info className="h-4 w-4 text-sky-300" />
           );
 
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-white/15 bg-slate-950 px-4 py-3 text-sm text-white shadow-sm"
+            className="pointer-events-auto flex items-start gap-3 rounded-3xl border border-white/12 bg-slate-950/88 px-4 py-3 text-sm text-white shadow-[0_24px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl"
           >
             <span className="mt-0.5">{icon}</span>
             <span className="flex-1 leading-6">{pickText(locale, toast.message)}</span>

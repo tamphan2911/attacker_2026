@@ -32,7 +32,7 @@ export function ContactPage() {
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_360px] xl:items-start">
         <Surface className="overflow-hidden px-0 py-0">
           <div className="border-b theme-border px-6 py-5">
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
               {pickText(locale, pageContent.contact.mapEyebrow)}
             </p>
             <p className="mt-3 text-2xl font-semibold theme-text-strong">
@@ -49,14 +49,14 @@ export function ContactPage() {
             />
           </div>
           <div className="border-t theme-border px-6 py-6">
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
               {pickText(locale, pageContent.contact.phoneContactsEyebrow)}
             </p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {pageContent.contact.phoneContacts.map((item) => (
                 <div
                   key={item.name}
-                  className="theme-panel-subtle rounded-lg border theme-border px-4 py-4"
+                  className="theme-panel-subtle rounded-[1.35rem] border theme-border px-4 py-4"
                 >
                   <p className="text-sm font-semibold theme-text-strong">{item.name}</p>
                   <a
@@ -106,13 +106,13 @@ export function ContactPage() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="theme-panel-subtle flex items-start gap-3 rounded-lg border theme-border px-4 py-4"
+                  className="theme-panel-subtle flex items-start gap-3 rounded-[1.3rem] border theme-border px-4 py-4"
                 >
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[rgba(23,114,208,0.12)]">
                     {item.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-text-soft">
                       {item.label}
                     </p>
                     {item.href ? (
@@ -142,11 +142,11 @@ export function ContactPage() {
 
           <Surface className="px-6 py-6">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[rgba(23,114,208,0.12)]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[rgba(23,114,208,0.12)]">
                 <MapPin className="h-5 w-5 text-sky-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold tracking-normal theme-text-soft">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-text-soft">
                   {pickText(locale, pageContent.contact.organizerAddressEyebrow)}
                 </p>
                 <p className="mt-3 text-lg font-semibold leading-8 theme-text-strong">
@@ -160,13 +160,13 @@ export function ContactPage() {
           </Surface>
 
           <Surface className="px-6 py-6">
-            <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-text-soft">
               {pickText(locale, pageContent.contact.officialChannelsEyebrow)}
             </p>
             <div className="mt-4 space-y-3 text-sm">
               <a
                 href={`mailto:${pageContent.contact.officialEmailValue}`}
-                className="flex items-center justify-between gap-4 rounded-control border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
+                className="flex items-center justify-between gap-4 rounded-[1rem] border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
               >
                 <span className="inline-flex items-center gap-3 theme-text-body">
                   <Mail className="h-4 w-4 text-sky-400" />
@@ -178,7 +178,7 @@ export function ContactPage() {
                 href={pageContent.contact.attackerFacebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between gap-4 rounded-control border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
+                className="flex items-center justify-between gap-4 rounded-[1rem] border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
               >
                 <span className="inline-flex items-center gap-3 theme-text-body">
                   <FacebookIcon className="h-4 w-4 text-sky-400" />
@@ -190,7 +190,7 @@ export function ContactPage() {
                 href={pageContent.contact.ftcFacebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between gap-4 rounded-control border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
+                className="flex items-center justify-between gap-4 rounded-[1rem] border theme-border theme-panel-subtle px-4 py-3 transition hover:border-[var(--brand)]"
               >
                 <span className="inline-flex items-center gap-3 theme-text-body">
                   <FacebookIcon className="h-4 w-4 text-sky-400" />

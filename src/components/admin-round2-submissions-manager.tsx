@@ -84,7 +84,7 @@ function createAssignmentMeta(locale: "en" | "vi", status: AdminRound2Assignment
             : "Bài nộp Vòng 2 mới nhất đã được phân cho hai giám khảo.",
         icon: CheckCheck,
         iconClass:
-          "border-emerald-600/22 bg-emerald-500/10 text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
+          "border-emerald-600/22 bg-[linear-gradient(135deg,rgba(16,185,129,0.18),rgba(52,211,153,0.12))] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
       };
     case "partially-assigned":
       return {
@@ -95,7 +95,7 @@ function createAssignmentMeta(locale: "en" | "vi", status: AdminRound2Assignment
             : "Hiện mới có một giám khảo được phân.",
         icon: Clock3,
         iconClass:
-          "border-amber-500/24 bg-amber-400/15 text-amber-800 dark:border-amber-300/20 dark:bg-amber-300/12 dark:text-amber-100",
+          "border-amber-500/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.18),rgba(251,191,36,0.12))] text-amber-800 dark:border-amber-300/20 dark:bg-amber-300/12 dark:text-amber-100",
       };
     case "unassigned":
     default:
@@ -107,7 +107,7 @@ function createAssignmentMeta(locale: "en" | "vi", status: AdminRound2Assignment
             : "Hiện chưa có giám khảo nào được phân cho báo cáo Vòng 2 này.",
         icon: CircleDashed,
         iconClass:
-          "border-slate-500/18 bg-[var(--panel-subtle)] text-slate-700 dark:border-white/16 dark:bg-white/[0.06] dark:text-slate-200",
+          "border-slate-500/18 bg-[linear-gradient(135deg,rgba(226,232,240,0.82),rgba(241,245,249,0.94))] text-slate-700 dark:border-white/16 dark:bg-white/[0.06] dark:text-slate-200",
       };
   }
 }
@@ -126,7 +126,7 @@ function DownloadCell({
           <span className="theme-button-secondary inline-flex h-10 w-10 items-center justify-center rounded-full border opacity-45">
             <Download className="h-4 w-4" />
           </span>
-          <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
             {locale === "en" ? "No file available" : "Không có tệp khả dụng"}
           </span>
         </div>
@@ -147,7 +147,7 @@ function DownloadCell({
         >
           <Download className="h-4 w-4" />
         </a>
-        <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
           {locale === "en" ? "Download submission file" : "Tải tệp bài nộp"}
         </span>
       </div>
@@ -174,12 +174,12 @@ function AssignedJudgeCell({
               <span className={cn("inline-flex h-9 w-9 items-center justify-center rounded-full border", meta.iconClass)}>
                 <Icon className="h-4 w-4" />
               </span>
-              <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {meta.description}
               </span>
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                 {locale === "en" ? "Assignment" : "Phân công"}
               </p>
               <p className="text-sm font-medium theme-text-body">{meta.label}</p>
@@ -201,12 +201,12 @@ function AssignedJudgeCell({
             <span className={cn("inline-flex h-9 w-9 items-center justify-center rounded-full border", meta.iconClass)}>
               <Icon className="h-4 w-4" />
             </span>
-            <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {meta.description}
             </span>
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
               {locale === "en" ? "Assignment" : "Phân công"}
             </p>
             <p className="text-sm font-medium theme-text-body">{meta.label}</p>
@@ -214,7 +214,7 @@ function AssignedJudgeCell({
         </div>
       </div>
       {row.assignedJudges.map((judge, index) => (
-        <div key={judge.judgeUserId} className="min-w-0 rounded-control border theme-border bg-white/78 px-3 py-2 dark:bg-white/[0.04]">
+        <div key={judge.judgeUserId} className="min-w-0 rounded-[1rem] border theme-border bg-white/78 px-3 py-2 dark:bg-white/[0.04]">
           {judge.judgeProfileId ? (
             <Link
               href={`/admin/judges#judge-row-${judge.judgeProfileId}`}
@@ -300,11 +300,11 @@ function AssignmentDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/36 px-4 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/36 px-4 py-4 backdrop-blur-sm">
       <Surface className="w-full max-w-2xl overflow-hidden px-0 py-0">
         <div className="flex items-center justify-between border-b theme-border px-6 py-5">
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
               {locale === "en" ? "Assign judges" : "Phân công giám khảo"}
             </p>
             <p className="mt-2 text-lg font-semibold theme-text-strong">{row.teamName}</p>
@@ -321,7 +321,7 @@ function AssignmentDialog({
         </div>
 
         <div className="space-y-5 px-6 py-6">
-          <div className="rounded-lg border theme-border bg-white/72 px-4 py-4 dark:bg-white/[0.04]">
+          <div className="rounded-[1.2rem] border theme-border bg-white/72 px-4 py-4 dark:bg-white/[0.04]">
             <p className="text-sm leading-7 theme-text-body">
               {locale === "en"
                 ? "Choose two judges from the Round 2 panel. Assignments are only available after the Round 2 submission deadline and only for the latest report version."
@@ -331,13 +331,13 @@ function AssignmentDialog({
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="space-y-2">
-              <span className="text-xs font-semibold theme-eyebrow">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                 {locale === "en" ? "Judge 1" : "Giám khảo 1"}
               </span>
               <select
                 value={judgeOneId}
                 onChange={(event) => setJudgeOneId(event.target.value)}
-                className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
               >
                 <option value="">{locale === "en" ? "Choose a judge" : "Chọn giám khảo"}</option>
                 {availableJudges.map((judge) => (
@@ -349,13 +349,13 @@ function AssignmentDialog({
             </label>
 
             <label className="space-y-2">
-              <span className="text-xs font-semibold theme-eyebrow">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                 {locale === "en" ? "Judge 2" : "Giám khảo 2"}
               </span>
               <select
                 value={judgeTwoId}
                 onChange={(event) => setJudgeTwoId(event.target.value)}
-                className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+                className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
               >
                 <option value="">{locale === "en" ? "Choose a judge" : "Chọn giám khảo"}</option>
                 {availableJudges.map((judge) => (
@@ -368,7 +368,7 @@ function AssignmentDialog({
           </div>
 
           {error ? (
-            <div className="rounded-control border border-rose-500/18 bg-rose-500/10 px-4 py-3 text-sm leading-7 text-rose-800 dark:border-rose-300/18 dark:bg-rose-300/12 dark:text-rose-100">
+            <div className="rounded-[1.1rem] border border-rose-500/18 bg-[linear-gradient(180deg,rgba(255,241,242,0.98),rgba(255,228,230,0.94))] px-4 py-3 text-sm leading-7 text-rose-800 dark:border-rose-300/18 dark:bg-rose-300/12 dark:text-rose-100">
               {error}
             </div>
           ) : null}
@@ -380,7 +380,7 @@ function AssignmentDialog({
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
             >
               <UsersRound className="h-4 w-4" />
               {saving
@@ -394,7 +394,7 @@ function AssignmentDialog({
             <button
               type="button"
               onClick={onClose}
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
             >
               {locale === "en" ? "Cancel" : "Hủy"}
             </button>
@@ -700,7 +700,7 @@ export function AdminRound2SubmissionsManager() {
                 })),
               )
             }
-            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             <Download className="h-4 w-4" />
             {locale === "en" ? "Export round2-submissions.xlsx" : "Xuất round2-submissions.xlsx"}
@@ -710,7 +710,7 @@ export function AdminRound2SubmissionsManager() {
               type="button"
               onClick={() => setBatchDeleteOpen(true)}
               disabled={selectedRows.length === 0 || batchDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa bài đã chọn"}
@@ -722,7 +722,7 @@ export function AdminRound2SubmissionsManager() {
       <Surface className="px-5 py-5 md:px-6">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_220px_240px]">
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -732,20 +732,20 @@ export function AdminRound2SubmissionsManager() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={locale === "en" ? "Search by team, title, judge, submitter..." : "Tìm theo đội, tiêu đề, giám khảo, người nộp..."}
-                className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
               />
             </div>
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Version status" : "Trạng thái phiên bản"}
             </span>
             <select
               value={versionFilter}
               onChange={(event) => setVersionFilter(event.target.value as "all" | "latest" | "history")}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All versions" : "Tất cả phiên bản"}</option>
               <option value="latest">{locale === "en" ? "Latest only" : "Chỉ bản mới nhất"}</option>
@@ -754,14 +754,14 @@ export function AdminRound2SubmissionsManager() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Judge assigned" : "Phân công giám khảo"}
             </span>
             <select
               value={assignmentFilter}
               onChange={(event) => setAssignmentFilter(event.target.value as "all" | AdminRound2AssignmentStatus)}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All assignments" : "Tất cả phân công"}</option>
               <option value="unassigned">{locale === "en" ? "Not assigned" : "Chưa phân công"}</option>
@@ -808,7 +808,7 @@ export function AdminRound2SubmissionsManager() {
                           : undefined
                     }
                     className={cn(
-                      "px-4 py-3 text-xs font-semibold tracking-normal",
+                      "px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]",
                       columnIndex === 0 ? stickyFirstHeadClass : "",
                       columnIndex === 1 ? stickySecondHeadClass : "",
                     )}
@@ -869,7 +869,7 @@ export function AdminRound2SubmissionsManager() {
                   <td className="px-4 py-4">
                     <Link
                       href={`/admin/users/${row.submittedByUserId}/profile`}
-                      className="inline-flex max-w-[240px] flex-col gap-1 rounded-lg transition hover:opacity-85"
+                      className="inline-flex max-w-[240px] flex-col gap-1 rounded-xl transition hover:opacity-85"
                     >
                       <span className="font-semibold theme-text-strong">{row.submittedByName}</span>
                       <span className="text-xs theme-text-soft">{row.submittedByLoginId}</span>

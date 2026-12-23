@@ -76,7 +76,7 @@ function RichParagraphBlock({ body }: { body: string }) {
         index += 1;
       }
       elements.push(
-        <blockquote key={`quote-${index}`} className="rounded-panel border-l-4 border-sky-400/70 bg-sky-100/50 px-5 py-4 text-base leading-7 theme-text-body dark:bg-sky-300/10">
+        <blockquote key={`quote-${index}`} className="rounded-[1.5rem] border-l-4 border-sky-400/70 bg-sky-100/50 px-5 py-4 text-base leading-7 theme-text-body dark:bg-sky-300/10">
           {quoteLines.map((quoteLine, quoteIndex) => (
             <p key={`quote-line-${quoteIndex}`}>{renderInlineRichText(quoteLine)}</p>
           ))}
@@ -142,7 +142,7 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
         {locale === "en" ? "Back to newsroom" : "Quay lại newsroom"}
       </Link>
 
-      <section className="relative overflow-hidden rounded-panel border">
+      <section className="theme-card-shadow-soft relative overflow-hidden rounded-[2rem] border">
         <Image
           src={articleHeroImage}
           alt={pickText(articleLocale, post.coverImageAlt)}
@@ -151,9 +151,10 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-[linear-gradient(118deg,rgba(3,10,24,0.9)_0%,rgba(6,18,39,0.82)_38%,rgba(7,18,35,0.62)_68%,rgba(7,18,35,0.78)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.16),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(14,165,233,0.12),transparent_30%)]" />
         <div className="relative grid gap-6 px-5 py-7 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-end lg:px-10 lg:py-10">
           <div className="max-w-3xl space-y-5 text-white">
-            <p className="text-xs font-semibold tracking-normal text-white/70">
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-white/70">
               {pickText(articleLocale, post.category)}
             </p>
             <h1 className="theme-heading text-3xl font-semibold tracking-tight text-white md:text-[3.1rem] md:leading-[1.04]">
@@ -171,31 +172,31 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
             </div>
           </div>
 
-          <div className="rounded-panel border border-white/12 bg-[rgba(7,18,35,0.44)] p-5">
-            <p className="text-xs font-semibold tracking-normal text-white/64">
+          <div className="rounded-[1.7rem] border border-white/12 bg-[rgba(7,18,35,0.44)] p-5 shadow-[0_28px_60px_rgba(2,6,23,0.26)] backdrop-blur-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/64">
               {locale === "en" ? "Article details" : "Chi tiết bài viết"}
             </p>
             <div className="mt-5 space-y-4">
               <div>
-                <p className="text-[0.72rem] font-semibold tracking-normal text-white/42">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/42">
                   {locale === "en" ? "Published" : "Ngày đăng"}
                 </p>
                 <p className="mt-2 text-sm text-white/82">{formatDateLabel(articleLocale, post.publishedAt)}</p>
               </div>
               <div>
-                <p className="text-[0.72rem] font-semibold tracking-normal text-white/42">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/42">
                   {locale === "en" ? "Author" : "Tác giả"}
                 </p>
                 <p className="mt-2 text-sm text-white/82">{post.author}</p>
               </div>
               <div>
-                <p className="text-[0.72rem] font-semibold tracking-normal text-white/42">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/42">
                   {locale === "en" ? "Reading time" : "Thời lượng đọc"}
                 </p>
                 <p className="mt-2 text-sm text-white/82">{post.readTime}</p>
               </div>
-              <div className="rounded-lg border border-white/10 bg-white/6 px-4 py-4">
-                <p className="text-[0.72rem] font-semibold tracking-normal text-white/42">
+              <div className="rounded-[1.35rem] border border-white/10 bg-white/6 px-4 py-4">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/42">
                   {locale === "en" ? "Cover note" : "Ghi chú ảnh bìa"}
                 </p>
                 <p className="mt-2 text-sm leading-7 text-white/72">
@@ -219,7 +220,7 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
                   {showParagraphDivider ? (
                     <div
                       aria-hidden="true"
-                      className="h-px w-full bg-[var(--line)]"
+                      className="h-px w-full bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.2),transparent)] dark:bg-[linear-gradient(90deg,transparent,rgba(125,211,252,0.22),transparent)]"
                     />
                   ) : null}
                   {block.type === "paragraph" ? (
@@ -230,7 +231,11 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
                         block.emphasis === "feature" ? "max-w-3xl" : "max-w-2xl"
                       }`}
                     >
-                      <div className="inline-block max-w-full overflow-hidden rounded-panel border theme-border">
+                      <div
+                        className={`inline-block max-w-full overflow-hidden rounded-[1.7rem] border theme-border ${
+                          block.emphasis === "feature" ? "theme-card-shadow-soft" : ""
+                        }`}
+                      >
                         <img
                           src={block.src}
                           alt={pickText(articleLocale, block.alt)}
@@ -250,13 +255,13 @@ export function NewsArticlePage({ post }: { post: NewsPost }) {
         </Surface>
 
         <Surface className="h-fit px-6 py-6">
-          <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
             {pickText(locale, pageContent.news.related.eyebrow)}
           </p>
           <div className="mt-5 space-y-4">
             {relatedPosts.map((item) => (
               <Link key={item.slug} href={`/news/${item.slug}`} className="block">
-                <div className="rounded-panel border theme-border theme-panel px-4 py-4 transition hover:border-sky-300/22 hover:bg-[var(--panel-strong)]">
+                <div className="rounded-[1.7rem] border theme-border theme-panel px-4 py-4 transition hover:border-sky-300/22 hover:bg-[var(--panel-strong)]">
                   <StatusPill>{pickText(articleLocale, item.category)}</StatusPill>
                   <p className="mt-4 text-base font-semibold leading-7 theme-text-strong">
                     {pickText(articleLocale, item.title)}

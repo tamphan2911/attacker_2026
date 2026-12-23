@@ -83,14 +83,14 @@ function AuthRequiredState({
 }) {
   return (
     <Surface className="mx-auto max-w-3xl px-6 py-10 text-center">
-      <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
         {locale === "en" ? "Account required" : "Cần đăng nhập"}
       </p>
       <h1 className="theme-heading mt-4 text-3xl font-semibold theme-text-strong">{title}</h1>
       <p className="mx-auto mt-4 max-w-xl text-sm leading-7 theme-text-soft">{description}</p>
       <Link
         href="/auth"
-        className="theme-button-primary mt-6 inline-flex rounded-lg px-5 py-3 text-sm font-semibold"
+        className="theme-button-primary mt-6 inline-flex rounded-[1.4rem] px-5 py-3 text-sm font-semibold"
       >
         {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
       </Link>
@@ -183,7 +183,7 @@ function ProfileEditor({
               <input
                 value={form.name}
                 onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
 
@@ -195,7 +195,7 @@ function ProfileEditor({
                 onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
                 autoComplete="email"
                 inputMode="email"
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
 
@@ -205,7 +205,7 @@ function ProfileEditor({
                 <input
                   value={form.studentId}
                   onChange={(event) => setForm((current) => ({ ...current, studentId: event.target.value }))}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               </label>
             ) : null}
@@ -216,7 +216,7 @@ function ProfileEditor({
                 value={form.phoneNumber}
                 onChange={(event) => setForm((current) => ({ ...current, phoneNumber: event.target.value }))}
                 placeholder={locale === "en" ? "Optional contact number" : "Số liên hệ không bắt buộc"}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
 
@@ -225,7 +225,7 @@ function ProfileEditor({
               <input
                 value={form.university}
                 onChange={(event) => setForm((current) => ({ ...current, university: event.target.value }))}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
 
@@ -234,7 +234,7 @@ function ProfileEditor({
               <input
                 value={form.major}
                 onChange={(event) => setForm((current) => ({ ...current, major: event.target.value }))}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
 
@@ -244,7 +244,7 @@ function ProfileEditor({
                 <select
                   value={form.classYear}
                   onChange={(event) => setForm((current) => ({ ...current, classYear: event.target.value }))}
-                  className="theme-admin-select theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-admin-select theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 >
                   {classYearOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -256,7 +256,7 @@ function ProfileEditor({
                 <input
                   value={form.classYear}
                   onChange={(event) => setForm((current) => ({ ...current, classYear: event.target.value }))}
-                  className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                  className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                 />
               )}
             </label>
@@ -267,7 +267,7 @@ function ProfileEditor({
                 rows={5}
                 value={form.bio}
                 onChange={(event) => setForm((current) => ({ ...current, bio: event.target.value }))}
-                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
               />
             </label>
           </div>
@@ -276,13 +276,13 @@ function ProfileEditor({
             <button
               type="button"
               onClick={handleSave}
-              className="theme-button-primary rounded-lg px-5 py-3.5 text-sm font-semibold"
+              className="theme-button-primary rounded-[1.4rem] px-5 py-3.5 text-sm font-semibold"
             >
               {locale === "en" ? "Save profile" : "Lưu hồ sơ"}
             </button>
             <Link
               href="/profile"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong"
+              className="inline-flex items-center justify-center gap-2 rounded-[1.4rem] border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong"
             >
               {locale === "en" ? "Back to profile" : "Quay lại hồ sơ"}
               <ArrowRight className="h-4 w-4" />
@@ -291,10 +291,10 @@ function ProfileEditor({
         </Surface>
 
         <Surface className="px-5 py-5">
-          <p className="text-xs font-semibold tracking-normal text-sky-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-200/80">
             {locale === "en" ? "Preview card" : "Thẻ xem trước"}
           </p>
-          <div className="mt-5 rounded-panel border theme-border theme-panel px-5 py-5">
+          <div className="mt-5 rounded-[1.7rem] border theme-border theme-panel px-5 py-5">
             <div className="flex items-start gap-4">
               <GradientAvatar
                 label={form.name || currentUser.name}
@@ -316,8 +316,8 @@ function ProfileEditor({
               </div>
             </div>
 
-            <div className="mt-4 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="mt-4 rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
                 {locale === "en" ? "Bio" : "Giới thiệu"}
               </p>
               <p className="mt-3 text-sm leading-7 theme-text-muted">
@@ -326,7 +326,7 @@ function ProfileEditor({
             </div>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong">
                 <Upload className="h-4 w-4" />
                 {locale === "en" ? "Upload avatar" : "Tải avatar lên"}
                 <input type="file" accept="image/*" onChange={(event) => void handleAvatarUpload(event)} className="hidden" />
@@ -338,7 +338,7 @@ function ProfileEditor({
                     setAvatarError("");
                     setForm((current) => ({ ...current, avatarImageSrc: undefined }));
                   }}
-                  className="rounded-lg border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong"
+                  className="rounded-2xl border theme-border theme-panel-subtle px-4 py-2.5 text-sm font-semibold theme-text-strong"
                 >
                   {locale === "en" ? "Remove photo" : "Gỡ ảnh"}
                 </button>
@@ -460,7 +460,7 @@ function ChangePasswordDialog({
     autoComplete: string;
   }) => (
     <label className="block space-y-2">
-      <span className="text-xs font-semibold tracking-normal theme-text-soft">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.2em] theme-text-soft">{label}</span>
       <span className="relative block">
         <input
           type={isVisible ? "text" : "password"}
@@ -468,12 +468,12 @@ function ChangePasswordDialog({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           autoComplete={autoComplete}
-          className="theme-placeholder h-12 w-full rounded-lg border theme-border theme-panel px-4 pr-12 text-sm font-semibold theme-text-strong outline-none transition focus:border-sky-400/60"
+          className="theme-placeholder h-12 w-full rounded-2xl border theme-border theme-panel px-4 pr-12 text-sm font-semibold theme-text-strong outline-none transition focus:border-sky-400/60"
         />
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border theme-border theme-panel-subtle theme-text-soft transition"
+          className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border theme-border theme-panel-subtle theme-text-soft transition hover:scale-105"
           aria-label={isVisible ? (locale === "en" ? "Hide password" : "Ẩn mật khẩu") : locale === "en" ? "Show password" : "Hiện mật khẩu"}
         >
           {isVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -486,7 +486,7 @@ function ChangePasswordDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
       <button
         type="button"
-        className="absolute inset-0 bg-slate-950/45"
+        className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm"
         onClick={handleClose}
         aria-label={locale === "en" ? "Close change password window" : "Đóng cửa sổ đổi mật khẩu"}
         disabled={isSaving}
@@ -496,17 +496,17 @@ function ChangePasswordDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="change-password-title"
-        className="relative w-full max-w-md overflow-hidden rounded-panel border theme-border theme-panel px-5 py-5 transition duration-200"
+        className="relative w-full max-w-md overflow-hidden rounded-[2rem] border theme-border theme-panel px-5 py-5 shadow-[0_28px_90px_rgba(15,23,42,0.28)] transition duration-200"
       >
-        <div className="absolute inset-x-0 top-0 h-28 bg-[var(--brand-tint)]" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(135deg,rgba(14,165,233,0.18),rgba(23,114,208,0.08),transparent)]" />
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="theme-button-primary inline-flex h-11 w-11 items-center justify-center rounded-lg p-0">
+              <span className="theme-button-primary inline-flex h-11 w-11 items-center justify-center rounded-2xl p-0">
                 <KeyRound className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-xs font-semibold theme-eyebrow">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                   {locale === "en" ? "Account security" : "Bảo mật tài khoản"}
                 </p>
                 <h2 id="change-password-title" className="mt-1 text-2xl font-semibold theme-text-strong">
@@ -518,7 +518,7 @@ function ChangePasswordDialog({
               type="button"
               onClick={handleClose}
               disabled={isSaving}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border theme-border theme-panel-subtle theme-text-soft transition"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border theme-border theme-panel-subtle theme-text-soft transition hover:-translate-y-0.5"
               aria-label={locale === "en" ? "Close" : "Đóng"}
             >
               <X className="h-4 w-4" />
@@ -545,7 +545,7 @@ function ChangePasswordDialog({
           </div>
 
           {error ? (
-            <p className="mt-4 rounded-lg border border-rose-400/24 bg-rose-500/10 px-4 py-3 text-sm leading-6 text-rose-700 dark:text-rose-100">
+            <p className="mt-4 rounded-2xl border border-rose-400/24 bg-rose-500/10 px-4 py-3 text-sm leading-6 text-rose-700 dark:text-rose-100">
               {error}
             </p>
           ) : null}
@@ -555,14 +555,14 @@ function ChangePasswordDialog({
               type="button"
               onClick={handleClose}
               disabled={isSaving}
-              className="inline-flex items-center justify-center rounded-lg border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+              className="inline-flex items-center justify-center rounded-[1.35rem] border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
             >
               {locale === "en" ? "Cancel" : "Hủy"}
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-[1.35rem] px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               {isSaving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
               {isSaving
@@ -683,7 +683,7 @@ export function ProfilePage() {
     <>
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
       <Surface className="relative overflow-hidden px-6 py-7 md:px-8 md:py-9">
-        <div className="absolute inset-x-0 top-0 h-40 bg-[var(--brand-tint)]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(135deg,rgba(23,114,208,0.2),rgba(14,165,233,0.08),transparent)]" />
         <div className="relative flex flex-col gap-7 md:flex-row md:items-start">
           <div className="relative w-fit shrink-0">
             <GradientAvatar
@@ -693,7 +693,7 @@ export function ProfilePage() {
               className="h-32 w-32 rounded-full text-3xl md:h-36 md:w-36"
             />
             <label
-              className="theme-button-primary absolute -bottom-1 -right-1 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/40 p-0 transition active:translate-y-0"
+              className="theme-button-primary absolute -bottom-1 -right-1 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/40 p-0 shadow-[0_16px_34px_rgba(14,165,233,0.28)] transition hover:-translate-y-0.5 active:translate-y-0"
               aria-label={locale === "en" ? "Upload or edit avatar" : "Tải lên hoặc đổi avatar"}
               title={locale === "en" ? "Upload or edit avatar" : "Tải lên hoặc đổi avatar"}
             >
@@ -703,7 +703,7 @@ export function ProfilePage() {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold tracking-normal text-sky-600 dark:text-sky-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-sky-600 dark:text-sky-200/80">
               {locale === "en" ? "User profile" : "Hồ sơ người dùng"}
             </p>
             <h1 className="theme-heading mt-5 text-4xl font-semibold theme-text-strong md:text-[3.35rem] md:leading-[1.04]">
@@ -714,27 +714,27 @@ export function ProfilePage() {
             </p>
 
             {avatarError ? (
-              <p className="mt-5 rounded-lg border border-rose-400/24 bg-rose-500/10 px-4 py-3 text-sm leading-6 text-rose-700 dark:text-rose-100">
+              <p className="mt-5 rounded-2xl border border-rose-400/24 bg-rose-500/10 px-4 py-3 text-sm leading-6 text-rose-700 dark:text-rose-100">
                 {avatarError}
               </p>
             ) : null}
 
             {passwordSuccessMessage ? (
-              <div className="mt-5 flex items-center gap-3 rounded-lg border border-emerald-500/24 bg-emerald-500/10 px-4 py-3 text-sm font-semibold leading-6 text-emerald-700 dark:text-emerald-100">
+              <div className="mt-5 flex items-center gap-3 rounded-2xl border border-emerald-500/24 bg-emerald-500/10 px-4 py-3 text-sm font-semibold leading-6 text-emerald-700 dark:text-emerald-100">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>{passwordSuccessMessage}</span>
               </div>
             ) : null}
 
             {currentTeam ? (
-              <div className="mt-7 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <div className="mt-7 rounded-[1.45rem] border theme-border theme-panel-subtle px-4 py-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/18 bg-sky-500/10 text-sky-600 dark:text-sky-200">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-sky-500/18 bg-sky-500/10 text-sky-600 dark:text-sky-200">
                       <Users2 className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="text-[0.68rem] font-semibold theme-eyebrow">
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                         {locale === "en" ? "Team information" : "Thông tin đội"}
                       </p>
                       <p className="mt-1 text-sm font-semibold theme-text-strong">{currentTeam.name}</p>
@@ -746,24 +746,24 @@ export function ProfilePage() {
                 </div>
 
                 <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                  <div className="rounded-lg border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
-                    <p className="text-[0.62rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-2xl border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] theme-text-soft">
                       {locale === "en" ? "Team status" : "Trạng thái đội"}
                     </p>
                     <p className="mt-1.5 text-xs font-semibold theme-text-strong">
                       {pickRound1LockStatusLabel(locale, currentTeam.round1LockStatus)}
                     </p>
                   </div>
-                  <div className="rounded-lg border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
-                    <p className="text-[0.62rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-2xl border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] theme-text-soft">
                       {locale === "en" ? "Members" : "Số thành viên"}
                     </p>
                     <p className="mt-1.5 text-xs font-semibold theme-text-strong">
                       {locale === "en" ? `${currentTeam.memberIds.length} members` : `${currentTeam.memberIds.length} thành viên`}
                     </p>
                   </div>
-                  <div className="rounded-lg border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
-                    <p className="text-[0.62rem] font-semibold tracking-normal theme-text-soft">
+                  <div className="rounded-2xl border theme-border bg-white/65 px-3 py-3 dark:bg-white/[0.04]">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] theme-text-soft">
                       {locale === "en" ? "Team tag" : "Mã đội"}
                     </p>
                     <p className="mt-1.5 text-xs font-semibold theme-text-strong">{currentTeam.tag}</p>
@@ -775,7 +775,7 @@ export function ProfilePage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/profile/edit"
-                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-panel px-5 py-3.5 text-sm font-semibold"
+                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-[1.5rem] px-5 py-3.5 text-sm font-semibold"
               >
                 <PencilLine className="h-4 w-4" />
                 {locale === "en" ? "Edit profile" : "Chỉnh sửa hồ sơ"}
@@ -783,14 +783,14 @@ export function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setIsPasswordDialogOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-panel border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong transition"
+                className="inline-flex items-center justify-center gap-2 rounded-[1.5rem] border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong transition hover:-translate-y-0.5"
               >
                 <KeyRound className="h-4 w-4" />
                 {locale === "en" ? "Change password" : "Đổi mật khẩu"}
               </button>
               <Link
                 href={primaryActionHref}
-                className="inline-flex items-center justify-center gap-2 rounded-panel border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong"
+                className="inline-flex items-center justify-center gap-2 rounded-[1.5rem] border theme-border theme-panel px-5 py-3.5 text-sm font-semibold theme-text-strong"
               >
                 {primaryActionLabel}
                 <ArrowRight className="h-4 w-4" />
@@ -801,28 +801,28 @@ export function ProfilePage() {
       </Surface>
 
       <Surface className="relative overflow-hidden px-5 py-6 md:px-6 md:py-7">
-        <div className="absolute inset-x-0 top-0 h-32 bg-[var(--brand-tint)]" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(135deg,rgba(14,165,233,0.12),rgba(23,114,208,0.08),transparent)]" />
         <div className="relative">
-          <p className="text-[0.68rem] font-semibold tracking-normal text-sky-600 dark:text-sky-200/80">
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-sky-600 dark:text-sky-200/80">
             {locale === "en" ? "Quick overview" : "Tổng quan nhanh"}
           </p>
           <div className="mt-5 space-y-3">
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-[0.66rem] font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.55rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-[0.66rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
                 {locale === "en" ? "University" : "Trường"}
               </p>
               <p className="mt-3 text-sm font-semibold leading-6 theme-text-strong">{universityDisplay}</p>
             </div>
 
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-[0.66rem] font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.55rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-[0.66rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
                 {locale === "en" ? "Major / class year" : "Ngành / khóa"}
               </p>
               <p className="mt-3 text-sm font-semibold leading-6 theme-text-strong">{majorClassYearDisplay}</p>
             </div>
 
-            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-[0.66rem] font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.55rem] border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-[0.66rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
                 {locale === "en" ? "Contact" : "Liên hệ"}
               </p>
               <p className="mt-3 break-words text-sm font-semibold leading-6 theme-text-strong">{emailDisplay}</p>

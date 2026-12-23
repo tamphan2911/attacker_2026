@@ -256,7 +256,7 @@ export function AdminRubricsManager() {
       />
 
       {error ? (
-        <div className="rounded-lg border border-rose-500/24 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-800 dark:text-rose-100">
+        <div className="rounded-[1.35rem] border border-rose-500/24 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-800 dark:text-rose-100">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0" />
             <span>{error}</span>
@@ -265,7 +265,7 @@ export function AdminRubricsManager() {
       ) : null}
 
       {message ? (
-        <div className="rounded-lg border border-emerald-500/24 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-800 dark:text-emerald-100">
+        <div className="rounded-[1.35rem] border border-emerald-500/24 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-800 dark:text-emerald-100">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0" />
             <span>{message}</span>
@@ -282,19 +282,19 @@ export function AdminRubricsManager() {
             <Surface key={definition.id} className="px-5 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                     {locale === "en" ? "Rubric slot" : "Vị trí rubric"}
                   </p>
                   <p className="mt-3 text-lg font-semibold theme-text-strong">
                     {pickText(locale, definition.label)}
                   </p>
                 </div>
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border theme-border theme-panel-strong text-[var(--brand)]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[1.1rem] border theme-border theme-panel-strong text-[var(--brand)]">
                   <FileText className="h-5 w-5" />
                 </span>
               </div>
 
-              <div className="mt-5 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <div className="mt-5 rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
                 {loading ? (
                   <div className="flex items-center gap-2 text-sm theme-text-muted">
                     <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -323,7 +323,7 @@ export function AdminRubricsManager() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
+                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
                   {uploading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
                   {uploading
                     ? locale === "en"
@@ -348,7 +348,7 @@ export function AdminRubricsManager() {
                 {record ? (
                   <a
                     href={record.downloadUrl}
-                    className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                    className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                   >
                     <Download className="h-4 w-4" />
                     {locale === "en" ? "Download" : "Tải xuống"}
@@ -369,19 +369,19 @@ export function AdminRubricsManager() {
             <Surface key={definition.id} className="px-5 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                     {locale === "en" ? "Report template slot" : "Vị trí mẫu báo cáo"}
                   </p>
                   <p className="mt-3 text-lg font-semibold theme-text-strong">
                     {pickText(locale, definition.label)}
                   </p>
                 </div>
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border theme-border theme-panel-strong text-[var(--brand)]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[1.1rem] border theme-border theme-panel-strong text-[var(--brand)]">
                   <FileText className="h-5 w-5" />
                 </span>
               </div>
 
-              <div className="mt-5 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <div className="mt-5 rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4">
                 {loading ? (
                   <div className="flex items-center gap-2 text-sm theme-text-muted">
                     <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -410,7 +410,7 @@ export function AdminRubricsManager() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
+                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
                   {uploading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
                   {uploading
                     ? locale === "en"
@@ -435,7 +435,7 @@ export function AdminRubricsManager() {
                 {record ? (
                   <a
                     href={record.downloadUrl}
-                    className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+                    className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
                   >
                     <Download className="h-4 w-4" />
                     {locale === "en" ? "Download" : "Tải xuống"}

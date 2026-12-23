@@ -4,14 +4,26 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  BadgeCheck,
   CalendarDays,
   CheckCircle2,
+  Clock3,
+  FileCheck2,
   FileDown,
   FileText,
+  Flag,
+  GraduationCap,
+  Medal,
+  NotebookPen,
+  Orbit,
+  ShieldAlert,
+  Sparkles,
+  Trophy,
+  UsersRound,
 } from "lucide-react";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
-import { Surface } from "@/components/site-ui";
+import { SectionHeading, Surface } from "@/components/site-ui";
 import { getCompetitionRoundWindow } from "@/lib/competition";
 import {
   reportTemplateFileDefinitions,
@@ -20,6 +32,19 @@ import {
 import { rubricFileDefinitions, type RubricFileId } from "@/lib/rubric-files";
 import { formatDateRangeLabel, pickText } from "@/lib/site";
 
+const generalRuleIcons = [UsersRound, GraduationCap, Sparkles];
+const generalRuleIconClasses = [
+  "border-sky-700/26 bg-[linear-gradient(135deg,rgba(14,165,233,0.34),rgba(59,130,246,0.24))] text-sky-950 shadow-[0_10px_24px_rgba(14,165,233,0.1)] dark:text-sky-100",
+  "border-emerald-700/26 bg-[linear-gradient(135deg,rgba(16,185,129,0.3),rgba(52,211,153,0.2))] text-emerald-950 shadow-[0_10px_24px_rgba(16,185,129,0.1)] dark:text-emerald-100",
+  "border-violet-700/26 bg-[linear-gradient(135deg,rgba(124,58,237,0.28),rgba(168,85,247,0.22))] text-violet-950 shadow-[0_10px_24px_rgba(124,58,237,0.1)] dark:text-violet-100",
+] as const;
+const policyIcons = [Flag, ShieldAlert, NotebookPen, Medal];
+const policyIconClasses = [
+  "border-rose-700/24 bg-[linear-gradient(135deg,rgba(244,63,94,0.22),rgba(251,113,133,0.16))] text-rose-950 shadow-[0_10px_24px_rgba(244,63,94,0.08)] dark:text-rose-100",
+  "border-amber-700/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.24),rgba(251,191,36,0.16))] text-amber-950 shadow-[0_10px_24px_rgba(245,158,11,0.08)] dark:text-amber-100",
+  "border-cyan-700/24 bg-[linear-gradient(135deg,rgba(6,182,212,0.24),rgba(34,211,238,0.16))] text-cyan-950 shadow-[0_10px_24px_rgba(6,182,212,0.08)] dark:text-cyan-100",
+  "border-emerald-700/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.24),rgba(52,211,153,0.16))] text-emerald-950 shadow-[0_10px_24px_rgba(16,185,129,0.08)] dark:text-emerald-100",
+] as const;
 const roundRubricLinks: Record<"01" | "02" | "03", RubricFileId> = {
   "01": "round-1-essay",
   "02": "round-2-report",
@@ -90,7 +115,7 @@ function RichRulesText({ body }: { body: string }) {
           return (
             <blockquote
               key={`${line}-${index}`}
-              className="border-l-2 border-[var(--brand)] bg-blue-50 px-4 py-3 text-sm leading-7 theme-text-body dark:bg-sky-300/10"
+              className="rounded-[1.15rem] border-l-4 border-sky-400/70 bg-sky-100/50 px-4 py-3 text-sm leading-7 theme-text-body dark:bg-sky-300/10"
             >
               {renderInlineRichText(line.slice(2).trim())}
             </blockquote>
@@ -159,7 +184,11 @@ function RoundDownloadCard({
     <>
       <span
         aria-hidden="true"
-        className={`shrink-0 ${downloadUrl ? "theme-accent" : "text-amber-800 dark:text-amber-100"}`}
+        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] border ${
+          downloadUrl
+            ? "border-sky-700/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.28),rgba(59,130,246,0.18))] text-sky-950 shadow-[0_14px_30px_rgba(14,165,233,0.12)] dark:border-sky-300/20 dark:bg-sky-300/[0.12] dark:text-sky-100"
+            : "border-amber-300/38 bg-amber-300/12 text-amber-800 opacity-80 dark:border-amber-200/24 dark:text-amber-100"
+        }`}
       >
         <Icon className="h-5 w-5" />
       </span>
@@ -181,7 +210,7 @@ function RoundDownloadCard({
       <a
         href={downloadUrl}
         aria-label={buttonLabel}
-        className="flex min-h-11 items-center gap-3 rounded-md text-left underline-offset-4 hover:underline"
+        className="flex items-center gap-3 rounded-[1rem] px-1 py-1 text-left transition hover:translate-x-0.5 active:translate-x-0"
       >
         {content}
       </a>
@@ -189,24 +218,140 @@ function RoundDownloadCard({
   }
 
   return (
-    <div aria-label={unavailableLabel} className="flex cursor-not-allowed items-center gap-3 min-h-11 text-left">
+    <div aria-label={unavailableLabel} className="flex cursor-not-allowed items-center gap-3 rounded-[1rem] px-1 py-1 text-left">
       {content}
     </div>
   );
 }
 
-const roundAnchors = {
-  "01": "round-1-rules",
-  "02": "round-2-rules",
-  "03": "round-3-rules",
+const roundRuleMeta = {
+  "01": {
+    anchor: "round-1-rules",
+    icon: FileCheck2,
+    statTone: "from-sky-500/18 via-cyan-400/10 to-white/0",
+    iconClass:
+      "border-sky-700/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.32),rgba(59,130,246,0.24))] text-sky-950 shadow-[0_12px_26px_rgba(14,165,233,0.1)] dark:text-sky-100",
+    chipClass:
+      "border-sky-700/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.26),rgba(59,130,246,0.18))] text-sky-950 shadow-[0_12px_30px_rgba(14,165,233,0.1)] dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
+    noteMarkerClass:
+      "border border-sky-700/22 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(224,242,254,0.98))] text-sky-950 shadow-[0_10px_24px_rgba(14,165,233,0.1)] dark:border-sky-300/18 dark:bg-[linear-gradient(135deg,#38bdf8,#2563eb)] dark:text-white",
+    deliverableIcon: Clock3,
+    deliverableIconClass:
+      "border-sky-700/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.24),rgba(59,130,246,0.16))] text-sky-950 dark:text-sky-100",
+    focus: {
+      en: "Round 1 is individual at paper level but ranked at team level.",
+      vi: "Vòng 1 làm bài theo cá nhân nhưng xếp hạng ở cấp độ đội.",
+    },
+    notes: [
+      {
+        en: "Only locked teams with 3 to 5 members may enter the official exam.",
+        vi: "Chỉ các đội đã khóa đội và có từ 3 đến 5 thành viên mới được vào bài thi chính thức.",
+      },
+      {
+        en: "Every member takes one timed paper consisting of 40 objective questions and 2 essay questions.",
+        vi: "Mỗi thành viên làm bài vòng 1 gồm 40 câu trắc nghiệm và 2 câu tự luận.",
+      },
+      {
+        en: "Top 50 teams are selected by the average score of eligible team members.",
+        vi: "Top 50 đội được chọn theo điểm trung bình của các thành viên đủ điều kiện trong đội.",
+      },
+    ],
+    roundNotes: [
+      {
+        en: "Each student only has one official Round 1 attempt. Once the exam starts, it cannot be paused or restarted.",
+        vi: "Mỗi sinh viên chỉ có một lượt thi Vòng 1 chính thức. Khi bài thi bắt đầu, không thể tạm dừng hoặc làm lại.",
+      },
+      {
+        en: "Objective score is available first, while essay score stays pending until admin or moderator review is completed.",
+        vi: "Điểm trắc nghiệm được chấm tự động, điểm tự luận sẽ được công bố sau khi có kết quả từ Ban giám khảo.",
+      },
+    ],
+  },
+  "02": {
+    anchor: "round-2-rules",
+    icon: BadgeCheck,
+    statTone: "from-emerald-500/16 via-teal-400/10 to-white/0",
+    iconClass:
+      "border-emerald-700/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.3),rgba(52,211,153,0.22))] text-emerald-950 shadow-[0_12px_26px_rgba(16,185,129,0.1)] dark:text-emerald-100",
+    chipClass:
+      "border-emerald-700/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.24),rgba(52,211,153,0.18))] text-emerald-950 shadow-[0_12px_30px_rgba(16,185,129,0.1)] dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
+    noteMarkerClass:
+      "border border-emerald-700/22 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(220,252,231,0.98))] text-emerald-950 shadow-[0_10px_24px_rgba(16,185,129,0.1)] dark:border-emerald-300/18 dark:bg-[linear-gradient(135deg,#34d399,#059669)] dark:text-white",
+    deliverableIcon: NotebookPen,
+    deliverableIconClass:
+      "border-emerald-700/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.24),rgba(52,211,153,0.16))] text-emerald-950 dark:text-emerald-100",
+    focus: {
+      en: "Round 2 is a judged report stage with versioned file submission.",
+      vi: "Các đội thi nộp báo cáo mô tả dự án.",
+    },
+    notes: [
+      {
+        en: "Only teams qualified from Round 1 can access the Round 2 submission center.",
+        vi: "Chỉ các đội vượt qua Vòng 1 mới được truy cập khu vực nộp bài Vòng 2.",
+      },
+      {
+        en: "Team leaders submit the official report file, while all previous versions remain visible for tracking.",
+        vi: "Báo cáo vòng 2 được nộp bởi đội trưởng.",
+      },
+      {
+        en: "Judge scoring selects the top 5 teams for the final and qualifies the next 20 teams for the Emerging round.",
+        vi: "Bài thi vòng 2 của mỗi đội được chấm bởi 02 giám khảo theo phân bổ của Ban tổ chức.",
+      },
+    ],
+    roundNotes: [
+      {
+        en: "The team leader is responsible for the official upload, but all members should align on the final report version before submission.",
+        vi: "Đội trưởng chịu trách nhiệm nộp bài chính thức, nhưng toàn bộ thành viên nên thống nhất phiên bản báo cáo cuối cùng trước khi nộp.",
+      },
+      {
+        en: "Only the latest valid submission version is used for judging once the Round 2 deadline closes.",
+        vi: "Khi hạn nộp Vòng 2 kết thúc, chỉ phiên bản hợp lệ mới nhất mới được dùng để chấm điểm.",
+      },
+    ],
+  },
+  "03": {
+    anchor: "round-3-rules",
+    icon: Trophy,
+    statTone: "from-amber-500/18 via-orange-400/10 to-white/0",
+    iconClass:
+      "border-amber-700/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.32),rgba(249,115,22,0.22))] text-amber-950 shadow-[0_12px_26px_rgba(245,158,11,0.1)] dark:text-amber-100",
+    chipClass:
+      "border-amber-700/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.26),rgba(249,115,22,0.18))] text-amber-950 shadow-[0_12px_30px_rgba(245,158,11,0.1)] dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
+    noteMarkerClass:
+      "border border-amber-700/22 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(254,243,199,0.98))] text-amber-950 shadow-[0_10px_24px_rgba(245,158,11,0.1)] dark:border-amber-300/18 dark:bg-[linear-gradient(135deg,#fbbf24,#f97316)] dark:text-white",
+    deliverableIcon: Orbit,
+    deliverableIconClass:
+      "border-amber-700/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.24),rgba(249,115,22,0.16))] text-amber-950 dark:text-amber-100",
+    focus: {
+      en: "The final has two connected steps: final report deadline, then live presentation and defense.",
+      vi: "Vòng chung kết có hai bước liên tiếp: hạn nộp báo cáo cuối, sau đó là thuyết trình và bảo vệ trực tiếp.",
+    },
+    notes: [
+      {
+        en: "Finalist teams must submit the updated final report and pitch deck before the final-report deadline closes.",
+        vi: "Các đội thi chung kết cần nộp lại báo cáo cuối cùng cho Ban tổ chức.",
+      },
+      {
+        en: "After the report deadline, teams move into the live presentation and judge Q&A stage on final event day.",
+        vi: "20 đội thi bảng Ươm mầm chỉnh sửa báo cáo và nộp lại cho Ban tổ chức. 10 đội đạt giải Ươm mầm được công bố theo lịch trình của Ban tổ chức.",
+      },
+      {
+        en: "Final podium awards are determined only after the live final defense is completed.",
+        vi: "Thứ hạng chung cuộc chỉ được xác định sau khi hoàn tất phần bảo vệ trực tiếp tại vòng chung kết.",
+      },
+    ],
+    roundNotes: [
+      {
+        en: "The final report deadline closes before presentation day, so teams should freeze the submitted deck and report early enough for rehearsal.",
+        vi: "5 đội thi chung kết cần nộp slide trình bày qua email cho Ban tổ chức, hoặc liên hệ Ban tổ chức để được hỗ trợ.",
+      },
+      {
+        en: "Final-stage logistics, presentation order, and check-in instructions should be reviewed carefully after the report deadline and before defense day.",
+        vi: "Thứ tự trình bày tại chung kết được bốc thăm bởi đại diện các đội thi chung kết.",
+      },
+    ],
+  },
 } as const;
-
-const roundActionClass =
-  "inline-flex h-11 w-11 items-center justify-center rounded-md border theme-border theme-accent transition-colors hover:bg-blue-50 dark:hover:bg-sky-300/10";
-const unavailableActionClass =
-  "inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-md border theme-border theme-text-muted opacity-60";
-const roundTooltipClass =
-  "theme-header-tooltip pointer-events-none absolute top-full right-0 z-20 mt-2 w-max max-w-[min(16rem,80vw)] rounded-md px-3 py-1.5 text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100";
 
 export function RulesPage() {
   const { locale, pageContent, timelineItems } = useSiteState();
@@ -261,60 +406,89 @@ export function RulesPage() {
   }, []);
 
   return (
-    <div className="space-y-10 md:space-y-14">
-      <section id="general-rules" className="scroll-mt-36 space-y-8">
-        <header className="space-y-3">
-          <p className="text-sm font-semibold theme-eyebrow">
-            {pickText(locale, pageContent.rules.coreRules.eyebrow)}
-          </p>
-          <h1 className="theme-heading text-3xl font-semibold theme-text-strong md:text-[2.85rem] md:leading-[1.15]">
-            {pickText(locale, pageContent.rules.coreRules.title)}
-          </h1>
-        </header>
+    <div className="space-y-16 md:space-y-20">
+      <section id="general-rules" className="scroll-mt-36 space-y-7">
+        <Surface className="theme-rules-shell overflow-hidden px-6 py-6 md:px-7 md:py-7">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(23,114,208,0.14),transparent_52%)]" />
+          <div className="relative">
+            <SectionHeading
+              eyebrow={pickText(locale, pageContent.rules.coreRules.eyebrow)}
+              title={pickText(locale, pageContent.rules.coreRules.title)}
+              className="max-w-none"
+            />
 
-        <div className="grid gap-6 md:grid-cols-3 md:gap-10">
-          {generalHighlights.map((item) => (
-            <div key={item.title.en} className="border-t-2 border-[var(--brand)] pt-4">
-              <h2 className="text-lg font-semibold theme-text-strong">
-                {pickText(locale, item.title)}
-              </h2>
-              <p className="mt-2 text-sm leading-7 theme-text-muted">
-                {pickText(locale, item.description)}
-              </p>
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              {generalHighlights.map((item, index) => {
+                const Icon = generalRuleIcons[index] ?? Flag;
+                const iconClass = generalRuleIconClasses[index] ?? generalRuleIconClasses[0];
+
+                return (
+                  <div
+                    key={item.title.en}
+                    className="theme-rules-soft-panel rounded-[1.65rem] border px-4 py-4"
+                  >
+                    <span className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border ${iconClass}`}>
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    <p className="mt-4 text-base font-semibold theme-text-strong">
+                      {pickText(locale, item.title)}
+                    </p>
+                    <p className="mt-3 text-sm leading-7 theme-text-soft">
+                      {pickText(locale, item.description)}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
 
-        <div className="border-t theme-border pt-7">
-          <h2 className="theme-heading text-xl font-semibold theme-text-strong">
-            {pickText(locale, pageContent.rules.generalPolicyChecksLabel)}
-          </h2>
-          <div className="mt-6 grid gap-6 xl:grid-cols-2 xl:gap-x-12">
-            {generalPolicyChecks.map((item) => (
-              <div key={item.title.en}>
-                <h3 className="text-base font-semibold theme-eyebrow">{pickText(locale, item.title)}</h3>
-                <p className="mt-2 text-sm leading-7 theme-text-muted">
-                  {pickText(locale, item.description)}
-                </p>
+            <div className="mt-8 border-t theme-border pt-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] theme-eyebrow">
+                {pickText(locale, pageContent.rules.generalPolicyChecksLabel)}
+              </p>
+              <div className="mt-6 grid gap-3 xl:grid-cols-2">
+                {generalPolicyChecks.map((item, index) => {
+                  const Icon = policyIcons[index] ?? BadgeCheck;
+                  const iconClass = policyIconClasses[index] ?? policyIconClasses[0];
+
+                  return (
+                    <div
+                      key={item.title.en}
+                      className="theme-rules-note-card rounded-[1.55rem] border px-4 py-4"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-2xl border ${iconClass}`}>
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <p className="text-sm font-semibold uppercase tracking-[0.18em] theme-text-strong">
+                          {pickText(locale, item.title)}
+                        </p>
+                      </div>
+                      <p className="mt-3 text-sm leading-7 theme-text-soft">
+                        {pickText(locale, item.description)}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
-          </div>
 
-          <Link
-            href="/competition/timeline#general-timeline"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
-          >
-            {pickText(locale, pageContent.rules.openTimelineOverviewLabel)}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+              <Link
+                href="/competition/timeline#general-timeline"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-sky-500/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.12),rgba(59,130,246,0.08))] px-4 py-2 text-sm font-semibold text-sky-700 transition hover:border-sky-500/36 hover:bg-[linear-gradient(135deg,rgba(14,165,233,0.16),rgba(59,130,246,0.12))] active:scale-[0.98] dark:text-sky-100"
+              >
+                {pickText(locale, pageContent.rules.openTimelineOverviewLabel)}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </Surface>
       </section>
 
-      <section className="space-y-10 md:space-y-14">
+      <section className="space-y-6">
         {rulesRounds.map((round) => {
           const roundKey = round.id === "01" ? "round-1" : round.id === "02" ? "round-2" : "round-3";
           const roundWindow = getCompetitionRoundWindow(roundKey, timelineItems);
-          const anchor = roundAnchors[round.id as keyof typeof roundAnchors];
+          const meta = roundRuleMeta[round.id as keyof typeof roundRuleMeta];
+          const Icon = meta.icon;
           const rubricId = roundRubricLinks[round.id as keyof typeof roundRubricLinks];
           const rubricDefinition = rubricFileDefinitions.find((definition) => definition.id === rubricId)!;
           const rubricRecord = rubricRecordById.get(rubricId);
@@ -327,26 +501,29 @@ export function RulesPage() {
           return (
             <section
               key={round.id}
-              id={anchor}
-              className="scroll-mt-36 border-t theme-border pt-8"
+              id={meta.anchor}
+              className="theme-rules-round-shell scroll-mt-36 overflow-hidden rounded-[2rem] border px-5 py-6 md:px-7 md:py-7"
             >
-              <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-14">
+              <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
                 <div>
-                  <p className="text-sm font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                     {pickText(locale, round.label)}
                   </p>
-                  <div className="mt-2">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h2 className="theme-heading min-w-0 text-2xl font-semibold theme-text-strong md:text-[2.2rem]">
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[1.2rem] border ${meta.iconClass}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                      <h3 className="theme-heading min-w-0 text-2xl font-semibold theme-text-strong md:text-[2.2rem]">
                         {pickText(locale, round.title)}
-                      </h2>
-                      <div className="relative ml-auto flex shrink-0 items-center gap-2">
-                        <div className="group">
+                      </h3>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <div className="group relative">
                           {rubricRecord ? (
                             <a
                               href={rubricRecord.downloadUrl}
                               aria-label={pickText(locale, rubricDefinition.publicDownloadLabel)}
-                              className={roundActionClass}
+                              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition hover:-translate-y-0.5 active:translate-y-0 ${meta.chipClass}`}
                             >
                               <FileDown className="h-4.5 w-4.5" />
                             </a>
@@ -355,12 +532,12 @@ export function RulesPage() {
                               type="button"
                               aria-disabled="true"
                               aria-label={pickText(locale, rubricDefinition.publicDownloadLabel)}
-                              className={unavailableActionClass}
+                              className={`inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border opacity-60 ${meta.chipClass}`}
                             >
                               <FileDown className="h-4.5 w-4.5" />
                             </button>
                           )}
-                          <span className={roundTooltipClass}>
+                          <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                             {rubricRecord
                               ? pickText(locale, rubricDefinition.publicDownloadLabel)
                               : locale === "en"
@@ -369,12 +546,12 @@ export function RulesPage() {
                           </span>
                         </div>
                         {templateDefinition ? (
-                          <div className="group">
+                          <div className="group relative">
                             {templateRecord ? (
                               <a
                                 href={templateRecord.downloadUrl}
                                 aria-label={pickText(locale, templateDefinition.publicDownloadLabel)}
-                                className={roundActionClass}
+                                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition hover:-translate-y-0.5 active:translate-y-0 ${meta.chipClass}`}
                               >
                                 <FileText className="h-4.5 w-4.5" />
                               </a>
@@ -383,12 +560,12 @@ export function RulesPage() {
                                 type="button"
                                 aria-disabled="true"
                                 aria-label={pickText(locale, templateDefinition.publicDownloadLabel)}
-                                className={unavailableActionClass}
+                                className={`inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border opacity-60 ${meta.chipClass}`}
                               >
                                 <FileText className="h-4.5 w-4.5" />
                               </button>
                             )}
-                            <span className={roundTooltipClass}>
+                            <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                               {templateRecord
                                 ? pickText(locale, templateDefinition.publicDownloadLabel)
                                 : locale === "en"
@@ -397,7 +574,7 @@ export function RulesPage() {
                             </span>
                           </div>
                         ) : null}
-                        <div className="group">
+                        <div className="group relative">
                           <Link
                             href={`/competition/timeline#${roundKey}-timeline`}
                             aria-label={
@@ -405,11 +582,11 @@ export function RulesPage() {
                                 ? "Open this round on the timeline page"
                                 : "Mở giai đoạn này trên trang lịch trình"
                             }
-                            className={roundActionClass}
+                            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition hover:-translate-y-0.5 active:translate-y-0 ${meta.chipClass}`}
                           >
                             <CalendarDays className="h-4.5 w-4.5" />
                           </Link>
-                          <span className={roundTooltipClass}>
+                          <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                             {pickText(locale, pageContent.rules.openRoundOnTimelineLabel)}
                           </span>
                         </div>
@@ -417,24 +594,24 @@ export function RulesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-col items-start gap-3">
-                    <span className="inline-flex items-center gap-2 text-sm font-medium tabular-nums theme-accent">
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${meta.chipClass}`}>
                       <CalendarDays className="h-4 w-4" />
                       {roundWindow
                         ? formatDateRangeLabel(locale, roundWindow.startDate, roundWindow.endDate, roundWindow.startTime, roundWindow.endTime)
                         : pickText(locale, round.duration)}
                     </span>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium leading-6 theme-text-body">
+                    <span className={`inline-flex max-w-xl items-center gap-2 rounded-[1.15rem] border px-4 py-3 text-sm font-medium leading-6 ${meta.chipClass}`}>
                       <CheckCircle2 className="h-4 w-4 shrink-0" />
                       {pickText(locale, round.focus)}
                     </span>
                   </div>
 
-                  <div className="mt-6 border-t theme-border pt-5">
+                  <div className="theme-rules-soft-panel mt-6 rounded-[1.8rem] border px-5 py-5">
                     <p className="text-sm leading-8 theme-text-body">{pickText(locale, round.description)}</p>
 
                     <div className="mt-5">
-                      <p className="text-base font-semibold theme-eyebrow">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                         {pickText(locale, pageContent.rules.specificRoundRulesLabel)}
                       </p>
                       {round.id === "01" || round.id === "02" ? (
@@ -486,35 +663,67 @@ export function RulesPage() {
                           </div>
                         </div>
                       ) : (
-                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 theme-text-body">
-                          {round.specificRules.map((note) => (
-                            <li key={note.en}>{pickText(locale, note)}</li>
-                          ))}
-                        </ul>
+                        <div className="mt-4 grid gap-3 md:grid-cols-3">
+                          {round.specificRules.map((note, index) => {
+                            const NoteIcon = [Sparkles, ShieldAlert, Medal][index] ?? Sparkles;
+
+                            return (
+                            <div
+                              key={note.en}
+                              className="theme-rules-note-card rounded-[1.35rem] border px-4 py-4"
+                            >
+                              <div className="flex items-start gap-3">
+                                <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl ${meta.noteMarkerClass}`}>
+                                  <NoteIcon className="h-4 w-4" />
+                                </span>
+                                <p className="text-sm leading-7 theme-text-body">
+                                  {pickText(locale, note)}
+                                </p>
+                              </div>
+                            </div>
+                            );
+                          })}
+                        </div>
                       )}
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-5">
-                  <Surface className="p-5">
-                    <h3 className="text-base font-semibold theme-eyebrow">
-                      {pickText(locale, pageContent.rules.roundNotesLabel)}
-                    </h3>
-                    <ul className="mt-3 space-y-3">
-                      {round.roundNotes.map((note) => (
-                        <li key={note.en} className="border-t theme-border pt-3 text-sm leading-7 theme-text-body">
-                          {pickText(locale, note)}
-                        </li>
-                      ))}
-                    </ul>
+                <div className="space-y-4">
+                  <Surface className="theme-rules-shell relative overflow-hidden px-5 py-5">
+                    <div
+                      className={`absolute inset-x-0 top-0 h-20 bg-[linear-gradient(135deg,var(--tw-gradient-stops))] ${meta.statTone}`}
+                    />
+                    <div className="relative">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
+                        {pickText(locale, pageContent.rules.roundNotesLabel)}
+                      </p>
+                      <div className="mt-5 space-y-3">
+                        {round.roundNotes.map((note) => (
+                          <div
+                            key={note.en}
+                            className="theme-rules-note-card rounded-[1.35rem] border px-4 py-4"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.95rem] ${meta.noteMarkerClass}`}>
+                                <NotebookPen className="h-4 w-4" />
+                              </span>
+                              <p className="text-sm leading-7 theme-text-body">{pickText(locale, note)}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </Surface>
-                  <Surface className="p-5">
-                    <div>
-                      <p className="text-base font-semibold theme-eyebrow">
+                  <Surface className="theme-rules-shell relative overflow-hidden px-5 py-5">
+                    <div
+                      className={`absolute inset-x-0 top-0 h-20 bg-[linear-gradient(135deg,var(--tw-gradient-stops))] ${meta.statTone}`}
+                    />
+                    <div className="relative">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
                         {locale === "en" ? "Download files" : "Tải tệp cần thiết"}
                       </p>
-                      <div className="mt-3 space-y-3 border-t theme-border pt-3">
+                      <div className="mt-5 space-y-3">
                         <RoundDownloadCard
                           kind="rubric"
                           title={pickText(locale, rubricDefinition.label)}

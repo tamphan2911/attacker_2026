@@ -1,12 +1,71 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Award, Badge, BadgeCheck, Crown, Sparkles, Star } from "lucide-react";
 
 import { getCompetitionRoundWindow } from "@/lib/competition";
 import { formatDateRangeLabel, pickText } from "@/lib/site";
 import { OrganizerContent } from "@/components/organizer-page";
-import { PrizeSection } from "@/components/prize-section";
 import { useSiteState } from "@/components/providers/site-state-provider";
+import { InfoKicker, StatusPill, Surface } from "@/components/site-ui";
+
+const competitionRewardItems = [
+  {
+    rank: { en: "1st place", vi: "Hạng 1" },
+    title: { en: "Champion", vi: "Quán quân" },
+    amount: { en: "30,000,000 VND", vi: "30.000.000 VND" },
+    note: {
+      en: "Awarded to the team with the highest final-round score.",
+      vi: "Trao cho đội có điểm cao nhất ở vòng chung kết.",
+    },
+    icon: Crown,
+    iconClass: "bg-[linear-gradient(135deg,#f59e0b,#facc15)] text-slate-950",
+    borderClass: "border-amber-300/50",
+  },
+  {
+    rank: { en: "2nd place", vi: "Hạng 2" },
+    title: { en: "Runner-up", vi: "Á quân" },
+    amount: { en: "15,000,000 VND", vi: "15.000.000 VND" },
+    note: {
+      en: "Awarded to the team with the second-highest final-round score.",
+      vi: "Trao cho đội có điểm cao thứ hai ở vòng chung kết.",
+    },
+    icon: Badge,
+    iconClass: "bg-[linear-gradient(135deg,#e2e8f0,#cbd5e1)] text-slate-950",
+    borderClass: "border-slate-300/60",
+  },
+  {
+    rank: { en: "3rd place", vi: "Hạng 3" },
+    title: { en: "Third place", vi: "Quý quân" },
+    amount: { en: "10,000,000 VND", vi: "10.000.000 VND" },
+    note: {
+      en: "Awarded to the team with the third-highest final-round score.",
+      vi: "Trao cho đội có điểm cao thứ ba ở vòng chung kết.",
+    },
+    icon: Award,
+    iconClass: "bg-[linear-gradient(135deg,#fb923c,#f97316)] text-white",
+    borderClass: "border-orange-300/50",
+  },
+  {
+    rank: { en: "4th place", vi: "Hạng 4" },
+    title: { en: "Two finalist teams", vi: "Hai đội đồng hạng 4" },
+    amount: { en: "5,000,000 VND each team", vi: "5.000.000 VND mỗi đội" },
+    note: {
+      en: "The remaining two finalists each receive the fourth-place award.",
+      vi: "Hai đội còn lại trong top 5 chung kết, mỗi đội nhận giải hạng 4.",
+    },
+    icon: Star,
+    iconClass: "bg-[linear-gradient(135deg,#38bdf8,#14b8a6)] text-white",
+    borderClass: "border-cyan-300/40",
+  },
+] as const;
+
+function pickRewardAmount(locale: "en" | "vi", amount: { en: string; vi: string }, index: number) {
+  if (index === 3) {
+    return locale === "en" ? "5,000,000 VND each team" : "5.000.000 VND mỗi đội";
+  }
+
+  return pickText(locale, amount);
+}
 
 export function CompetitionPage() {
   const { locale, pageContent, timelineItems } = useSiteState();
@@ -26,39 +85,48 @@ export function CompetitionPage() {
     pageContent.competition.roundCards.length > 0
       ? pageContent.competition.roundCards
       : [];
+  const rewardCards =
+    pageContent.competition.rewardCards.length > 0
+      ? pageContent.competition.rewardCards
+      : [];
+  const rewardSection = pageContent.competition.rewards;
   const competitionDisplayTitle =
     locale === "vi" ? "Cuộc thi ý tưởng Fintech dành cho sinh viên Việt Nam" : "Vietnamese student fintech idea competition";
   const competitionJourneyTitle =
     locale === "vi" ? "Hành trình đồng hành cùng chuyên gia" : "A journey guided by experts";
+  const rewardSectionTitle = locale === "vi" ? "Cơ cấu giải thưởng" : "Prize structure";
+  const emergingReward = pageContent.competition.emergingReward;
 
   return (
-    <div className="space-y-14 md:space-y-20">
+    <div className="space-y-20">
       <div className="space-y-8">
-        <section className="scroll-mt-28 space-y-3 pt-4">
-          <p className="theme-eyebrow text-sm font-semibold">
-            {pickText(locale, pageContent.competition.intro.eyebrow)}
-          </p>
-          <h1 className="theme-heading theme-text-strong text-3xl font-semibold text-balance md:text-[2.85rem] md:leading-[1.15]">
-            {competitionDisplayTitle}
-          </h1>
+        <section className="scroll-mt-28 pt-4">
+          <div className="max-w-none space-y-4">
+            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.34em]">
+              {pickText(locale, pageContent.competition.intro.eyebrow)}
+            </p>
+            <h2 className="theme-heading theme-text-strong text-3xl font-semibold tracking-tight md:text-[2.55rem] md:leading-[1.06] lg:whitespace-nowrap xl:text-[2.85rem]">
+              {competitionDisplayTitle}
+            </h2>
+          </div>
         </section>
 
-        <section className="grid gap-6 lg:grid-cols-3 lg:gap-10">
+        <section className="grid gap-4 lg:grid-cols-3">
           {highlightItems.map((item) => (
-            <div key={item.title.en} className="border-t theme-border pt-5">
-              <h2 className="text-lg font-semibold theme-text-strong">{pickText(locale, item.title)}</h2>
-              <p className="mt-2 text-sm leading-7 theme-text-muted">{pickText(locale, item.description)}</p>
-            </div>
+            <Surface key={item.title.en} className="px-6 py-6">
+              <InfoKicker>{pickText(locale, item.title)}</InfoKicker>
+              <p className="mt-4 text-sm leading-7 theme-text-muted">{pickText(locale, item.description)}</p>
+            </Surface>
           ))}
         </section>
       </div>
 
-      <section id="competition-journey" className="scroll-mt-28 space-y-6">
-        <div className="space-y-3">
-          <p className="theme-eyebrow text-sm font-semibold">
+      <section id="competition-journey" className="scroll-mt-28 space-y-5">
+        <div className="max-w-none space-y-3">
+          <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.34em]">
             {pickText(locale, pageContent.competition.rounds.eyebrow)}
           </p>
-          <h2 className="theme-heading theme-text-strong text-3xl font-semibold text-balance md:text-[2.55rem] md:leading-[1.15]">
+          <h2 className="theme-heading theme-text-strong text-3xl font-semibold tracking-tight md:text-[2.55rem] md:leading-[1.06] lg:whitespace-nowrap xl:text-[2.85rem]">
             {competitionJourneyTitle}
           </h2>
           <p className="max-w-4xl theme-text-muted text-base leading-8 md:text-lg">
@@ -66,47 +134,131 @@ export function CompetitionPage() {
           </p>
         </div>
 
-        <div className="border-t-2 border-[var(--brand)]">
-          {roundCards.map((item) => {
-            const roundKey = item.id === "01" ? "round-1" : item.id === "02" ? "round-2" : "round-3";
-            const roundWindow = getCompetitionRoundWindow(roundKey, timelineItems);
+        <div className="space-y-6">
+          {roundCards.map((item, index) => (
+            (() => {
+              const roundKey = item.id === "01" ? "round-1" : item.id === "02" ? "round-2" : "round-3";
+              const roundWindow = getCompetitionRoundWindow(roundKey, timelineItems);
 
-            return (
-              <article
-                key={item.id}
-                className="grid gap-5 border-b theme-border py-7 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 lg:py-9"
-              >
-                <div>
-                  <p className="theme-accent text-sm font-semibold">{pickText(locale, item.label)}</p>
-                  <h3 className="theme-heading mt-2 text-2xl font-semibold theme-text-strong">
+              return (
+            <Surface key={item.id} className="overflow-hidden">
+              <div className="grid gap-0 lg:grid-cols-[280px_minmax(0,1fr)]">
+                <div
+                  className={`px-6 py-8 ${
+                    index === 0
+                      ? "bg-[linear-gradient(180deg,rgba(29,78,216,0.28),rgba(7,18,35,0.2))]"
+                      : index === 1
+                        ? "bg-[linear-gradient(180deg,rgba(6,182,212,0.24),rgba(7,18,35,0.2))]"
+                        : "bg-[linear-gradient(180deg,rgba(249,115,22,0.2),rgba(7,18,35,0.2))]"
+                  }`}
+                >
+                  <StatusPill>{pickText(locale, item.label)}</StatusPill>
+                  <p className="mt-6 text-3xl font-semibold tracking-tight theme-text-strong">
                     {pickText(locale, item.title)}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 tabular-nums theme-text-soft">
+                  </p>
+                  <p className="mt-3 text-sm uppercase tracking-[0.24em] theme-text-soft">
                     {roundWindow
                       ? formatDateRangeLabel(locale, roundWindow.startDate, roundWindow.endDate, roundWindow.startTime, roundWindow.endTime)
                       : pickText(locale, item.duration)}
                   </p>
                 </div>
-                <div>
-                  <p className="max-w-3xl text-base leading-8 theme-text-body">
+                <div className="px-6 py-8">
+                  <p className="max-w-3xl text-base leading-8 theme-text-muted">
                     {pickText(locale, item.description)}
                   </p>
-                  <ul className="mt-5 grid gap-3 md:grid-cols-3 md:gap-6">
+                  <div className="mt-6 grid gap-3 md:grid-cols-3">
                     {item.deliverables.map((deliverable) => (
-                      <li key={deliverable.en} className="flex items-start gap-2 text-sm leading-6 theme-text-muted">
-                        <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 theme-accent" />
+                      <div
+                        key={deliverable.en}
+                        className="rounded-3xl border theme-border theme-panel px-4 py-4 text-sm leading-7 theme-text-body"
+                      >
+                        <BadgeCheck className="mb-3 h-4 w-4 text-cyan-300" />
                         {pickText(locale, deliverable)}
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </Surface>
+              );
+            })()
+          ))}
         </div>
       </section>
 
-      <PrizeSection locale={locale} content={pageContent.competition} />
+      <section className="theme-home-rewards-shell relative overflow-hidden rounded-[2.4rem] border px-6 py-8 md:px-8 md:py-10">
+        <div className="absolute -left-20 top-10 h-56 w-56 rounded-full bg-cyan-300/14 blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-sky-300/16 blur-3xl" />
+
+        <div className="relative grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_320px] xl:items-start">
+          <div>
+            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.34em]">
+              {pickText(locale, rewardSection.eyebrow)}
+            </p>
+            <h2 className="theme-heading mt-5 max-w-3xl text-3xl font-semibold leading-[1.08] theme-text-strong md:text-[3rem]">
+              {rewardSectionTitle}
+            </h2>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {rewardCards.map((item, index) => {
+                const rewardStyle = competitionRewardItems[index] ?? competitionRewardItems[0];
+                const Icon = rewardStyle.icon;
+
+                return (
+                  <div
+                    key={item.rank.en}
+                    className={`theme-home-reward-card rounded-[1.8rem] border px-5 py-5 backdrop-blur-md ${rewardStyle.borderClass}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${rewardStyle.iconClass}`}>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="theme-text-soft text-[0.72rem] font-semibold uppercase tracking-[0.24em]">
+                          {pickText(locale, item.rank)}
+                        </p>
+                        <p className="theme-text-strong mt-1 text-lg font-semibold">
+                          {pickText(locale, item.title)}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="theme-text-strong mt-5 text-2xl font-semibold md:text-[1.8rem]">
+                      {pickRewardAmount(locale, item.amount, index)}
+                    </p>
+                    <p className="theme-text-muted mt-3 text-sm leading-7">
+                      {pickText(locale, item.note)}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className="theme-home-reward-aside rounded-[2rem] border px-5 py-6 backdrop-blur-md">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#34d399,#10b981)] text-slate-950">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <p className="theme-text-strong text-lg font-semibold leading-tight">
+                  {pickText(locale, emergingReward.title)}
+                </p>
+              </div>
+              <p className="theme-text-strong mt-5 text-2xl font-semibold">
+                {pickText(locale, emergingReward.amount)}
+              </p>
+              <p className="theme-text-muted mt-3 text-sm leading-7">
+                {pickText(locale, emergingReward.note)}
+              </p>
+            </div>
+            <div className="theme-home-reward-aside rounded-[1.6rem] border px-5 py-5 backdrop-blur-md">
+              <p className="theme-text-muted text-sm leading-7">
+                {pickText(locale, pageContent.competition.emergingRewardOpportunityNote)}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <OrganizerContent
         heroImageOverride={pageContent.competition.legacyHeroImage || pageContent.organizer.heroImage}

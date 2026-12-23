@@ -26,9 +26,9 @@ import { DEMO_ADMIN_LOGIN_ID } from "@/data/site-content";
 const MAX_AVATAR_FILE_BYTES = 1024 * 1024;
 const DEFAULT_AVATAR_TONE = "from-emerald-500 via-cyan-400 to-blue-400";
 const fieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 const tableFieldClassName =
-  "theme-placeholder w-full rounded-lg border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none";
+  "theme-placeholder w-full rounded-xl border theme-border theme-panel-subtle px-3 py-2 text-xs theme-text-body outline-none";
 
 interface OrganizerAccountDraft {
   loginId: string;
@@ -124,8 +124,8 @@ function OrganizerAccountModal({
   onAvatarRemove: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(7,18,35,0.48)] px-4 py-6">
-      <div className="theme-panel-strong shadow-sm relative w-full max-w-3xl rounded-panel border px-6 py-6 md:px-8 md:py-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(7,18,35,0.48)] px-4 py-6 backdrop-blur-sm">
+      <div className="theme-panel-strong theme-card-shadow relative w-full max-w-3xl rounded-[2rem] border px-6 py-6 md:px-8 md:py-8">
         <button
           type="button"
           onClick={onClose}
@@ -165,7 +165,7 @@ function OrganizerAccountModal({
                 label={draft.name || draft.loginId || "Organizer"}
                 tone={DEFAULT_AVATAR_TONE}
                 imageSrc={draft.avatarImageSrc}
-                className="h-24 w-24 rounded-panel text-2xl"
+                className="h-24 w-24 rounded-[2rem] text-2xl"
               />
               <div>
                 <p className="text-base font-semibold theme-text-strong">
@@ -174,7 +174,7 @@ function OrganizerAccountModal({
                 <p className="mt-1 text-sm theme-text-soft">
                   {draft.loginId || (locale === "en" ? "login-id" : "login-id")}
                 </p>
-                <p className="mt-2 text-xs font-semibold theme-eyebrow">
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
                   {draft.role === "admin"
                     ? locale === "en"
                       ? "Administrator"
@@ -184,7 +184,7 @@ function OrganizerAccountModal({
                       : "Điều phối viên"}
                 </p>
               </div>
-              <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold">
+              <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold">
                 <Upload className="h-4 w-4" />
                 {locale === "en" ? "Upload avatar" : "Tải avatar"}
                 <input type="file" accept="image/*" className="hidden" onChange={(event) => void onAvatarUpload(event)} />
@@ -193,7 +193,7 @@ function OrganizerAccountModal({
                 <button
                   type="button"
                   onClick={onAvatarRemove}
-                  className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
+                  className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                 >
                   <Trash2 className="h-4 w-4" />
                   {locale === "en" ? "Remove avatar" : "Gỡ avatar"}
@@ -266,7 +266,7 @@ function OrganizerAccountModal({
                 className={fieldClassName}
               />
             </label>
-            <div className="rounded-panel border theme-border theme-panel px-4 py-4">
+            <div className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
               <p className="text-sm leading-7 theme-text-muted">
                 {locale === "en"
                   ? "Organizer accounts are internal-only. The system will generate a hidden internal email automatically, so this form only needs login ID, password, full name, avatar, and access role."
@@ -280,14 +280,14 @@ function OrganizerAccountModal({
           <button
             type="button"
             onClick={onClose}
-            className="theme-button-secondary rounded-control px-4 py-2.5 text-sm font-semibold"
+            className="theme-button-secondary rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
           <button
             type="button"
             onClick={onSave}
-            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-2.5 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
           >
             <UserCog className="h-4 w-4" />
             {mode === "create"
@@ -660,7 +660,7 @@ export function AdminOrganizerManager() {
       {!canManage ? (
         <Surface className="px-5 py-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400/14 text-amber-700 dark:text-amber-100">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400/14 text-amber-700 dark:text-amber-100">
               <LockKeyhole className="h-4 w-4" />
             </div>
             <div>
@@ -688,7 +688,7 @@ export function AdminOrganizerManager() {
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`rounded-control px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
               activeTab === tab.id
                 ? "theme-button-primary"
                 : "theme-text-soft hover:theme-text-strong"
@@ -723,7 +723,7 @@ export function AdminOrganizerManager() {
                 )
               }
               disabled={organizerExportRows.length === 0}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
             >
               <Download className="h-4 w-4" />
               {locale === "en" ? "Export organizer-team.xlsx" : "Xuất organizer-team.xlsx"}
@@ -732,7 +732,7 @@ export function AdminOrganizerManager() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               {locale === "en" ? "New organizer account" : "Tài khoản mới"}
@@ -788,7 +788,7 @@ export function AdminOrganizerManager() {
                   <select
                     value={filters.role}
                     onChange={(event) => setFilters((current) => ({ ...current, role: event.target.value }))}
-                    className="theme-admin-select w-full rounded-lg border px-3 py-2 text-xs font-semibold outline-none"
+                    className="theme-admin-select w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
                   >
                     <option value="all">{locale === "en" ? "All roles" : "Tất cả vai trò"}</option>
                     <option value="admin">{locale === "en" ? "Administrator" : "Quản trị viên"}</option>
@@ -814,7 +814,7 @@ export function AdminOrganizerManager() {
                         label={row.name}
                         tone={row.avatarTone}
                         imageSrc={row.avatarImageSrc}
-                        className="h-11 w-11 rounded-lg"
+                        className="h-11 w-11 rounded-2xl"
                       />
                       <div>
                         <p className="font-semibold theme-text-strong">{row.name}</p>
@@ -887,7 +887,7 @@ export function AdminOrganizerManager() {
                           </button>
                         </>
                       ) : (
-                        <span className="inline-flex items-center gap-2 rounded-control border theme-border px-3 py-2 text-xs font-semibold theme-text-soft">
+                        <span className="inline-flex items-center gap-2 rounded-full border theme-border px-3 py-2 text-xs font-semibold theme-text-soft">
                           <LockKeyhole className="h-3.5 w-3.5" />
                           {locale === "en" ? "Locked" : "Khóa"}
                         </span>
@@ -932,7 +932,7 @@ export function AdminOrganizerManager() {
                 )
               }
               disabled={refereeExportRows.length === 0}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
             >
               <Download className="h-4 w-4" />
               {locale === "en" ? "Export referees.xlsx" : "Xuất referees.xlsx"}
@@ -953,7 +953,7 @@ export function AdminOrganizerManager() {
             <select
               value={refereeFilters.activation}
               onChange={(event) => setRefereeFilters((current) => ({ ...current, activation: event.target.value }))}
-              className="theme-admin-select w-full rounded-lg border px-3 py-2 text-xs font-semibold outline-none"
+              className="theme-admin-select w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
             >
               <option value="all">{locale === "en" ? "All activation" : "Tất cả kích hoạt"}</option>
               <option value="verified">{locale === "en" ? "Email activated" : "Đã kích hoạt email"}</option>

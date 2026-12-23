@@ -193,7 +193,7 @@ function createStatusMeta(locale: "en" | "vi", status: AdminRound1ExamStatus) {
             : "Người dùng này đã hoàn thành và nộp bài thi Vòng 1 chính thức.",
         icon: CheckCircle2,
         iconClass:
-          "border-emerald-600/22 bg-emerald-500/10 text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
+          "border-emerald-600/22 bg-[linear-gradient(135deg,rgba(16,185,129,0.18),rgba(52,211,153,0.12))] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
       };
     case "in-progress":
       return {
@@ -204,7 +204,7 @@ function createStatusMeta(locale: "en" | "vi", status: AdminRound1ExamStatus) {
             : "Bài thi đã được khởi tạo và hiện vẫn còn lượt làm đang lưu.",
         icon: Clock3,
         iconClass:
-          "border-sky-600/22 bg-[var(--brand-tint)] text-sky-800 dark:border-sky-300/20 dark:bg-sky-300/12 dark:text-sky-100",
+          "border-sky-600/22 bg-[linear-gradient(135deg,rgba(14,165,233,0.18),rgba(59,130,246,0.12))] text-sky-800 dark:border-sky-300/20 dark:bg-sky-300/12 dark:text-sky-100",
       };
     case "not-initiated":
     default:
@@ -216,7 +216,7 @@ function createStatusMeta(locale: "en" | "vi", status: AdminRound1ExamStatus) {
             : "Người dùng đủ điều kiện này vẫn chưa bắt đầu bài thi Vòng 1 chính thức.",
         icon: CircleDashed,
         iconClass:
-          "border-slate-500/18 bg-[var(--panel-subtle)] text-slate-700 dark:border-white/16 dark:bg-white/[0.06] dark:text-slate-200",
+          "border-slate-500/18 bg-[linear-gradient(135deg,rgba(226,232,240,0.82),rgba(241,245,249,0.94))] text-slate-700 dark:border-white/16 dark:bg-white/[0.06] dark:text-slate-200",
       };
   }
 }
@@ -297,7 +297,7 @@ function StatusIconCell({
         <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-full border", meta.iconClass)}>
           <Icon className="h-4.5 w-4.5" />
         </span>
-        <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
           {meta.description}
         </span>
       </div>
@@ -768,7 +768,7 @@ export function AdminRound1ExamList() {
                 type="button"
                 onClick={() => setBulkDialog("selected")}
                 disabled={selectedRows.length === 0 || bulkDeleting}
-                className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Trash2 className="h-4 w-4" />
                 {locale === "en" ? "Delete selected" : "Xóa lượt đã chọn"}
@@ -777,7 +777,7 @@ export function AdminRound1ExamList() {
                 type="button"
                 onClick={() => setBulkDialog("all")}
                 disabled={selectableRows.length === 0 || bulkDeleting}
-                className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Trash2 className="h-4 w-4" />
                 {locale === "en" ? "Delete all attempts" : "Xóa tất cả lượt thi"}
@@ -788,15 +788,15 @@ export function AdminRound1ExamList() {
       </div>
 
       <Surface className="px-5 py-5 md:px-6">
-        <div className="mb-5 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+        <div className="mb-5 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-600 dark:text-sky-200">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-500/10 text-sky-600 dark:text-sky-200">
                   <Bot className="h-4.5 w-4.5" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold theme-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
                     {locale === "en" ? "GPT essay scoring" : "Chấm tự luận bằng GPT"}
                   </p>
                   <p className="mt-1 text-sm leading-6 theme-text-muted">
@@ -812,7 +812,7 @@ export function AdminRound1ExamList() {
                 type="button"
                 onClick={() => void startAiScoring("run-all")}
                 disabled={Boolean(aiActionLoading || aiOverview?.activeJob)}
-                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Sparkles className={cn("h-4 w-4", aiActionLoading === "run-all" ? "animate-pulse" : "")} />
                 {aiActionLoading === "run-all"
@@ -827,7 +827,7 @@ export function AdminRound1ExamList() {
                 type="button"
                 onClick={() => void startAiScoring("retry-failed")}
                 disabled={Boolean(aiActionLoading || aiOverview?.activeJob)}
-                className="theme-button-secondary inline-flex items-center justify-center gap-2 rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-secondary inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RotateCcw className={cn("h-4 w-4", aiActionLoading === "retry-failed" ? "animate-spin" : "")} />
                 {aiActionLoading === "retry-failed"
@@ -860,38 +860,38 @@ export function AdminRound1ExamList() {
             </div>
             <div className="h-3 overflow-hidden rounded-full border theme-border bg-white/70 dark:bg-white/[0.06]">
               <div
-                className="h-full rounded-full bg-[var(--brand)] transition-all duration-500"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#38bdf8,#22c55e)] transition-all duration-500"
                 style={{ width: `${Math.max(0, Math.min(100, aiOverview?.totals.gptScoringPercent ?? 0))}%` }}
               />
             </div>
             <div className="grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-5">
-              <div className="rounded-lg border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
                 <p className="font-semibold theme-text-strong">{aiOverview?.totals.assignedSubmissions ?? 0}</p>
                 <p className="theme-text-soft">{locale === "en" ? "Assigned submissions" : "Bài đã phân công"}</p>
               </div>
-              <div className="rounded-lg border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
                 <p className="font-semibold theme-text-strong">{aiOverview?.totals.gptScored ?? 0}</p>
                 <p className="theme-text-soft">{locale === "en" ? "GPT scored" : "GPT đã chấm"}</p>
               </div>
-              <div className="rounded-lg border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
                 <p className="font-semibold theme-text-strong">{aiOverview?.totals.humanScored ?? 0}</p>
                 <p className="theme-text-soft">{locale === "en" ? "Human scored" : "Giám khảo đã chấm"}</p>
               </div>
-              <div className="rounded-lg border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
                 <p className="font-semibold theme-text-strong">{aiOverview?.totals.failed ?? 0}</p>
                 <p className="theme-text-soft">{locale === "en" ? "Failed" : "Bị lỗi"}</p>
               </div>
-              <div className="rounded-lg border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]">
                 <p className="font-semibold theme-text-strong">{aiOverview?.totals.needsGptScore ?? 0}</p>
                 <p className="theme-text-soft">{locale === "en" ? "Need GPT score" : "Cần GPT chấm"}</p>
               </div>
             </div>
             {aiError ? (
-              <div className="rounded-lg border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-100">
+              <div className="rounded-2xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-100">
                 {aiError}
               </div>
             ) : aiOverview?.activeJob?.lastError ? (
-              <div className="rounded-lg border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-100">
+              <div className="rounded-2xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-100">
                 {aiOverview.activeJob.lastError}
               </div>
             ) : null}
@@ -900,7 +900,7 @@ export function AdminRound1ExamList() {
 
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.35fr)_220px_220px]">
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -910,20 +910,20 @@ export function AdminRound1ExamList() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={locale === "en" ? "Search by name, login, email, team, university..." : "Tìm theo tên, ID, email, đội, trường..."}
-                className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
               />
             </div>
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Status" : "Trạng thái"}
             </span>
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value as "all" | AdminRound1ExamStatus)}
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All statuses" : "Tất cả trạng thái"}</option>
               <option value="not-initiated">{locale === "en" ? "Not initiated" : "Chưa khởi tạo"}</option>
@@ -933,7 +933,7 @@ export function AdminRound1ExamList() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               <ListFilter className="h-3.5 w-3.5" />
               {locale === "en" ? "Essay score" : "Điểm tự luận"}
             </span>
@@ -942,7 +942,7 @@ export function AdminRound1ExamList() {
               onChange={(event) =>
                 setEssayScoreFilter(event.target.value as "all" | "scored" | "not-scored")
               }
-              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All essay states" : "Tất cả trạng thái tự luận"}</option>
               <option value="scored">{locale === "en" ? "Essay scored" : "Đã có điểm tự luận"}</option>
@@ -977,13 +977,13 @@ export function AdminRound1ExamList() {
                 ) : null}
                 <th
                   style={{ left: 0, width: 72, minWidth: 72 }}
-                  className={cn("px-4 py-3 text-xs font-semibold tracking-normal", stickyFirstHeadClass)}
+                  className={cn("px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]", stickyFirstHeadClass)}
                 >
                   #
                 </th>
                 <th
                   style={{ left: 72, minWidth: 280 }}
-                  className={cn("px-4 py-3 text-xs font-semibold tracking-normal", stickySecondHeadClass)}
+                  className={cn("px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]", stickySecondHeadClass)}
                 >
                   <SortableHeader
                     label={locale === "en" ? "Participant" : "Thí sinh"}
@@ -992,7 +992,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("participant")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Team" : "Đội"}
                     active={sortKey === "team"}
@@ -1000,7 +1000,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("team")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Current stage" : "Vị trí hiện tại"}
                     active={sortKey === "stage"}
@@ -1008,7 +1008,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("stage")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Status" : "Trạng thái"}
                     active={sortKey === "status"}
@@ -1016,7 +1016,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("status")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Multiple choice score" : "Điểm trắc nghiệm"}
                     active={sortKey === "objectiveScore"}
@@ -1024,7 +1024,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("objectiveScore")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Essay score" : "Điểm tự luận"}
                     active={sortKey === "essayScore"}
@@ -1032,7 +1032,7 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("essayScore")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Total score" : "Tổng điểm"}
                     active={sortKey === "totalScore"}
@@ -1040,10 +1040,10 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("totalScore")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   {locale === "en" ? "GPT scoring" : "Chấm GPT"}
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   <SortableHeader
                     label={locale === "en" ? "Last update" : "Cập nhật gần nhất"}
                     active={sortKey === "lastUpdate"}
@@ -1051,11 +1051,11 @@ export function AdminRound1ExamList() {
                     onClick={() => toggleSort("lastUpdate")}
                   />
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                   {locale === "en" ? "Detail" : "Chi tiết"}
                 </th>
                 {canDeleteAttempt ? (
-                  <th className="px-4 py-3 text-xs font-semibold tracking-normal">
+                  <th className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em]">
                     {locale === "en" ? "Delete" : "Xóa"}
                   </th>
                 ) : null}
@@ -1147,7 +1147,7 @@ export function AdminRound1ExamList() {
                           type="button"
                           onClick={() => void startAiScoring("retry-failed")}
                           disabled={Boolean(aiActionLoading || aiOverview?.activeJob)}
-                          className="theme-button-secondary inline-flex items-center gap-1.5 rounded-control border px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                          className="theme-button-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                           {locale === "en" ? "Retry failed" : "Chấm lại lỗi"}
@@ -1243,7 +1243,7 @@ export function AdminRound1ExamList() {
           <button
             type="button"
             aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-            className="absolute inset-0 cursor-default bg-slate-950/55"
+            className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
             onClick={() => {
               if (!deletingUserId) {
                 setDeleteCandidate(null);
@@ -1254,11 +1254,11 @@ export function AdminRound1ExamList() {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-full max-w-lg overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
+            className="relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
           >
-            <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
+            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.14),rgba(59,130,246,0.08))] px-6 py-5">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
                   <AlertTriangle className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -1275,27 +1275,27 @@ export function AdminRound1ExamList() {
             </div>
 
             <div className="space-y-4 px-6 py-5">
-              <div className="grid gap-3 rounded-lg border theme-border theme-panel-subtle p-4 text-sm sm:grid-cols-2">
+              <div className="grid gap-3 rounded-[1.4rem] border theme-border theme-panel-subtle p-4 text-sm sm:grid-cols-2">
                 <div>
-                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                     {locale === "en" ? "Participant" : "Thí sinh"}
                   </p>
                   <p className="mt-1 font-semibold theme-text-strong">{deleteCandidate.name}</p>
                 </div>
                 <div>
-                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                     {locale === "en" ? "Team" : "Đội thi"}
                   </p>
                   <p className="mt-1 font-semibold theme-text-strong">{deleteCandidate.teamName}</p>
                 </div>
                 <div>
-                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                     {locale === "en" ? "Status" : "Trạng thái"}
                   </p>
                   <p className="mt-1 theme-text-body">{createStatusMeta(locale, deleteCandidate.status).label}</p>
                 </div>
                 <div>
-                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                     {locale === "en" ? "Total score" : "Tổng điểm"}
                   </p>
                   <p className="mt-1 theme-text-body">{formatScoreValue(deleteCandidate.totalScore)}</p>
@@ -1303,7 +1303,7 @@ export function AdminRound1ExamList() {
               </div>
 
               {deleteError ? (
-                <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
+                <div className="rounded-2xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
                   {deleteError}
                 </div>
               ) : null}
@@ -1317,7 +1317,7 @@ export function AdminRound1ExamList() {
                   setDeleteCandidate(null);
                   setDeleteError("");
                 }}
-                className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -1327,7 +1327,7 @@ export function AdminRound1ExamList() {
                 onClick={() => {
                   void deleteAttempt();
                 }}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Trash2 className={cn("h-4 w-4", deletingUserId ? "animate-pulse" : "")} />
                 {deletingUserId
@@ -1425,7 +1425,7 @@ function OptionAnswerList({
           <div
             key={option.id}
             className={cn(
-              "rounded-control border px-4 py-3 text-sm leading-7",
+              "rounded-[1rem] border px-4 py-3 text-sm leading-7",
               isSelected
                 ? "border-sky-500/24 bg-sky-500/10 theme-text-strong"
                 : "theme-border bg-white/78 theme-text-body dark:bg-white/[0.04]",
@@ -1460,15 +1460,15 @@ function PairingAnswerList({
       {(question.pairingItems ?? []).map((item) => {
         const chosenOption = matches[item.id] ? optionMap.get(matches[item.id]) : undefined;
         return (
-          <div key={item.id} className="grid gap-2 rounded-control border theme-border bg-white/78 px-4 py-3 text-sm dark:bg-white/[0.04] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div key={item.id} className="grid gap-2 rounded-[1rem] border theme-border bg-white/78 px-4 py-3 text-sm dark:bg-white/[0.04] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
-              <p className="text-xs font-semibold theme-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Prompt" : "Vế trái"}
               </p>
               <p className="mt-2 leading-7 theme-text-body">{pickRound1QuestionText(item.prompt)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold theme-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-eyebrow">
                 {locale === "en" ? "Selected match" : "Lựa chọn đã nối"}
               </p>
               <p className="mt-2 leading-7 theme-text-strong">
@@ -1524,8 +1524,8 @@ function QuestionRecordCard({
           <p className="text-sm leading-7 theme-text-soft">{question.topic}</p>
         </div>
 
-        <div className="rounded-control border theme-border bg-white/82 px-4 py-3 dark:bg-white/[0.05] lg:w-[9.5rem]">
-          <p className="text-xs font-semibold theme-eyebrow">
+        <div className="rounded-[1.15rem] border theme-border bg-white/82 px-4 py-3 dark:bg-white/[0.05] lg:w-[9.5rem]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-eyebrow">
             {locale === "en" ? "Review note" : "Ghi chú"}
           </p>
           <p className="mt-2 text-sm leading-6 theme-text-body">
@@ -1560,7 +1560,7 @@ function QuestionRecordCard({
         {question.type === "pairing" ? <PairingAnswerList locale={locale} question={question} /> : null}
 
         {question.type === "essay" ? (
-          <div className="space-y-4 rounded-control border theme-border bg-white/78 px-4 py-4 dark:bg-white/[0.04]">
+          <div className="space-y-4 rounded-[1.15rem] border theme-border bg-white/78 px-4 py-4 dark:bg-white/[0.04]">
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill tone="warning">{`${ROUND1_ESSAY_WORD_LIMIT} ${locale === "en" ? "words max" : "từ tối đa"}`}</StatusPill>
               {typeof question.wordCount === "number" ? (
@@ -1576,7 +1576,7 @@ function QuestionRecordCard({
                 </StatusPill>
               ) : null}
             </div>
-            <div className="mt-4 whitespace-pre-line rounded-control border theme-border bg-white/86 px-4 py-4 text-sm leading-8 theme-text-body dark:bg-white/[0.03]">
+            <div className="mt-4 whitespace-pre-line rounded-[1rem] border theme-border bg-white/86 px-4 py-4 text-sm leading-8 theme-text-body dark:bg-white/[0.03]">
               {question.response?.essayText?.trim()
                 ? question.response.essayText
                 : locale === "en"
@@ -1586,10 +1586,10 @@ function QuestionRecordCard({
             {essayAiGuard && question.response?.essayText?.trim() ? (
               <div
                 className={cn(
-                  "rounded-control border px-4 py-3.5 text-sm leading-7",
+                  "rounded-[1rem] border px-4 py-3.5 text-sm leading-7",
                   essayAiGuard.shouldWarn
-                    ? "border-amber-700/22 bg-amber-400/15 text-amber-950 dark:border-amber-300/28 dark:bg-amber-400/10 dark:text-amber-50"
-                    : "border-sky-600/18 bg-[var(--brand-tint)] text-slate-900 dark:border-sky-300/26 dark:bg-blue-400/10 dark:text-sky-50",
+                    ? "border-amber-700/22 bg-[linear-gradient(135deg,rgba(255,249,219,0.96),rgba(255,237,213,0.92))] text-amber-950 dark:border-amber-300/28 dark:bg-[linear-gradient(135deg,rgba(120,53,15,0.42),rgba(69,26,3,0.26))] dark:text-amber-50"
+                    : "border-sky-600/18 bg-[linear-gradient(135deg,rgba(239,246,255,0.98),rgba(224,242,254,0.92))] text-slate-900 dark:border-sky-300/26 dark:bg-[linear-gradient(135deg,rgba(12,74,110,0.42),rgba(15,23,42,0.22))] dark:text-sky-50",
                 )}
               >
                 <div className="flex items-start gap-3">
@@ -1623,8 +1623,8 @@ function QuestionRecordCard({
                 </div>
               </div>
             ) : null}
-            <div className="rounded-control border theme-border bg-white/82 px-4 py-4 dark:bg-white/[0.03]">
-              <p className="text-xs font-semibold theme-eyebrow">
+            <div className="rounded-[1rem] border theme-border bg-white/82 px-4 py-4 dark:bg-white/[0.03]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
                 {locale === "en" ? "Judge scoring" : "Chấm bởi giám khảo"}
               </p>
               <p className="mt-2 text-sm leading-7 theme-text-soft">
@@ -1637,7 +1637,7 @@ function QuestionRecordCard({
         ) : null}
 
         {question.type !== "essay" ? (
-          <div className="rounded-control border theme-border bg-white/70 px-4 py-3 text-xs leading-6 theme-text-soft dark:bg-white/[0.03]">
+          <div className="rounded-[1.1rem] border theme-border bg-white/70 px-4 py-3 text-xs leading-6 theme-text-soft dark:bg-white/[0.03]">
             {getRound1QuestionOptionPreview(question, locale)}
           </div>
         ) : null}
@@ -1770,7 +1770,7 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
         className="scroll-mt-32 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between"
       >
         <div className="max-w-4xl">
-          <p className="text-xs font-semibold theme-eyebrow">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
             {locale === "en" ? "Round 1 exam detail" : "Chi tiết bài thi Vòng 1"}
           </p>
           <h1 className="theme-heading mt-3 text-3xl font-semibold theme-text-strong">
@@ -1784,7 +1784,7 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
         </div>
         <Link
           href="/admin/round-1/exams"
-          className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
+          className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
           {locale === "en" ? "Back to exam list" : "Quay lại danh sách bài thi"}
@@ -1800,16 +1800,16 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
             : "Góc nhìn quản trị trực tiếp vào trạng thái bài thi Vòng 1 chính thức, bao gồm đáp án đã lưu và metadata tiến độ hiện tại."
         }
         aside={
-          <Surface className="rounded-panel px-5 py-5">
+          <Surface className="rounded-[1.6rem] px-5 py-5">
             <div className="group relative inline-flex">
               <span className={cn("inline-flex h-12 w-12 items-center justify-center rounded-full border", statusMeta.iconClass)}>
                 <statusMeta.icon className="h-5 w-5" />
               </span>
-              <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {statusMeta.description}
               </span>
             </div>
-            <p className="mt-4 text-xs font-semibold theme-eyebrow">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               {locale === "en" ? "Current status" : "Trạng thái hiện tại"}
             </p>
             <p className="mt-2 text-lg font-semibold theme-text-strong">{statusMeta.label}</p>
@@ -1847,10 +1847,10 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
           const Icon = item.icon;
           return (
             <Surface key={item.label} className="px-5 py-5">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-control border border-sky-600/18 bg-sky-500/12 text-sky-700 dark:border-sky-300/16 dark:bg-sky-300/12 dark:text-sky-100">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border border-sky-600/18 bg-sky-500/12 text-sky-700 dark:border-sky-300/16 dark:bg-sky-300/12 dark:text-sky-100">
                 <Icon className="h-4.5 w-4.5" />
               </div>
-              <p className="mt-4 text-xs font-semibold theme-eyebrow">{item.label}</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">{item.label}</p>
               <p className="mt-2 text-sm leading-7 theme-text-strong">{item.value}</p>
             </Surface>
           );
@@ -1860,25 +1860,25 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
       <Surface className="px-6 py-6 md:px-7">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               {locale === "en" ? "Started at" : "Bắt đầu lúc"}
             </p>
             <p className="mt-2 text-sm leading-7 theme-text-body">{formatDateTime(locale, detail.startedAt)}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               {locale === "en" ? "Deadline" : "Hạn kết thúc"}
             </p>
             <p className="mt-2 text-sm leading-7 theme-text-body">{formatDateTime(locale, detail.deadlineAt)}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               {locale === "en" ? "Submitted at" : "Nộp lúc"}
             </p>
             <p className="mt-2 text-sm leading-7 theme-text-body">{formatDateTime(locale, detail.submittedAt)}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold theme-eyebrow">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
               {locale === "en" ? "Scores" : "Điểm số"}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -1934,9 +1934,9 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
             type="button"
             onClick={() => setQuestionFilter("objective")}
             className={cn(
-              "inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold transition",
+              "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition",
               questionFilter === "objective"
-                ? "border-sky-600/28 bg-[var(--brand-tint)] text-sky-900 dark:border-sky-300/22 dark:bg-sky-300/12 dark:text-sky-100"
+                ? "border-sky-600/28 bg-[linear-gradient(135deg,rgba(14,165,233,0.14),rgba(37,99,235,0.12))] text-sky-900 dark:border-sky-300/22 dark:bg-sky-300/12 dark:text-sky-100"
                 : "theme-button-secondary border",
             )}
           >
@@ -1949,9 +1949,9 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
             type="button"
             onClick={() => setQuestionFilter("essay")}
             className={cn(
-              "inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold transition",
+              "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition",
               questionFilter === "essay"
-                ? "border-amber-600/28 bg-amber-400/15 text-amber-950 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100"
+                ? "border-amber-600/28 bg-[linear-gradient(135deg,rgba(251,191,36,0.16),rgba(245,158,11,0.12))] text-amber-950 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100"
                 : "theme-button-secondary border",
             )}
           >
@@ -1963,7 +1963,7 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
         </div>
 
         <div className="mt-6">
-          <p className="text-xs font-semibold theme-eyebrow">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
             {locale === "en" ? "Question navigator" : "Bảng số câu hỏi"}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -1978,10 +1978,10 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
                     setQueuedQuestionId(question.id);
                   }}
                   className={cn(
-                    "inline-flex h-11 min-w-11 items-center justify-center rounded-control border px-3 text-sm font-semibold transition",
+                    "inline-flex h-11 min-w-11 items-center justify-center rounded-[1rem] border px-3 text-sm font-semibold transition",
                     isEssay
-                      ? "border-amber-500/24 bg-amber-400/15 text-amber-900 shadow-sm hover:border-amber-500/38 hover:text-amber-950 dark:border-amber-300/28 dark:bg-amber-400/10 dark:text-amber-50 dark:shadow-none dark:hover:border-amber-200/46 dark:hover:bg-[var(--brand-tint)]"
-                      : "border-sky-500/22 bg-[var(--brand-tint)] text-sky-900 shadow-sm hover:border-sky-500/38 hover:text-sky-950 dark:border-sky-300/28 dark:bg-blue-400/10 dark:text-sky-50 dark:shadow-none dark:hover:border-sky-200/46 dark:hover:bg-[var(--brand-tint)]",
+                      ? "border-amber-500/24 bg-[linear-gradient(135deg,rgba(255,251,235,0.94),rgba(254,243,199,0.86))] text-amber-900 shadow-sm hover:border-amber-500/38 hover:text-amber-950 dark:border-amber-300/28 dark:bg-[linear-gradient(135deg,rgba(146,64,14,0.34),rgba(69,26,3,0.24))] dark:text-amber-50 dark:shadow-none dark:hover:border-amber-200/46 dark:hover:bg-[linear-gradient(135deg,rgba(180,83,9,0.44),rgba(120,53,15,0.32))]"
+                      : "border-sky-500/22 bg-[linear-gradient(135deg,rgba(239,246,255,0.98),rgba(224,242,254,0.88))] text-sky-900 shadow-sm hover:border-sky-500/38 hover:text-sky-950 dark:border-sky-300/28 dark:bg-[linear-gradient(135deg,rgba(14,116,144,0.32),rgba(15,23,42,0.24))] dark:text-sky-50 dark:shadow-none dark:hover:border-sky-200/46 dark:hover:bg-[linear-gradient(135deg,rgba(14,165,233,0.34),rgba(30,64,175,0.28))]",
                   )}
                   title={
                     locale === "en"
@@ -1997,7 +1997,7 @@ export function AdminRound1ExamDetailView({ userId }: { userId: string }) {
         </div>
 
         {questionFilter === "essay" && hasSavedEssayTotalWithoutQuestionBreakdown ? (
-          <div className="mt-5 rounded-lg border border-sky-700/18 bg-[var(--brand-tint)] px-4 py-3.5 text-sm leading-7 text-slate-900 dark:border-sky-300/18 dark:bg-sky-300/10 dark:text-sky-100">
+          <div className="mt-5 rounded-[1.2rem] border border-sky-700/18 bg-[linear-gradient(135deg,rgba(239,246,255,0.98),rgba(224,242,254,0.92))] px-4 py-3.5 text-sm leading-7 text-slate-900 dark:border-sky-300/18 dark:bg-sky-300/10 dark:text-sky-100">
             {locale === "en"
               ? `This submission already has a saved total essay score of ${detail.essayScore} / ${ROUND1_ESSAY_MAX_SCORE}, but no question-by-question breakdown was archived. The assigned judge can refresh the essay breakdown from the judge dashboard when needed.`
               : `Bài nộp này đã có tổng điểm tự luận ${detail.essayScore} / ${ROUND1_ESSAY_MAX_SCORE}, nhưng chưa lưu phần chia điểm theo từng câu. Giám khảo được phân công sẽ cập nhật phần chia điểm từ bảng chấm khi cần.`}

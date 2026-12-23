@@ -151,7 +151,7 @@ function StorageStatCard({
   return (
     <div
       className={cn(
-        "rounded-lg border px-4 py-3",
+        "rounded-[1.25rem] border px-4 py-3",
         tone === "used"
           ? "border-amber-300/45 bg-amber-50/80 dark:border-amber-200/20 dark:bg-amber-300/10"
           : tone === "deletable"
@@ -159,7 +159,7 @@ function StorageStatCard({
             : "theme-border theme-panel-strong",
       )}
     >
-      <p className="text-xs font-semibold tracking-normal theme-text-soft">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] theme-text-soft">{label}</p>
       <p className="mt-2 text-2xl font-semibold theme-text-strong">{value}</p>
       <p className="mt-1 text-xs font-medium theme-text-muted">{detail}</p>
     </div>
@@ -215,10 +215,10 @@ function DeleteDialog({
       <button
         type="button"
         aria-label={locale === "en" ? "Close dialog" : "Đóng hộp thoại"}
-        className="absolute inset-0 bg-slate-950/48"
+        className="absolute inset-0 bg-slate-950/48 backdrop-blur-sm"
         onClick={deleting ? undefined : onClose}
       />
-      <div className="theme-panel shadow-sm relative w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
+      <div className="theme-panel theme-card-shadow relative w-full max-w-2xl overflow-hidden rounded-[1.75rem] border theme-border">
         <div className={cn(
           "border-b px-5 py-5 theme-border md:px-6",
           blocked
@@ -228,7 +228,7 @@ function DeleteDialog({
           <div className="flex items-start justify-between gap-4">
             <div className="flex gap-3">
               <div className={cn(
-                "mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
+                "mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border",
                 blocked
                   ? "border-amber-300/50 bg-amber-100 text-amber-800 dark:border-amber-200/20 dark:bg-amber-300/15 dark:text-amber-100"
                   : "border-red-300/50 bg-red-100 text-red-800 dark:border-red-200/20 dark:bg-red-400/15 dark:text-red-100",
@@ -253,14 +253,14 @@ function DeleteDialog({
 
         <div className="space-y-4 px-5 py-5 md:px-6">
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-control border theme-border theme-panel-strong px-4 py-3">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.15rem] border theme-border theme-panel-strong px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                 {isImage ? (locale === "en" ? "Image key" : "Mã hình ảnh") : (locale === "en" ? "PDF key" : "Mã PDF")}
               </p>
               <p className="mt-2 break-all font-mono text-xs theme-text-body">{rowIdentity}</p>
             </div>
-            <div className="rounded-control border theme-border theme-panel-strong px-4 py-3">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.15rem] border theme-border theme-panel-strong px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                 {locale === "en" ? "Storage size" : "Dung lượng"}
               </p>
               <p className="mt-2 text-lg font-semibold theme-text-strong">{formatFileSize(state.row.sizeBytes)}</p>
@@ -272,7 +272,7 @@ function DeleteDialog({
           </div>
 
           {references.length ? (
-            <div className="rounded-control border border-amber-300/45 bg-amber-50/80 px-4 py-4 dark:border-amber-200/20 dark:bg-amber-300/10">
+            <div className="rounded-[1.15rem] border border-amber-300/45 bg-amber-50/80 px-4 py-4 dark:border-amber-200/20 dark:bg-amber-300/10">
               <p className="text-sm font-semibold text-amber-900 dark:text-amber-100">
                 {locale === "en" ? "Current references" : "Nơi đang sử dụng"}
               </p>
@@ -282,14 +282,14 @@ function DeleteDialog({
                     <Link
                       key={`${reference.label}-${reference.detail ?? ""}-${index}`}
                       href={reference.href}
-                      className="block rounded-lg border border-amber-300/35 bg-white/65 px-3 py-2 text-sm font-semibold text-amber-900 transition hover:opacity-75 dark:border-amber-200/15 dark:bg-white/5 dark:text-amber-100"
+                      className="block rounded-xl border border-amber-300/35 bg-white/65 px-3 py-2 text-sm font-semibold text-amber-900 transition hover:opacity-75 dark:border-amber-200/15 dark:bg-white/5 dark:text-amber-100"
                     >
                       {referenceText(reference)}
                     </Link>
                   ) : (
                     <p
                       key={`${reference.label}-${reference.detail ?? ""}-${index}`}
-                      className="rounded-lg border border-amber-300/35 bg-white/65 px-3 py-2 text-sm font-semibold text-amber-900 dark:border-amber-200/15 dark:bg-white/5 dark:text-amber-100"
+                      className="rounded-xl border border-amber-300/35 bg-white/65 px-3 py-2 text-sm font-semibold text-amber-900 dark:border-amber-200/15 dark:bg-white/5 dark:text-amber-100"
                     >
                       {referenceText(reference)}
                     </p>
@@ -298,7 +298,7 @@ function DeleteDialog({
               </div>
             </div>
           ) : (
-            <div className="rounded-control border border-emerald-300/45 bg-emerald-50/80 px-4 py-4 dark:border-emerald-200/20 dark:bg-emerald-300/10">
+            <div className="rounded-[1.15rem] border border-emerald-300/45 bg-emerald-50/80 px-4 py-4 dark:border-emerald-200/20 dark:bg-emerald-300/10">
               <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-100">
                 {locale === "en"
                   ? "No active references were found for this file."
@@ -313,7 +313,7 @@ function DeleteDialog({
             type="button"
             onClick={onClose}
             disabled={deleting}
-            className="theme-button-secondary inline-flex items-center justify-center rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-50"
+            className="theme-button-secondary inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
@@ -322,7 +322,7 @@ function DeleteDialog({
               type="button"
               onClick={onConfirm}
               disabled={deleting}
-              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
+              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
             >
               <Trash2 className={cn("h-4 w-4", deleting && "animate-pulse")} />
               {deleting
@@ -378,14 +378,14 @@ function BatchDeleteDialog({
       <button
         type="button"
         aria-label={locale === "en" ? "Close dialog" : "Đóng hộp thoại"}
-        className="absolute inset-0 bg-slate-950/48"
+        className="absolute inset-0 bg-slate-950/48 backdrop-blur-sm"
         onClick={deleting ? undefined : onClose}
       />
-      <div className="theme-panel shadow-sm relative w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
+      <div className="theme-panel theme-card-shadow relative w-full max-w-2xl overflow-hidden rounded-[1.75rem] border theme-border">
         <div className="border-b theme-border bg-red-50/80 px-5 py-5 dark:bg-red-400/10 md:px-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex gap-3">
-              <div className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-red-300/50 bg-red-100 text-red-800 dark:border-red-200/20 dark:bg-red-400/15 dark:text-red-100">
+              <div className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-300/50 bg-red-100 text-red-800 dark:border-red-200/20 dark:bg-red-400/15 dark:text-red-100">
                 <Trash2 className="h-5 w-5" />
               </div>
               <div>
@@ -406,23 +406,23 @@ function BatchDeleteDialog({
 
         <div className="space-y-4 px-5 py-5 md:px-6">
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-control border theme-border theme-panel-strong px-4 py-3">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.15rem] border theme-border theme-panel-strong px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                 {locale === "en" ? "Selected files" : "Tệp đã chọn"}
               </p>
               <p className="mt-2 text-lg font-semibold theme-text-strong">
                 {rows.length} {locale === "en" ? (rows.length === 1 ? "file" : "files") : "tệp"}
               </p>
             </div>
-            <div className="rounded-control border theme-border theme-panel-strong px-4 py-3">
-              <p className="text-xs font-semibold tracking-normal theme-text-soft">
+            <div className="rounded-[1.15rem] border theme-border theme-panel-strong px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
                 {locale === "en" ? "Storage size" : "Dung lượng"}
               </p>
               <p className="mt-2 text-lg font-semibold theme-text-strong">{formatFileSize(totalBytes)}</p>
             </div>
           </div>
 
-          <div className="rounded-control border border-red-300/45 bg-red-50/80 px-4 py-4 dark:border-red-200/20 dark:bg-red-400/10">
+          <div className="rounded-[1.15rem] border border-red-300/45 bg-red-50/80 px-4 py-4 dark:border-red-200/20 dark:bg-red-400/10">
             <p className="text-sm font-semibold text-red-900 dark:text-red-100">
               {locale === "en" ? "Files to be deleted" : "Các tệp sẽ bị xóa"}
             </p>
@@ -430,7 +430,7 @@ function BatchDeleteDialog({
               {previewRows.map((row) => (
                 <p
                   key={getRowIdentity(row)}
-                  className="rounded-lg border border-red-300/35 bg-white/65 px-3 py-2 font-mono text-xs text-red-900 dark:border-red-200/15 dark:bg-white/5 dark:text-red-100"
+                  className="rounded-xl border border-red-300/35 bg-white/65 px-3 py-2 font-mono text-xs text-red-900 dark:border-red-200/15 dark:bg-white/5 dark:text-red-100"
                 >
                   {getRowIdentity(row)}
                 </p>
@@ -449,7 +449,7 @@ function BatchDeleteDialog({
             type="button"
             onClick={onClose}
             disabled={deleting}
-            className="theme-button-secondary inline-flex items-center justify-center rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-50"
+            className="theme-button-secondary inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
@@ -457,7 +457,7 @@ function BatchDeleteDialog({
             type="button"
             onClick={onConfirm}
             disabled={deleting}
-            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
+            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
           >
             <Trash2 className={cn("h-4 w-4", deleting && "animate-pulse")} />
             {deleting
@@ -741,10 +741,10 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
 
   return (
     <div className="space-y-6">
-      <section id={ADMIN_TITLE_ID} className="theme-page-intro rounded-panel border px-5 py-7 md:px-8">
+      <section id={ADMIN_TITLE_ID} className="theme-page-intro theme-card-shadow-soft rounded-[2rem] border px-5 py-7 md:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-4">
-            <p className="theme-eyebrow text-sm font-semibold">
+            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.34em]">
               {locale === "en" ? "Service storage" : "Storage của service"}
             </p>
             <h1 className="theme-heading theme-text-strong text-3xl font-semibold tracking-tight md:text-[2.8rem]">
@@ -800,11 +800,11 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={locale === "en" ? "Search file, category, reference..." : "Tìm tệp, nhóm, nơi sử dụng..."}
-              className="theme-input w-full rounded-control border py-3 pl-11 pr-4 text-sm"
+              className="theme-input w-full rounded-full border py-3 pl-11 pr-4 text-sm"
             />
           </label>
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
-            <p className="text-xs font-medium tracking-normal theme-text-soft">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] theme-text-soft">
               {selectedRows.length
                 ? locale === "en"
                   ? `${selectedRows.length} selected · ${formatFileSize(selectedRowsTotalBytes)}`
@@ -821,7 +821,7 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
               type="button"
               onClick={() => setBatchDeleteOpen(true)}
               disabled={!canDelete || selectedRows.length === 0 || batchDeleting}
-              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa tệp đã chọn"}
@@ -845,7 +845,7 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
                     />
                   </th>
                   {["#", locale === "en" ? "Image" : "Hình ảnh", locale === "en" ? "Category" : "Nhóm", "Storage key", locale === "en" ? "Size" : "Dung lượng", locale === "en" ? "Updated" : "Cập nhật", locale === "en" ? "Status" : "Trạng thái", locale === "en" ? "Used by" : "Đang dùng bởi", locale === "en" ? "Delete" : "Xóa"].map((label) => (
-                    <th key={label} className="px-4 py-3 text-xs font-semibold tracking-normal theme-text-soft">
+                    <th key={label} className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] theme-text-soft">
                       {label}
                     </th>
                   ))}
@@ -866,13 +866,13 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
                     </td>
                     <td className="px-4 py-4 text-xs font-semibold theme-text-soft">{startIndex + index + 1}</td>
                     <td className="px-4 py-4">
-                      <a href={row.url} target="_blank" rel="noreferrer" className="block h-14 w-14 overflow-hidden rounded-lg border theme-border theme-panel-strong">
+                      <a href={row.url} target="_blank" rel="noreferrer" className="block h-14 w-14 overflow-hidden rounded-xl border theme-border theme-panel-strong">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={row.url} alt="" className="h-full w-full object-cover" />
                       </a>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="rounded-control border theme-border theme-panel-strong px-3 py-1 text-xs font-semibold theme-text-strong">
+                      <span className="rounded-full border theme-border theme-panel-strong px-3 py-1 text-xs font-semibold theme-text-strong">
                         {row.category}
                       </span>
                     </td>
@@ -923,7 +923,7 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
                     />
                   </th>
                   {["#", locale === "en" ? "PDF file" : "Tệp PDF", "Storage key", locale === "en" ? "Size" : "Dung lượng", locale === "en" ? "Updated" : "Cập nhật", locale === "en" ? "Status" : "Trạng thái", locale === "en" ? "Attached to" : "Gắn với", locale === "en" ? "Delete" : "Xóa"].map((label) => (
-                    <th key={label} className="px-4 py-3 text-xs font-semibold tracking-normal theme-text-soft">
+                    <th key={label} className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] theme-text-soft">
                       {label}
                     </th>
                   ))}
@@ -944,7 +944,7 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
                     </td>
                     <td className="px-4 py-4 text-xs font-semibold theme-text-soft">{startIndex + index + 1}</td>
                     <td className="px-4 py-4">
-                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border theme-border theme-panel-strong text-[var(--brand)]">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border theme-border theme-panel-strong text-[var(--brand)]">
                         <FileText className="h-5 w-5" />
                       </div>
                     </td>
@@ -985,7 +985,7 @@ export function AdminStorageManager({ mode }: { mode: StorageMode }) {
 
         {activeRows.length === 0 ? (
           <div className="px-4 py-12 text-center">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-lg border theme-border theme-panel-strong text-[var(--brand)]">
+            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border theme-border theme-panel-strong text-[var(--brand)]">
               {isImageMode ? <ImageIcon className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
             </div>
             <p className="mt-4 text-sm font-semibold theme-text-strong">
