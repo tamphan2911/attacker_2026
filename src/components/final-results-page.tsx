@@ -1,6 +1,6 @@
 "use client";
 
-import { Crown, Medal, Sparkles, Star, Trophy, Users2 } from "lucide-react";
+import { Crown, Medal, Star, Trophy, Users2 } from "lucide-react";
 import Link from "next/link";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
@@ -14,62 +14,15 @@ type FinalOutcomeMeta = {
   slots: number;
   icon: typeof Crown;
   tone: "warning" | "info" | "default" | "success";
-  iconClass: string;
-  shellClass: string;
-  lineClass: string;
 };
 
 const MEMBER_SLOT_COUNT = 5;
 
 const outcomeMeta: FinalOutcomeMeta[] = [
-  {
-    outcome: "champion",
-    slots: 1,
-    icon: Crown,
-    tone: "warning",
-    iconClass:
-      "border-amber-500/28 bg-[linear-gradient(135deg,rgba(251,191,36,0.28),rgba(245,158,11,0.2))] text-amber-800 dark:border-amber-300/20 dark:bg-amber-300/12 dark:text-amber-100",
-    shellClass:
-      "border-amber-500/18 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.2),transparent_36%),linear-gradient(180deg,rgba(255,255,255,0.99),rgba(255,248,235,0.97))] dark:border-amber-300/18 dark:bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.14),transparent_34%),linear-gradient(180deg,rgba(20,16,6,0.9),rgba(24,17,7,0.84))]",
-    lineClass:
-      "from-amber-400/0 via-amber-400/80 to-amber-400/0 dark:from-amber-300/0 dark:via-amber-300/70 dark:to-amber-300/0",
-  },
-  {
-    outcome: "runner-up",
-    slots: 1,
-    icon: Trophy,
-    tone: "info",
-    iconClass:
-      "border-sky-500/28 bg-[linear-gradient(135deg,rgba(56,189,248,0.26),rgba(37,99,235,0.18))] text-sky-800 dark:border-sky-300/20 dark:bg-sky-300/12 dark:text-sky-100",
-    shellClass:
-      "border-sky-500/18 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.18),transparent_36%),linear-gradient(180deg,rgba(255,255,255,0.99),rgba(239,247,255,0.97))] dark:border-sky-300/18 dark:bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.14),transparent_34%),linear-gradient(180deg,rgba(8,20,38,0.9),rgba(8,22,44,0.84))]",
-    lineClass:
-      "from-sky-400/0 via-sky-400/80 to-sky-400/0 dark:from-sky-300/0 dark:via-sky-300/70 dark:to-sky-300/0",
-  },
-  {
-    outcome: "third-place",
-    slots: 1,
-    icon: Medal,
-    tone: "default",
-    iconClass:
-      "border-fuchsia-500/26 bg-[linear-gradient(135deg,rgba(217,70,239,0.22),rgba(168,85,247,0.18))] text-fuchsia-800 dark:border-fuchsia-300/20 dark:bg-fuchsia-300/12 dark:text-fuchsia-100",
-    shellClass:
-      "border-fuchsia-500/18 bg-[radial-gradient(circle_at_top_right,rgba(217,70,239,0.16),transparent_36%),linear-gradient(180deg,rgba(255,255,255,0.99),rgba(250,243,255,0.97))] dark:border-fuchsia-300/18 dark:bg-[radial-gradient(circle_at_top_right,rgba(217,70,239,0.12),transparent_34%),linear-gradient(180deg,rgba(24,11,34,0.9),rgba(21,10,31,0.84))]",
-    lineClass:
-      "from-fuchsia-400/0 via-fuchsia-400/80 to-fuchsia-400/0 dark:from-fuchsia-300/0 dark:via-fuchsia-300/70 dark:to-fuchsia-300/0",
-  },
-  {
-    outcome: "fourth-place",
-    slots: 2,
-    icon: Star,
-    tone: "success",
-    iconClass:
-      "border-emerald-500/26 bg-[linear-gradient(135deg,rgba(52,211,153,0.24),rgba(16,185,129,0.18))] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
-    shellClass:
-      "border-emerald-500/18 bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.16),transparent_36%),linear-gradient(180deg,rgba(255,255,255,0.99),rgba(240,251,246,0.97))] dark:border-emerald-300/18 dark:bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.12),transparent_34%),linear-gradient(180deg,rgba(9,24,20,0.9),rgba(8,26,24,0.84))]",
-    lineClass:
-      "from-emerald-400/0 via-emerald-400/80 to-emerald-400/0 dark:from-emerald-300/0 dark:via-emerald-300/70 dark:to-emerald-300/0",
-  },
+  { outcome: "champion", slots: 1, icon: Crown, tone: "warning" },
+  { outcome: "runner-up", slots: 1, icon: Trophy, tone: "info" },
+  { outcome: "third-place", slots: 1, icon: Medal, tone: "default" },
+  { outcome: "fourth-place", slots: 2, icon: Star, tone: "success" },
 ];
 
 function getFinalOutcomeCopy(
@@ -113,11 +66,9 @@ function MemberCard({
 }) {
   if (!member) {
     return (
-      <div className="h-full min-h-[5.75rem] rounded-[1.15rem] border border-dashed border-slate-300/70 bg-white/60 px-3 py-3 dark:border-white/12 dark:bg-white/[0.04]">
+      <div className="min-w-0 border-t border-dashed theme-border py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[0.95rem] border border-slate-300/70 bg-white/80 text-slate-500 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">
-            <Users2 className="h-4 w-4" />
-          </div>
+          <Users2 className="h-5 w-5 shrink-0 theme-text-soft" />
           <div className="min-w-0">
             <p className="text-sm font-semibold theme-text-strong">
               {pickText(locale, content.memberSlotLabel)}
@@ -132,13 +83,13 @@ function MemberCard({
   }
 
   return (
-    <div className="h-full min-h-[5.75rem] rounded-[1.15rem] border theme-border bg-white/68 px-3 py-3 dark:bg-white/[0.04]">
+    <div className="min-w-0 border-t theme-border py-3 [overflow-wrap:anywhere]">
       <div className="flex items-center gap-3">
         <GradientAvatar
           label={member.name}
           tone={member.avatarTone}
           imageSrc={member.avatarImageSrc}
-          className="h-10 w-10 rounded-[0.95rem]"
+          className="h-10 w-10 shrink-0 rounded-md"
         />
         <div className="min-w-0">
           <p className="text-sm font-semibold leading-5 theme-text-strong">{member.name}</p>
@@ -174,30 +125,21 @@ function PlaceCard({
   const memberSlots = team
     ? teamMembers
     : Array.from({ length: MEMBER_SLOT_COUNT }, () => null);
-  const memberGridClass =
-    meta.outcome === "fourth-place"
-      ? "md:grid-cols-2 xl:grid-cols-3"
-        : featured
-        ? "md:grid-cols-2 xl:grid-cols-5"
-        : "md:grid-cols-2 xl:grid-cols-5";
+  const memberGridClass = meta.outcome === "fourth-place" ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-5";
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[2rem] border px-5 py-5 shadow-[0_20px_46px_rgba(14,37,66,0.1)] dark:shadow-none md:px-6 md:py-6 ${
-        meta.shellClass
-      } ${featured ? "lg:px-7 lg:py-7" : ""} ${isCurrentTeam ? "ring-1 ring-sky-500/28 dark:ring-sky-300/22" : ""}`}
+      className={`min-w-0 rounded-lg border theme-panel p-5 [overflow-wrap:anywhere] md:p-6 ${
+        featured ? "lg:p-7" : ""
+      } ${isCurrentTeam ? "ring-2 ring-[var(--brand)]" : ""}`}
     >
-      <div className={`absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${meta.lineClass}`} />
-
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-3">
-              <span className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border ${meta.iconClass}`}>
-                <Icon className="h-5 w-5" />
-              </span>
+              <Icon aria-hidden="true" className={`h-7 w-7 shrink-0 ${featured ? "text-amber-700 dark:text-amber-300" : "theme-accent"}`} />
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+                <p className="text-sm font-semibold theme-eyebrow">
                   {pickText(locale, copy.eyebrow)}
                 </p>
                 <h2 className={`theme-heading font-semibold theme-text-strong ${featured ? "text-[2rem]" : "text-[1.5rem]"}`}>
@@ -216,13 +158,13 @@ function PlaceCard({
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] border theme-border bg-white/62 px-4 py-4 dark:bg-white/[0.04]">
+        <div className="border-t theme-border pt-5">
           <div className="flex items-start gap-4">
             <GradientAvatar
               label={team?.name ?? pickText(locale, copy.title)}
               tone={team?.avatarTone ?? "from-slate-500 via-slate-400 to-slate-300"}
               imageSrc={team?.avatarImageSrc}
-              className={`${featured ? "h-16 w-16 rounded-[1.15rem]" : "h-14 w-14 rounded-[1.05rem]"}`}
+              className={featured ? "h-16 w-16 shrink-0 rounded-lg" : "h-14 w-14 shrink-0 rounded-md"}
             />
             <div className="min-w-0">
               <h3 className={`theme-heading font-semibold theme-text-strong ${featured ? "text-[1.7rem]" : "text-[1.3rem]"}`}>
@@ -253,7 +195,7 @@ function PlaceCard({
         <div>
           <div className="mb-3 flex items-center gap-2">
             <Users2 className="h-4 w-4 theme-accent" />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <p className="text-sm font-semibold theme-eyebrow">
               {pickText(locale, content.teamMembersLabel)}
             </p>
           </div>
@@ -309,53 +251,30 @@ export function FinalResultsPage() {
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <header className="flex flex-col gap-6 border-b theme-border pb-7 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
+          <p className="text-sm font-semibold theme-eyebrow">
             {pickText(locale, pageContent.finalResults.finalStandingsEyebrow)}
           </p>
-          <h1 className="theme-heading mt-3 text-3xl font-semibold uppercase leading-tight tracking-[0.08em] theme-text-strong sm:text-[2.7rem]">
+          <h1 className="theme-heading mt-3 text-3xl font-semibold leading-tight theme-text-strong sm:text-[2.85rem]">
             {pickText(locale, pageContent.finalResults.finalStandingsTitle)}
           </h1>
-          <div className="mt-4 h-px w-28 bg-[linear-gradient(90deg,rgba(56,189,248,0.95),rgba(250,204,21,0.72),rgba(56,189,248,0))]" />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Surface className="rounded-[1.3rem] px-4 py-4">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[0.95rem] border border-sky-500/18 bg-[linear-gradient(135deg,rgba(56,189,248,0.2),rgba(37,99,235,0.14))] text-sky-700 dark:border-sky-300/18 dark:bg-sky-300/12 dark:text-sky-100">
-                <Sparkles className="h-4.5 w-4.5" />
-              </span>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
-                  {pickText(locale, pageContent.finalResults.presentationDayLabel)}
-                </p>
-                <p className="mt-1 text-sm font-semibold theme-text-strong">
-                  {presentationDateText}
-                </p>
-              </div>
-            </div>
-          </Surface>
-          <Surface className="rounded-[1.3rem] px-4 py-4">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[0.95rem] border border-fuchsia-500/18 bg-[linear-gradient(135deg,rgba(217,70,239,0.18),rgba(168,85,247,0.12))] text-fuchsia-700 dark:border-fuchsia-300/18 dark:bg-fuchsia-300/12 dark:text-fuchsia-100">
-                <Trophy className="h-4.5 w-4.5" />
-              </span>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
-                  {pickText(locale, pageContent.finalResults.presentationPlaceLabel)}
-                </p>
-                <p className="mt-1 text-sm font-semibold theme-text-strong">
-                  {presentationPlaceText}
-                </p>
-              </div>
-            </div>
-          </Surface>
-        </div>
-      </div>
+        <dl className="grid gap-5 sm:grid-cols-2 sm:gap-8">
+          <div>
+            <dt className="text-sm theme-text-muted">{pickText(locale, pageContent.finalResults.presentationDayLabel)}</dt>
+            <dd className="mt-1 font-semibold tabular-nums theme-text-strong">{presentationDateText}</dd>
+          </div>
+          <div>
+            <dt className="text-sm theme-text-muted">{pickText(locale, pageContent.finalResults.presentationPlaceLabel)}</dt>
+            <dd className="mt-1 font-semibold theme-text-strong">{presentationPlaceText}</dd>
+          </div>
+        </dl>
+      </header>
 
       {!hasResults ? (
-        <Surface className="px-6 py-12 text-center">
-          <Trophy className="theme-accent mx-auto mb-5 h-9 w-9" />
+        <Surface className="px-5 py-12 text-center md:py-16">
+          <Trophy aria-hidden="true" className="theme-accent mx-auto mb-5 h-8 w-8" />
           <h2 className="theme-heading theme-text-strong text-2xl font-semibold">
             {pickText(locale, pageContent.finalResults.awaitingOfficialAnnouncement)}
           </h2>
@@ -369,71 +288,63 @@ export function FinalResultsPage() {
           </Link>
         </Surface>
       ) : (
-      <div className="space-y-5">
-        <PlaceCard
-          meta={championMeta}
-          team={championTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          featured
-          content={pageContent.finalResults}
-        />
+        <div className="space-y-5">
+          <PlaceCard
+            meta={championMeta}
+            team={championTeam}
+            users={users}
+            locale={locale}
+            currentTeamId={currentTeam?.id}
+            featured
+            content={pageContent.finalResults}
+          />
 
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${runnerUpMeta.lineClass}`} />
+          <PlaceCard
+            meta={runnerUpMeta}
+            team={runnerUpTeam}
+            users={users}
+            locale={locale}
+            currentTeamId={currentTeam?.id}
+            content={pageContent.finalResults}
+          />
 
-        <PlaceCard
-          meta={runnerUpMeta}
-          team={runnerUpTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          content={pageContent.finalResults}
-        />
+          <PlaceCard
+            meta={thirdPlaceMeta}
+            team={thirdPlaceTeam}
+            users={users}
+            locale={locale}
+            currentTeamId={currentTeam?.id}
+            content={pageContent.finalResults}
+          />
 
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${thirdPlaceMeta.lineClass}`} />
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <fourthPlaceMeta.icon aria-hidden="true" className="h-6 w-6 theme-accent" />
+              <div>
+                <p className="text-sm font-semibold theme-eyebrow">
+                  {pickText(locale, pageContent.finalResults.fourthPlace.eyebrow)}
+                </p>
+                <p className="theme-heading text-2xl font-semibold theme-text-strong">
+                  {pickText(locale, pageContent.finalResults.fourthPlace.title)}
+                </p>
+              </div>
+            </div>
 
-        <PlaceCard
-          meta={thirdPlaceMeta}
-          team={thirdPlaceTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          content={pageContent.finalResults}
-        />
-
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${fourthPlaceMeta.lineClass}`} />
-
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className={`inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border ${fourthPlaceMeta.iconClass}`}>
-              <fourthPlaceMeta.icon className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
-                {pickText(locale, pageContent.finalResults.fourthPlace.eyebrow)}
-              </p>
-              <p className="theme-heading text-2xl font-semibold theme-text-strong">
-                {pickText(locale, pageContent.finalResults.fourthPlace.title)}
-              </p>
+            <div className="grid gap-5 xl:grid-cols-2">
+              {Array.from({ length: fourthPlaceMeta.slots }, (_, index) => fourthPlaceTeams[index] ?? null).map((team, index) => (
+                <PlaceCard
+                  key={team?.id ?? `fourth-place-slot-${index}`}
+                  meta={fourthPlaceMeta}
+                  team={team}
+                  users={users}
+                  locale={locale}
+                  currentTeamId={currentTeam?.id}
+                  content={pageContent.finalResults}
+                />
+              ))}
             </div>
           </div>
-
-          <div className="grid gap-5 xl:grid-cols-2">
-            {Array.from({ length: fourthPlaceMeta.slots }, (_, index) => fourthPlaceTeams[index] ?? null).map((team, index) => (
-              <PlaceCard
-                key={team?.id ?? `fourth-place-slot-${index}`}
-                meta={fourthPlaceMeta}
-                team={team}
-                users={users}
-                locale={locale}
-                currentTeamId={currentTeam?.id}
-                content={pageContent.finalResults}
-              />
-            ))}
-          </div>
         </div>
-      </div>
       )}
     </div>
   );

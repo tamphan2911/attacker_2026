@@ -74,7 +74,7 @@ function cn(...values: Array<string | undefined | false>) {
 }
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 const MAX_TESTIMONIAL_AVATAR_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_HERO_SLIDE_IMAGE_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CONTENT_IMAGE_FILE_BYTES = MAX_COMPETITION_LEGACY_IMAGE_BYTES;
@@ -294,7 +294,7 @@ function LocalizedRichTextEditor({
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {(["en", "vi"] as Locale[]).map((language) => (
-        <div key={language} className="space-y-3 rounded-[1.5rem] border theme-border theme-panel-strong px-4 py-4">
+        <div key={language} className="space-y-3 rounded-panel border theme-border theme-panel-strong px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-semibold theme-text-strong">
               {`${label} (${language.toUpperCase()})`}
@@ -450,7 +450,7 @@ function LocalizedListBlockEditor({
           <button
             type="button"
             onClick={onAdd}
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             {addLabel}
@@ -460,7 +460,7 @@ function LocalizedListBlockEditor({
 
       <div className="space-y-4">
         {items.map((item, index) => (
-          <div key={`${itemLabelPrefix}-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+          <div key={`${itemLabelPrefix}-${index}`} className="rounded-panel border theme-border px-4 py-4">
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-sm font-semibold theme-text-strong">
                 {itemLabelPrefix} {index + 1}
@@ -666,7 +666,7 @@ function EditorTopBar({
           <button
             type="button"
             onClick={onReset}
-            className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+            className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -674,7 +674,7 @@ function EditorTopBar({
             type="button"
             disabled={!isDirty}
             onClick={onSave}
-            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save changes" : "Lưu thay đổi"}
           </button>
@@ -693,7 +693,7 @@ export function ContentIndexSection() {
       <section className="space-y-5">
         <p
           id={ADMIN_TITLE_ID}
-          className="scroll-mt-32 theme-heading text-2xl font-semibold uppercase tracking-[0.16em] theme-text-strong md:text-[1.75rem]"
+          className="scroll-mt-32 theme-heading text-2xl font-semibold tracking-normal theme-text-strong md:text-[1.75rem]"
         >
           {locale === "en" ? "Pages" : "Trang"}
         </p>
@@ -705,8 +705,8 @@ export function ContentIndexSection() {
             return (
               <div key={entry.id} className="space-y-3">
                 <Link href={item.href}>
-                  <div className="group flex items-start gap-4 rounded-[1.4rem] px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
-                    <div className="theme-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]">
+                  <div className="group flex items-start gap-4 rounded-lg px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
+                    <div className="theme-brand-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
@@ -734,8 +734,8 @@ export function ContentIndexSection() {
 
                       return (
                         <Link key={child.id} href={child.href}>
-                          <div className="group flex items-start gap-3 rounded-[1.2rem] px-3 py-3 transition hover:bg-[rgba(23,114,208,0.05)]">
-                            <div className="theme-panel-strong flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border theme-border text-[var(--brand)]">
+                          <div className="group flex items-start gap-3 rounded-lg px-3 py-3 transition hover:bg-[rgba(23,114,208,0.05)]">
+                            <div className="theme-panel-strong flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border theme-border text-[var(--brand)]">
                               <ChildIcon className="h-4 w-4" />
                             </div>
                             <div className="min-w-0">
@@ -746,7 +746,7 @@ export function ContentIndexSection() {
                                     : pickText(locale, child.label)}
                                 </p>
                                 {childEntry.kind === "type" ? (
-                                  <span className="rounded-full border theme-border bg-white/70 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] theme-text-soft dark:bg-white/8">
+                                  <span className="rounded-control border theme-border bg-white/70 px-2.5 py-0.5 text-[0.62rem] font-semibold tracking-normal theme-text-soft dark:bg-white/8">
                                     {locale === "en" ? "Content" : "Nội dung"}
                                   </span>
                                 ) : null}
@@ -770,7 +770,7 @@ export function ContentIndexSection() {
       </section>
 
       <section className="space-y-5">
-        <p className="scroll-mt-32 theme-heading text-2xl font-semibold uppercase tracking-[0.16em] theme-text-strong md:text-[1.75rem]">
+        <p className="scroll-mt-32 theme-heading text-2xl font-semibold tracking-normal theme-text-strong md:text-[1.75rem]">
           {locale === "en" ? "Types" : "Nhóm nội dung"}
         </p>
         <Surface className="space-y-3 px-5 py-5 md:px-6">
@@ -779,8 +779,8 @@ export function ContentIndexSection() {
 
             return (
               <Link key={item.id} href={item.href}>
-                <div className="group flex items-start gap-3 rounded-[1.2rem] px-3 py-3 transition hover:bg-[rgba(23,114,208,0.05)]">
-                  <div className="theme-panel-strong flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border theme-border text-[var(--brand)]">
+                <div className="group flex items-start gap-3 rounded-lg px-3 py-3 transition hover:bg-[rgba(23,114,208,0.05)]">
+                  <div className="theme-panel-strong flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border theme-border text-[var(--brand)]">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -799,13 +799,13 @@ export function ContentIndexSection() {
       </section>
 
       <section className="space-y-5">
-        <p className="scroll-mt-32 theme-heading text-2xl font-semibold uppercase tracking-[0.16em] theme-text-strong md:text-[1.75rem]">
+        <p className="scroll-mt-32 theme-heading text-2xl font-semibold tracking-normal theme-text-strong md:text-[1.75rem]">
           {locale === "en" ? "Sponsors" : "Nhà tài trợ"}
         </p>
         <Surface className="space-y-3 px-5 py-5 md:px-6">
           <Link href="/admin/content/sponsors">
-            <div className="group flex items-start gap-4 rounded-[1.4rem] px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
-              <div className="theme-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]">
+            <div className="group flex items-start gap-4 rounded-lg px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
+              <div className="theme-brand-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white">
                 <BriefcaseBusiness className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -824,13 +824,13 @@ export function ContentIndexSection() {
       </section>
 
       <section className="space-y-5">
-        <p className="scroll-mt-32 theme-heading text-2xl font-semibold uppercase tracking-[0.16em] theme-text-strong md:text-[1.75rem]">
+        <p className="scroll-mt-32 theme-heading text-2xl font-semibold tracking-normal theme-text-strong md:text-[1.75rem]">
           {locale === "en" ? "Header" : "Header"}
         </p>
         <Surface className="space-y-3 px-5 py-5 md:px-6">
           <Link href="/admin/content/header">
-            <div className="group flex items-start gap-4 rounded-[1.4rem] px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
-              <div className="theme-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]">
+            <div className="group flex items-start gap-4 rounded-lg px-3 py-3 transition hover:bg-[rgba(23,114,208,0.06)]">
+              <div className="theme-brand-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -985,7 +985,7 @@ export function ContentHeaderEditor() {
               value: headerBrandDarkImage,
             },
           ]).map((logoConfig) => (
-            <div key={logoConfig.target} className="space-y-4 rounded-[1.6rem] border theme-border theme-panel-subtle px-4 py-4">
+            <div key={logoConfig.target} className="space-y-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
               <div>
                 <p className="text-sm font-semibold theme-text-strong">{logoConfig.title}</p>
                 <p className="mt-1 text-xs leading-5 theme-text-soft">{logoConfig.description}</p>
@@ -993,11 +993,11 @@ export function ContentHeaderEditor() {
 
               <div
                 className={cn(
-                  "rounded-[1.35rem] border theme-border px-4 py-4",
+                  "rounded-lg border theme-border px-4 py-4",
                   logoConfig.target === "light" ? "bg-white" : "bg-slate-950",
                 )}
               >
-                <div className="relative h-[3.9rem] w-[16.5rem] max-w-full overflow-hidden rounded-[1.15rem]">
+                <div className="relative h-[3.9rem] w-[16.5rem] max-w-full overflow-hidden rounded-control">
                   <Image
                     src={logoConfig.value}
                     alt="Attacker 2027"
@@ -1033,7 +1033,7 @@ export function ContentHeaderEditor() {
               </label>
 
               <div className="flex flex-wrap gap-2">
-                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
+                <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
                   <Upload className="h-4 w-4" />
                   {uploadingHeaderBrandLogoTarget === logoConfig.target
                     ? locale === "en"
@@ -1075,7 +1075,7 @@ export function ContentHeaderEditor() {
                       }),
                     );
                   }}
-                  className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
+                  className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
                 >
                   <Trash2 className="h-4 w-4" />
                   {locale === "en" ? "Use demo" : "Dùng ảnh demo"}
@@ -1091,7 +1091,7 @@ export function ContentHeaderEditor() {
             </p>
 
             {headerBrandImageUploadError ? (
-              <div className="rounded-[1.2rem] border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100 xl:col-span-2">
+              <div className="rounded-lg border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100 xl:col-span-2">
                 {headerBrandImageUploadError}
               </div>
             ) : null}
@@ -1380,7 +1380,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.home.metrics.map((metric, index) => (
-                  <div key={`home-metric-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`home-metric-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                       <label className="space-y-2">
                         <span className="text-sm theme-text-muted">Value</span>
@@ -1447,7 +1447,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.home.rewardCards.map((reward, index) => (
-                  <div key={`home-reward-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`home-reward-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">Reward card {index + 1}</p>
                     <div className="space-y-4">
                       <LocalizedFieldEditor
@@ -1853,7 +1853,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.competition.highlights.map((item, index) => (
-                  <div key={`competition-highlight-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`competition-highlight-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">Highlight card {index + 1}</p>
                     <LocalizedFieldEditor
                       label="Title"
@@ -1905,7 +1905,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.competition.roundCards.map((round, index) => (
-                  <div key={`competition-round-${round.id}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`competition-round-${round.id}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">
                       {`Round ${round.id}`}
                     </p>
@@ -1997,7 +1997,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.competition.rewardCards.map((reward, index) => (
-                  <div key={`competition-reward-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`competition-reward-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">Reward card {index + 1}</p>
                     <div className="space-y-4">
                       <LocalizedFieldEditor
@@ -2237,7 +2237,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.organizer.metrics.map((metric, index) => (
-                  <div key={`competition-legacy-metric-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`competition-legacy-metric-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                       <label className="space-y-2">
                         <span className="text-sm theme-text-muted">Value</span>
@@ -2302,7 +2302,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
 
               <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-                <div className="overflow-hidden rounded-[1.6rem] border theme-border bg-white/72 dark:bg-white/[0.05]">
+                <div className="overflow-hidden rounded-panel border theme-border bg-white/72 dark:bg-white/[0.05]">
                   <div className="relative aspect-[16/7] min-h-[220px] w-full">
                     {competitionLegacyHeroImage ? (
                       <Image
@@ -2323,7 +2323,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                     )}
                     <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(4,14,30,0.74),rgba(5,18,39,0.24))]" />
                     <div className="absolute bottom-5 left-5 right-5">
-                      <p className="max-w-xl text-xs font-semibold uppercase tracking-[0.28em] text-cyan-100/82">
+                      <p className="max-w-xl text-xs font-semibold tracking-normal text-cyan-100/82">
                         {locale === "en" ? "Preview" : "Xem trước"}
                       </p>
                       <p className="mt-2 max-w-xl text-xl font-semibold leading-tight text-white md:text-2xl">
@@ -2333,7 +2333,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </div>
                 </div>
 
-                <div className="space-y-4 rounded-[1.6rem] border theme-border theme-panel-subtle px-4 py-4">
+                <div className="space-y-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
                   <label className="space-y-2">
                     <span className="text-sm theme-text-muted">
                       {locale === "en" ? "Current image source" : "Nguồn ảnh hiện tại"}
@@ -2352,7 +2352,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </label>
 
                   <div className="flex flex-wrap gap-2">
-                    <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
+                    <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
                       <Upload className="h-4 w-4" />
                       {isUploadingCompetitionHeroImage
                         ? locale === "en"
@@ -2445,7 +2445,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                           }),
                         );
                       }}
-                      className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
+                      className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
                     >
                       <Trash2 className="h-4 w-4" />
                       {locale === "en" ? "Use default" : "Dùng ảnh mặc định"}
@@ -2459,7 +2459,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </p>
 
                   {competitionHeroImageUploadError ? (
-                    <div className="rounded-[1.2rem] border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100">
+                    <div className="rounded-lg border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100">
                       {competitionHeroImageUploadError}
                     </div>
                   ) : null}
@@ -2492,9 +2492,9 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                         type="button"
                         onClick={() => setFaqEditorTab(tab.id)}
                         className={cn(
-                          "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition",
+                          "inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold transition",
                           isActive
-                            ? "bg-[linear-gradient(135deg,#38bdf8,#2563eb)] text-white shadow-[0_14px_32px_rgba(37,99,235,0.2)]"
+                            ? "bg-[var(--action)] text-white"
                             : "theme-text-soft hover:bg-white/70 hover:text-slate-950 dark:hover:bg-white/10 dark:hover:text-white",
                         )}
                       >
@@ -2572,7 +2572,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                           }),
                         )
                       }
-                      className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                      className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                     >
                       <Plus className="h-4 w-4" />
                       {locale === "en" ? "Add topic" : "Thêm chủ đề"}
@@ -2581,7 +2581,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
 
                   <div className="space-y-4">
                     {faqTopics.map((topic, topicIndex) => (
-                      <div key={topic.id} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                      <div key={topic.id} className="rounded-panel border theme-border px-4 py-4">
                         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="text-sm font-semibold theme-text-strong">
@@ -2593,7 +2593,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                           </div>
                           <div className="flex flex-wrap items-center justify-end gap-2">
                             {faqSaveMessage?.key === `faq-topic-${topic.id}` ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
+                              <span className="inline-flex items-center gap-1.5 rounded-control border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                 {faqSaveMessage.text}
                               </span>
@@ -2606,7 +2606,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                                   locale === "en" ? "Topic saved" : "Đã lưu chủ đề",
                                 );
                               }}
-                              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-500/15 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100"
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 transition hover:bg-emerald-500/15 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100"
                               aria-label={locale === "en" ? "Save FAQ topic" : "Lưu chủ đề FAQ"}
                               title={locale === "en" ? "Save FAQ topic" : "Lưu chủ đề FAQ"}
                             >
@@ -2690,7 +2690,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                           }),
                         )
                       }
-                      className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                      className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                     >
                       <Plus className="h-4 w-4" />
                       {locale === "en" ? "Add question" : "Thêm câu hỏi"}
@@ -2704,7 +2704,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       const topicId = item.topicId || firstFaqTopicId;
 
                       return (
-                        <div key={itemKey} className="overflow-hidden rounded-[1.5rem] border theme-border">
+                        <div key={itemKey} className="overflow-hidden rounded-panel border theme-border">
                           <div className="theme-panel-subtle flex flex-wrap items-center justify-between gap-3 px-4 py-4">
                             <button
                               type="button"
@@ -2726,11 +2726,11 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                               </span>
                             </button>
                             <div className="flex items-center gap-2">
-                              <span className="inline-flex min-h-8 items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-slate-950 dark:border-emerald-300/18 dark:bg-emerald-300/12 dark:text-emerald-100">
+                              <span className="inline-flex min-h-8 items-center rounded-control border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-slate-950 dark:border-emerald-300/18 dark:bg-emerald-300/12 dark:text-emerald-100">
                                 {pickFaqTopicTitle(topicId)}
                               </span>
                               {faqSaveMessage?.key === itemKey ? (
-                                <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
+                                <span className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
                                   <CheckCircle2 className="h-3.5 w-3.5" />
                                   {faqSaveMessage.text}
                                 </span>
@@ -2743,7 +2743,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                                     locale === "en" ? "Question saved" : "Đã lưu câu hỏi",
                                   );
                                 }}
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-500/15 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 transition hover:bg-emerald-500/15 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100"
                                 aria-label={locale === "en" ? "Save FAQ question" : "Lưu câu hỏi FAQ"}
                                 title={locale === "en" ? "Save FAQ question" : "Lưu câu hỏi FAQ"}
                               >
@@ -2847,7 +2847,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.rules.introJumpItems.map((item, index) => (
-                  <div key={`rules-jump-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`rules-jump-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">Jump button {index + 1}</p>
                     <LocalizedFieldEditor
                       label="Short label"
@@ -2926,7 +2926,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.rules.generalHighlights.map((item, index) => (
-                  <div key={`rules-highlight-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`rules-highlight-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">General highlight {index + 1}</p>
                     <LocalizedFieldEditor
                       label="Title"
@@ -2990,7 +2990,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.rules.generalPolicyChecks.map((item, index) => (
-                  <div key={`rules-policy-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`rules-policy-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <p className="mb-4 text-sm font-semibold theme-text-strong">Policy card {index + 1}</p>
                     <LocalizedFieldEditor
                       label="Title"
@@ -3575,7 +3575,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-4">
                 {draft.organizer.metrics.map((metric, index) => (
-                  <div key={`organizer-metric-${index}`} className="rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={`organizer-metric-${index}`} className="rounded-panel border theme-border px-4 py-4">
                     <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                       <label className="space-y-2">
                         <span className="text-sm theme-text-muted">Value</span>
@@ -3735,7 +3735,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       }),
                     )
                   }
-                  className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                  className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                 >
                   <Plus className="h-4 w-4" />
                   {locale === "en" ? "Add gallery image" : "Thêm ảnh slider"}
@@ -4116,7 +4116,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       }),
                     )
                   }
-                  className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                  className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                 >
                   <Plus className="h-4 w-4" />
                   {locale === "en" ? "Add phone contact" : "Thêm đầu mối"}
@@ -4229,12 +4229,12 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                 description="Edit only the brand lockup shown in the footer. Header branding stays separate."
               />
               <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-                <div className="rounded-[1.6rem] border theme-border theme-panel-subtle px-4 py-4">
+                <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
                   <p className="text-sm font-semibold theme-text-strong">
                     {locale === "en" ? "Footer brand preview" : "Xem trước brand footer"}
                   </p>
-                  <div className="mt-4 flex items-center gap-3 rounded-[1.35rem] border theme-border bg-white/82 px-4 py-4 dark:bg-white/[0.05]">
-                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl border border-white/25 shadow-[0_16px_36px_rgba(23,114,208,0.18)]">
+                  <div className="mt-4 flex items-center gap-3 rounded-lg border theme-border bg-white/82 px-4 py-4 dark:bg-white/[0.05]">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/25">
                       <Image
                         src={footerBrandImage}
                         alt={pickText(locale, draft.footer.brandTitle)}
@@ -4245,7 +4245,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="theme-eyebrow text-[0.72rem] font-semibold uppercase tracking-[0.34em]">
+                      <p className="theme-eyebrow text-[0.72rem] font-semibold tracking-normal">
                         {pickText(locale, draft.footer.brandTitle)}
                       </p>
                       <p className="theme-heading text-sm theme-text-soft">
@@ -4255,7 +4255,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </div>
                 </div>
 
-                <div className="space-y-4 rounded-[1.6rem] border theme-border theme-panel-subtle px-4 py-4">
+                <div className="space-y-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
                   <label className="space-y-2">
                     <span className="text-sm theme-text-muted">
                       {locale === "en" ? "Current logo image source" : "Nguồn ảnh logo hiện tại"}
@@ -4274,7 +4274,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </label>
 
                   <div className="flex flex-wrap gap-2">
-                    <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold">
+                    <label className="theme-button-primary inline-flex cursor-pointer items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold">
                       <Upload className="h-4 w-4" />
                       {isUploadingFooterBrandImage
                         ? locale === "en"
@@ -4367,7 +4367,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                           }),
                         );
                       }}
-                      className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold"
+                      className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold"
                     >
                       <Trash2 className="h-4 w-4" />
                       {locale === "en" ? "Use demo" : "Dùng ảnh demo"}
@@ -4381,7 +4381,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                   </p>
 
                   {footerBrandImageUploadError ? (
-                    <div className="rounded-[1.2rem] border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100">
+                    <div className="rounded-lg border border-rose-300/55 bg-rose-50/82 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-200/20 dark:bg-rose-300/10 dark:text-rose-100">
                       {footerBrandImageUploadError}
                     </div>
                   ) : null}
@@ -4478,7 +4478,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       }),
                     )
                   }
-                  className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                  className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                 >
                   <Plus className="h-4 w-4" />
                   {locale === "en" ? "Add snapshot item" : "Thêm mục tóm tắt"}
@@ -4702,7 +4702,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               />
               <div className="space-y-5">
                 {timelineDraft.map((item) => (
-                  <div key={item.id} className="space-y-4 rounded-[1.5rem] border theme-border px-4 py-4">
+                  <div key={item.id} className="space-y-4 rounded-panel border theme-border px-4 py-4">
                     <div>
                       <p className="text-sm font-semibold theme-text-strong">
                         {pickText(locale, item.title)}
@@ -4737,7 +4737,7 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
                       <div className="space-y-3">
                         <p className="text-sm font-semibold theme-text-strong">Action link labels</p>
                         {(item.supportLinks ?? []).map((link, linkIndex) => (
-                          <div key={`${item.id}-link-${linkIndex}`} className="rounded-[1.25rem] border theme-border px-3 py-3">
+                          <div key={`${item.id}-link-${linkIndex}`} className="rounded-lg border theme-border px-3 py-3">
                             <p className="mb-3 text-xs theme-text-soft">{link.href}</p>
                             <LocalizedFieldEditor
                               label={`Action link ${linkIndex + 1}`}
@@ -5155,10 +5155,10 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
       </div>
 
       {pendingFaqDelete ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-[1.8rem] border theme-border theme-panel px-6 py-6 shadow-[0_28px_90px_rgba(15,23,42,0.28)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 px-4">
+          <div className="w-full max-w-md rounded-panel border theme-border theme-panel px-6 py-6">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-500/12 text-rose-600 dark:text-rose-200">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-rose-500/12 text-rose-600 dark:text-rose-200">
                 <Trash2 className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -5187,14 +5187,14 @@ export function ContentPageEditor({ pageId }: { pageId: ContentPageId }) {
               <button
                 type="button"
                 onClick={() => setPendingFaqDelete(null)}
-                className="rounded-full border theme-border theme-panel px-5 py-2.5 text-sm font-semibold theme-text-strong"
+                className="rounded-control border theme-border theme-panel px-5 py-2.5 text-sm font-semibold theme-text-strong"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
               <button
                 type="button"
                 onClick={confirmFaqDelete}
-                className="theme-button-danger rounded-full px-5 py-2.5 text-sm font-semibold"
+                className="theme-button-danger rounded-control px-5 py-2.5 text-sm font-semibold"
               >
                 {locale === "en" ? "Delete" : "Xóa"}
               </button>
@@ -5241,7 +5241,7 @@ export function ContentSponsorsEditor() {
         <button
           type="button"
           onClick={() => setDraft((current) => [...current, createSponsorDraft(current.length)])}
-          className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+          className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
         >
           <Plus className="h-4 w-4" />
           {locale === "en" ? "Add sponsor" : "Thêm nhà tài trợ"}
@@ -5288,9 +5288,9 @@ export function ContentSponsorsEditor() {
               <span className="text-sm theme-text-muted">
                 {locale === "en" ? "Sponsor logo" : "Logo nhà tài trợ"}
               </span>
-              <div className="flex flex-col gap-4 rounded-[1.6rem] border theme-border theme-panel px-4 py-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex flex-col gap-4 rounded-panel border theme-border theme-panel px-4 py-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-[1.25rem] border theme-border bg-white/80 p-3 dark:bg-white/[0.06]">
+                  <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-lg border theme-border bg-white/80 p-3 dark:bg-white/[0.06]">
                     {sponsor.logoSrc ? (
                       <Image
                         src={sponsor.logoSrc}
@@ -5318,7 +5318,7 @@ export function ContentSponsorsEditor() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+                  <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
                     <Upload className="h-4 w-4" />
                     {uploadingSponsorIndex === index
                       ? locale === "en"
@@ -5387,7 +5387,7 @@ export function ContentSponsorsEditor() {
                           ),
                         )
                       }
-                      className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                      className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
                     >
                       <Trash2 className="h-4 w-4" />
                       {locale === "en" ? "Remove logo" : "Gỡ logo"}
@@ -5519,7 +5519,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                   <p className="text-lg font-semibold theme-text-strong">
                     {locale === "en" ? `Slide ${index + 1}` : `Slide ${index + 1}`}
                   </p>
-                  <span className="rounded-full border theme-border bg-white/70 px-3 py-1 text-xs font-medium theme-text-soft">
+                  <span className="rounded-control border theme-border bg-white/70 px-3 py-1 text-xs font-medium theme-text-soft">
                     {slide.id}
                   </span>
                 </div>
@@ -5527,7 +5527,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                   <span className="text-sm theme-text-muted">
                     {locale === "en" ? "Background image" : "Ảnh nền slide"}
                   </span>
-                  <div className="overflow-hidden rounded-[1.5rem] border theme-border bg-white/70 dark:bg-white/[0.05]">
+                  <div className="overflow-hidden rounded-panel border theme-border bg-white/70 dark:bg-white/[0.05]">
                     <div className="relative aspect-[16/7] min-h-[180px] w-full">
                       {slide.image ? (
                         <Image
@@ -5546,7 +5546,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
                       <Upload className="h-4 w-4" />
                       {uploadingHeroSlideIndex === index
                         ? locale === "en"
@@ -5635,7 +5635,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                             }),
                           )
                         }
-                        className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                        className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
                       >
                         <Trash2 className="h-4 w-4" />
                         {locale === "en" ? "Remove image" : "Gỡ ảnh"}
@@ -5771,7 +5771,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                   />
                   <div className="space-y-4">
                     {slide.cards.map((card, cardIndex) => (
-                      <div key={`${slide.id}-card-${cardIndex}`} className="rounded-[1.4rem] border theme-border px-4 py-4">
+                      <div key={`${slide.id}-card-${cardIndex}`} className="rounded-lg border theme-border px-4 py-4">
                         <p className="mb-4 text-sm font-semibold theme-text-strong">
                           {locale === "en" ? `Card ${cardIndex + 1}` : `Thẻ ${cardIndex + 1}`}
                         </p>
@@ -5850,7 +5850,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                   }),
                 )
               }
-              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               {locale === "en" ? "Add testimonial" : "Thêm testimonial"}
@@ -5862,14 +5862,14 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
               <Surface key={testimonial.id} className="space-y-4 px-4 py-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border theme-border bg-white/70 dark:bg-white/[0.05]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border theme-border bg-white/70 dark:bg-white/[0.05]">
                       <Quote className="h-4.5 w-4.5 theme-text-strong" />
                     </span>
                     <div>
                       <p className="text-base font-semibold theme-text-strong">
                         {locale === "en" ? `Testimonial ${index + 1}` : `Testimonial ${index + 1}`}
                       </p>
-                      <p className="text-xs uppercase tracking-[0.18em] theme-text-soft">{testimonial.id}</p>
+                      <p className="text-xs tracking-normal theme-text-soft">{testimonial.id}</p>
                     </div>
                   </div>
                   <button
@@ -5929,7 +5929,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                         )}
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+                        <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
                           <Upload className="h-4 w-4" />
                           {locale === "en" ? "Upload avatar" : "Tải avatar"}
                           <input
@@ -5986,7 +5986,7 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                                 }),
                               )
                             }
-                            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
                           >
                             <Trash2 className="h-4 w-4" />
                             {locale === "en" ? "Remove" : "Gỡ ảnh"}
@@ -6077,8 +6077,8 @@ export function ContentTypeEditor({ typeId }: { typeId: ContentTypeId }) {
                   }
                 />
 
-                <div className="rounded-[1.2rem] border theme-border bg-white/72 px-4 py-4 dark:bg-white/[0.04]">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
+                <div className="rounded-lg border theme-border bg-white/72 px-4 py-4 dark:bg-white/[0.04]">
+                  <div className="flex items-center gap-2 text-xs font-semibold theme-eyebrow">
                     <BriefcaseBusiness className="h-3.5 w-3.5" />
                     {locale === "en" ? "Homepage card preview" : "Preview thẻ trang chủ"}
                   </div>

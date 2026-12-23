@@ -23,7 +23,7 @@ import type {
 } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 const MAX_SEASON_IMAGE_BYTES = 10 * 1024 * 1024;
 export const defaultSeasonContentYears = [
   "2023",
@@ -258,13 +258,13 @@ function LocalizedListEditor({
   minItems?: number;
 }) {
   return (
-    <div className="space-y-4 rounded-[1.25rem] border theme-border px-4 py-4">
+    <div className="space-y-4 rounded-lg border theme-border px-4 py-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p className="text-sm font-semibold theme-text-strong">{title}</p>
         <button
           type="button"
           onClick={onAdd}
-          className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold"
+          className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs font-semibold"
         >
           <Plus className="h-3.5 w-3.5" />
           Add
@@ -273,10 +273,10 @@ function LocalizedListEditor({
       {items.map((item, index) => (
         <div
           key={`${itemLabel}-${index}`}
-          className="space-y-3 rounded-2xl border theme-border theme-panel-subtle px-3 py-3"
+          className="space-y-3 rounded-lg border theme-border theme-panel-subtle px-3 py-3"
         >
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] theme-eyebrow">
+            <p className="text-xs font-semibold theme-eyebrow">
               {itemLabel} {index + 1}
             </p>
             <button
@@ -324,9 +324,9 @@ export function SeasonLinksContentEditor({
               href={`/admin/seasons/${slotYear}`}
               className="block"
             >
-              <div className="group rounded-[1.35rem] border theme-border theme-panel-subtle px-4 py-4 transition hover:border-sky-300/40 hover:bg-[rgba(23,114,208,0.06)]">
+              <div className="group rounded-lg border theme-border theme-panel-subtle px-4 py-4 transition hover:border-sky-300/40 hover:bg-[rgba(23,114,208,0.06)]">
                 <div className="flex items-center gap-3">
-                  <span className="theme-brand-gradient flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]">
+                  <span className="theme-brand-fill flex h-11 w-11 items-center justify-center rounded-lg text-white">
                     <Images className="h-5 w-5" />
                   </span>
                   <div>
@@ -475,14 +475,14 @@ export function SeasonArchiveContentEditor({
           />
           <Link
             href={`/organizer/seasons/${encodeURIComponent(publicSeasonYear)}`}
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold"
           >
             {locale === "en" ? "Open live page" : "Mở trang mùa thi"}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         {imageUploadError ? (
-          <p className="rounded-2xl border border-rose-300/35 bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-600 dark:text-rose-200">
+          <p className="rounded-lg border border-rose-300/35 bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-600 dark:text-rose-200">
             {imageUploadError}
           </p>
         ) : null}
@@ -495,11 +495,11 @@ export function SeasonArchiveContentEditor({
         />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)]">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="space-y-3 rounded-[1.35rem] border theme-border theme-panel-subtle p-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <div className="space-y-3 rounded-lg border theme-border theme-panel-subtle p-3">
+              <p className="text-xs font-semibold theme-eyebrow">
                 {locale === "en" ? "Detail hero" : "Hero trang chi tiết"}
               </p>
-              <div className="overflow-hidden rounded-[1.1rem] border theme-border theme-panel-subtle">
+              <div className="overflow-hidden rounded-control border theme-border theme-panel-subtle">
                 <div className="relative aspect-[4/3]">
                   {story.image ? (
                     <Image
@@ -517,7 +517,7 @@ export function SeasonArchiveContentEditor({
                   )}
                 </div>
               </div>
-              <label className="theme-button-secondary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+              <label className="theme-button-secondary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
                 <Upload className="h-4 w-4" />
                 {uploadingImageKey === "hero"
                   ? locale === "en"
@@ -565,13 +565,13 @@ export function SeasonArchiveContentEditor({
                 />
               </label>
             </div>
-            <div className="space-y-3 rounded-[1.35rem] border theme-border theme-panel-subtle p-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <div className="space-y-3 rounded-lg border theme-border theme-panel-subtle p-3">
+              <p className="text-xs font-semibold theme-eyebrow">
                 {locale === "en"
                   ? "Competition featured image"
                   : "Ảnh nổi bật trên trang cuộc thi"}
               </p>
-              <div className="overflow-hidden rounded-[1.1rem] border theme-border theme-panel-subtle">
+              <div className="overflow-hidden rounded-control border theme-border theme-panel-subtle">
                 <div className="relative aspect-[4/3]">
                   {story.featuredImage || story.image ? (
                     <Image
@@ -591,7 +591,7 @@ export function SeasonArchiveContentEditor({
                   )}
                 </div>
               </div>
-              <label className="theme-button-secondary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+              <label className="theme-button-secondary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
                 <Upload className="h-4 w-4" />
                 {uploadingImageKey === "featured"
                   ? locale === "en"
@@ -819,7 +819,7 @@ export function SeasonArchiveContentEditor({
           {archive.stats.map((stat, statIndex) => (
             <div
               key={`season-stat-${statIndex}`}
-              className="rounded-[1.25rem] border theme-border px-4 py-4"
+              className="rounded-lg border theme-border px-4 py-4"
             >
               <div className="grid gap-4 md:grid-cols-[140px_minmax(0,1fr)]">
                 <label className="space-y-2">
@@ -879,7 +879,7 @@ export function SeasonArchiveContentEditor({
                 }),
               )
             }
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             {locale === "en" ? "Add team" : "Thêm đội"}
@@ -976,7 +976,7 @@ export function SeasonArchiveContentEditor({
                   )
                 }
               />
-              <div className="space-y-3 rounded-[1.25rem] border theme-border px-4 py-4">
+              <div className="space-y-3 rounded-lg border theme-border px-4 py-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-semibold theme-text-strong">
                     {locale === "en" ? "Members" : "Thành viên"}
@@ -996,7 +996,7 @@ export function SeasonArchiveContentEditor({
                         }),
                       )
                     }
-                    className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold"
+                    className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-3 py-2 text-xs font-semibold"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     {locale === "en" ? "Add member" : "Thêm thành viên"}
@@ -1006,7 +1006,7 @@ export function SeasonArchiveContentEditor({
                   {team.members.map((member, memberIndex) => (
                     <div
                       key={`team-${teamIndex}-member-${memberIndex}`}
-                      className="grid gap-3 rounded-2xl border theme-border theme-panel-subtle px-3 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_40px]"
+                      className="grid gap-3 rounded-lg border theme-border theme-panel-subtle px-3 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_40px]"
                     >
                       {(["name", "university", "major"] as const).map(
                         (field) => (
@@ -1087,7 +1087,7 @@ export function SeasonArchiveContentEditor({
                 }),
               )
             }
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             {locale === "en" ? "Add photo" : "Thêm ảnh"}
@@ -1097,11 +1097,11 @@ export function SeasonArchiveContentEditor({
           {archive.photoSlides.map((slide, slideIndex) => (
             <div
               key={`season-slide-${slideIndex}`}
-              className="rounded-[1.35rem] border theme-border px-4 py-4"
+              className="rounded-lg border theme-border px-4 py-4"
             >
               <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                 <div className="space-y-3">
-                  <div className="overflow-hidden rounded-2xl border theme-border theme-panel-subtle">
+                  <div className="overflow-hidden rounded-lg border theme-border theme-panel-subtle">
                     <div className="relative aspect-[4/3]">
                       {slide.image ? (
                         <Image
@@ -1120,7 +1120,7 @@ export function SeasonArchiveContentEditor({
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold">
+                    <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-3 py-2 text-xs font-semibold">
                       <Upload className="h-3.5 w-3.5" />
                       {uploadingImageKey === `slide-${slideIndex}`
                         ? locale === "en"
@@ -1172,7 +1172,7 @@ export function SeasonArchiveContentEditor({
                           }),
                         )
                       }
-                      className="theme-button-danger inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                      className="theme-button-danger inline-flex items-center gap-2 rounded-control px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       {locale === "en" ? "Delete" : "Xóa"}

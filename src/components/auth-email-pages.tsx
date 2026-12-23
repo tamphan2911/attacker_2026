@@ -30,12 +30,12 @@ function AuthFlowShell({
 }
 
 function fieldClassName() {
-  return "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  return "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 }
 
 function AuthWarningMessage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[1.35rem] border border-amber-500/22 bg-[linear-gradient(135deg,rgba(251,191,36,0.18),rgba(245,158,11,0.08))] px-4 py-3 text-sm leading-7 text-slate-950 shadow-[0_16px_34px_rgba(245,158,11,0.08)] dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-50 dark:shadow-none">
+    <div className="rounded-lg border border-amber-500/22 bg-amber-400/15 px-4 py-3 text-sm leading-7 text-slate-950 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-50 dark:shadow-none">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-500/24 bg-amber-400/18 text-amber-700 dark:border-amber-200/18 dark:bg-amber-200/10 dark:text-amber-100">
           <TriangleAlert className="h-4 w-4" />
@@ -132,9 +132,9 @@ export function AuthCheckEmailPage() {
       description={description}
     >
       <div className="space-y-5">
-        <div className="rounded-[1.7rem] border theme-border bg-white/74 px-5 py-5 dark:bg-white/[0.05]">
+        <div className="rounded-panel border theme-border bg-white/74 px-5 py-5 dark:bg-white/[0.05]">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-500/18 bg-sky-500/10">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/18 bg-sky-500/10">
               <Mail className="h-4.5 w-4.5 text-sky-600 dark:text-sky-200" />
             </span>
             <div className="min-w-0">
@@ -174,7 +174,7 @@ export function AuthCheckEmailPage() {
                 type="button"
                 disabled={!email.trim() || isBusy}
                 onClick={() => void handleResend()}
-                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RotateCcw className="h-4 w-4" />
                 {isBusy
@@ -198,14 +198,14 @@ export function AuthCheckEmailPage() {
         <div className="flex flex-wrap gap-3 pt-3 sm:pt-4">
           <Link
             href="/auth"
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Back to sign in" : "Quay lại đăng nhập"}
           </Link>
           {intent === "reset" ? (
             <Link
               href="/auth/reset-password"
-              className="inline-flex items-center gap-2 rounded-full border border-sky-500/22 bg-sky-500/[0.08] px-5 py-3 text-sm font-semibold text-sky-700 transition hover:border-sky-500/34 hover:bg-sky-500/[0.12] active:scale-[0.98] dark:text-sky-100"
+              className="inline-flex items-center gap-2 rounded-control border border-sky-500/22 bg-sky-500/[0.08] px-5 py-3 text-sm font-semibold text-sky-700 transition hover:border-sky-500/34 hover:bg-sky-500/[0.12] active:scale-[0.98] dark:text-sky-100"
             >
               {locale === "en" ? "Request another reset link" : "Yêu cầu liên kết mới"}
               <ArrowRight className="h-4 w-4" />
@@ -303,7 +303,7 @@ export function AuthActivatePage() {
       <div className="space-y-5">
         <Surface className="px-5 py-5">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-900/8 bg-slate-950/[0.03] dark:border-white/10 dark:bg-white/[0.05]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-900/8 bg-slate-950/[0.03] dark:border-white/10 dark:bg-white/[0.05]">
               {current.icon}
             </span>
             <div>
@@ -324,7 +324,7 @@ export function AuthActivatePage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/auth"
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
             <ArrowRight className="h-4 w-4" />
@@ -332,7 +332,7 @@ export function AuthActivatePage() {
           {status !== "success" ? (
             <Link
               href="/auth/check-email?intent=activation"
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
             >
               {locale === "en" ? "Open check-email page" : "Mở trang kiểm tra email"}
             </Link>
@@ -407,7 +407,7 @@ export function PasswordResetRequestPage() {
           <button
             type="submit"
             disabled={isBusy}
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Mail className="h-4 w-4" />
             {isBusy
@@ -420,7 +420,7 @@ export function PasswordResetRequestPage() {
           </button>
           <Link
             href="/auth"
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Back to sign in" : "Quay lại đăng nhập"}
           </Link>
@@ -508,7 +508,7 @@ export function PasswordResetConfirmPage() {
         {(status === "expired" || status === "invalid") ? (
           <Surface className="px-5 py-5">
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-500/18 bg-amber-500/10">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/18 bg-amber-500/10">
                 <TriangleAlert className="h-4.5 w-4.5 text-amber-600 dark:text-amber-200" />
               </span>
               <div>
@@ -535,7 +535,7 @@ export function PasswordResetConfirmPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <label className="space-y-2">
               <span className="text-sm theme-text-muted">{locale === "en" ? "New password" : "Mật khẩu mới"}</span>
-              <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+              <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                 <LockKeyhole className="mr-3 h-4 w-4 theme-text-faint" />
                 <input
                   type="password"
@@ -551,7 +551,7 @@ export function PasswordResetConfirmPage() {
               <span className="text-sm theme-text-muted">
                 {locale === "en" ? "Confirm password" : "Xác nhận mật khẩu"}
               </span>
-              <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+              <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                 <ShieldCheck className="mr-3 h-4 w-4 theme-text-faint" />
                 <input
                   type="password"
@@ -567,7 +567,7 @@ export function PasswordResetConfirmPage() {
               <button
                 type="submit"
                 disabled={isBusy}
-                className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <LockKeyhole className="h-4 w-4" />
                 {isBusy
@@ -580,7 +580,7 @@ export function PasswordResetConfirmPage() {
               </button>
               <Link
                 href="/auth/reset-password"
-                className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
               >
                 {locale === "en" ? "Request a new link" : "Yêu cầu liên kết mới"}
               </Link>
@@ -590,7 +590,7 @@ export function PasswordResetConfirmPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/auth"
-              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
             >
               {locale === "en" ? "Back to sign in" : "Quay lại đăng nhập"}
               <ArrowRight className="h-4 w-4" />

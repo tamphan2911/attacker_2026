@@ -268,16 +268,16 @@ function Round1ConfirmDialog({
   const isStart = mode === "start";
 
   return (
-    <div className="fixed inset-0 z-[90] overflow-y-auto bg-[rgba(7,18,35,0.56)] px-4 py-5 backdrop-blur-sm md:px-6 md:py-8">
+    <div className="fixed inset-0 z-[90] overflow-y-auto bg-[rgba(7,18,35,0.56)] px-4 py-5 md:px-6 md:py-8">
       <div className="mx-auto flex min-h-full w-full max-w-[52rem] items-center justify-center">
-        <div className="theme-card-shadow flex w-full max-h-[calc(100vh-2.5rem)] flex-col overflow-hidden rounded-[2rem] border theme-border bg-[rgba(255,255,255,0.98)] shadow-[0_28px_70px_rgba(10,22,40,0.2)] dark:bg-[rgba(10,20,36,0.98)] md:max-h-[calc(100vh-4rem)]">
-        <div className="flex items-start justify-between gap-4 border-b theme-border bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(234,244,255,0.94))] px-6 py-5 dark:bg-[linear-gradient(135deg,rgba(12,26,47,0.98),rgba(15,39,72,0.92))]">
+        <div className="flex w-full max-h-[calc(100vh-2.5rem)] flex-col overflow-hidden rounded-panel border theme-border bg-[rgba(255,255,255,0.98)] dark:bg-[rgba(10,20,36,0.98)] md:max-h-[calc(100vh-4rem)]">
+        <div className="flex items-start justify-between gap-4 border-b theme-border bg-[var(--panel-subtle)] px-6 py-5 dark:bg-[var(--panel-subtle)]">
           <div className="space-y-3">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-[1.2rem] border border-sky-700/16 bg-[linear-gradient(135deg,rgba(37,99,235,0.14),rgba(14,165,233,0.16))] text-sky-700 dark:border-sky-300/16 dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.22),rgba(37,99,235,0.18))] dark:text-sky-100">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-sky-700/16 bg-[var(--brand-tint)] text-sky-700 dark:border-sky-300/16 dark:bg-blue-400/10 dark:text-sky-100">
               {isStart ? <Play className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
             </span>
             <div>
-              <p className="theme-eyebrow text-[0.68rem] font-semibold uppercase tracking-[0.3em]">
+              <p className="theme-eyebrow text-[0.68rem] font-semibold tracking-normal">
                 {isStart
                   ? locale === "en"
                     ? "Round 1 check"
@@ -310,9 +310,9 @@ function Round1ConfirmDialog({
 
         <div className="space-y-4 overflow-y-auto px-6 py-6">
           {blockingWarning ? (
-            <div className="round1-warning-card rounded-[1.5rem] px-4 py-4">
+            <div className="round1-warning-card rounded-panel px-4 py-4">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-current/18 bg-current/10">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-current/18 bg-current/10">
                   <AlertTriangle className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
@@ -324,9 +324,9 @@ function Round1ConfirmDialog({
           ) : null}
 
           {error ? (
-            <div className="rounded-[1.5rem] border border-rose-700/24 bg-[linear-gradient(135deg,rgba(255,241,242,0.98),rgba(255,228,230,0.94))] px-4 py-4 text-rose-950 shadow-[0_16px_38px_rgba(225,29,72,0.1)] dark:border-rose-300/22 dark:bg-[linear-gradient(135deg,rgba(127,29,29,0.34),rgba(136,19,55,0.24))] dark:text-rose-100">
+            <div className="rounded-panel border border-rose-700/24 bg-rose-500/10 px-4 py-4 text-rose-950 dark:border-rose-300/22 dark:bg-rose-400/10 dark:text-rose-100">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-rose-700/18 bg-rose-400/18 dark:border-rose-200/18 dark:bg-rose-300/12">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rose-700/18 bg-rose-400/18 dark:border-rose-200/18 dark:bg-rose-300/12">
                   <AlertTriangle className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
@@ -340,20 +340,20 @@ function Round1ConfirmDialog({
           ) : null}
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
+            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <p className="whitespace-nowrap text-[0.68rem] font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Answered" : "Đã trả lời"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">{answeredCount}</p>
             </div>
-            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
+            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <p className="whitespace-nowrap text-[0.68rem] font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Remaining" : "Chưa trả lời"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">{unansweredCount}</p>
             </div>
-            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-soft">
+            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+              <p className="whitespace-nowrap text-[0.68rem] font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Question total" : "Tổng số câu"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">{totalCount}</p>
@@ -387,23 +387,23 @@ function Round1ConfirmDialog({
             ).map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-3 overflow-x-auto rounded-[1.4rem] border theme-border theme-panel px-4 py-3.5 text-sm leading-6 theme-text-body"
+                className="flex items-center gap-3 overflow-x-auto rounded-lg border theme-border theme-panel px-4 py-3.5 text-sm leading-6 theme-text-body"
               >
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[linear-gradient(135deg,#1772d0,#0ea5e9)]" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--action)]" />
                 <span className="whitespace-nowrap">{item}</span>
               </div>
             ))}
           </div>
 
           {essayWarning ? (
-            <div className="rounded-[1.4rem] border border-amber-500/35 bg-amber-500/12 px-4 py-3.5 text-sm leading-7 text-amber-900 shadow-[0_14px_32px_rgba(245,158,11,0.08)] dark:border-amber-300/24 dark:bg-amber-300/14 dark:text-amber-100">
+            <div className="rounded-lg border border-amber-500/35 bg-amber-500/12 px-4 py-3.5 text-sm leading-7 text-amber-900 dark:border-amber-300/24 dark:bg-amber-300/14 dark:text-amber-100">
               {locale === "en"
                 ? `Essay answers cannot exceed ${ROUND1_ESSAY_WORD_LIMIT} words before manual submission.`
                 : `Mỗi câu tự luận không được vượt quá ${ROUND1_ESSAY_WORD_LIMIT} từ trước khi nộp thủ công.`}
             </div>
           ) : null}
 
-          <div className="overflow-x-auto rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-3.5 text-sm leading-6 theme-text-muted">
+          <div className="overflow-x-auto rounded-lg border theme-border theme-panel-subtle px-4 py-3.5 text-sm leading-6 theme-text-muted">
             <span className="whitespace-nowrap">
               {locale === "en"
                 ? `Technical support: ${contactInfo.email} · ${ROUND1_SUPPORT_PHONE}`
@@ -417,7 +417,7 @@ function Round1ConfirmDialog({
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="inline-flex items-center justify-center rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-50"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
@@ -425,7 +425,7 @@ function Round1ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={pending || Boolean(blockingWarning)}
-            className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : isStart ? <Play className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
             {isStart
@@ -1141,7 +1141,7 @@ export function Round1ExamPage() {
         />
         <Link
           href="/auth"
-          className="theme-button-primary mt-6 inline-flex rounded-[1.4rem] px-5 py-3 text-sm font-semibold"
+          className="theme-button-primary mt-6 inline-flex rounded-lg px-5 py-3 text-sm font-semibold"
         >
           {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
         </Link>
@@ -1259,24 +1259,24 @@ export function Round1ExamPage() {
             }
           />
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Objective score" : "Điểm trắc nghiệm"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">
                 {`${existingSubmission.objectiveScore} / ${ROUND1_OBJECTIVE_MAX_SCORE}`}
               </p>
             </div>
-            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Essay score" : "Điểm tự luận"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">
                 {existingSubmission.essayScore == null ? (locale === "en" ? "Pending" : "Đang chờ") : `${existingSubmission.essayScore} / ${ROUND1_ESSAY_MAX_SCORE}`}
               </p>
             </div>
-            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Total score" : "Tổng điểm"}
               </p>
               <p className="mt-2 text-2xl font-semibold theme-text-strong">
@@ -1285,11 +1285,11 @@ export function Round1ExamPage() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/dashboard#round1-result" className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
+            <Link href="/dashboard#round1-result" className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold">
               <ArrowRight className="h-4 w-4" />
               {locale === "en" ? "Open Round 1 result in Team Workspace" : "Mở kết quả Vòng 1 trong Đội thi"}
             </Link>
-            <Link href="/dashboard" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+            <Link href="/dashboard" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Back to Team Workspace" : "Quay lại Đội thi"}
             </Link>
           </div>
@@ -1311,10 +1311,10 @@ export function Round1ExamPage() {
           }
         />
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/dashboard" className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold">
+          <Link href="/dashboard" className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold">
             {locale === "en" ? "Open Team Workspace" : "Mở Đội thi"}
           </Link>
-          <Link href="/admin/round-1" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+          <Link href="/admin/round-1" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
             {locale === "en" ? "Open Round 1 admin" : "Mở admin Vòng 1"}
           </Link>
         </div>
@@ -1334,7 +1334,7 @@ export function Round1ExamPage() {
               : "Vòng 1 là bài thi cá nhân, nhưng chỉ thành viên hoặc đội trưởng của một đội mới được tham gia."
           }
         />
-        <Link href="/dashboard" className="theme-button-primary mt-6 inline-flex rounded-full px-5 py-3 text-sm font-semibold">
+        <Link href="/dashboard" className="theme-button-primary mt-6 inline-flex rounded-control px-5 py-3 text-sm font-semibold">
           {locale === "en" ? "Go to Team Workspace" : "Đến Đội thi"}
         </Link>
       </Surface>
@@ -1360,7 +1360,7 @@ export function Round1ExamPage() {
           />
           <div className="mt-6 flex flex-wrap gap-3">
             <StatusPill tone="success">{pickCompetitionStateLabel(locale, currentCompetitionState)}</StatusPill>
-            <Link href="/dashboard" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+            <Link href="/dashboard" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Back to Team Workspace" : "Quay lại Đội thi"}
             </Link>
           </div>
@@ -1390,7 +1390,7 @@ export function Round1ExamPage() {
                 {formatDateRangeLabel(locale, round1Window.startDate, round1Window.endDate, round1Window.startTime, round1Window.endTime)}
               </StatusPill>
             ) : null}
-            <Link href="/dashboard" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+            <Link href="/dashboard" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Back to Team Workspace" : "Quay lại Đội thi"}
             </Link>
           </div>
@@ -1420,7 +1420,7 @@ export function Round1ExamPage() {
                 ? "Team lock required"
                 : "Bắt buộc khóa đội"}
             </StatusPill>
-            <Link href="/dashboard#round1-lock" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+            <Link href="/dashboard#round1-lock" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Open team lock" : "Mở phần khóa đội"}
             </Link>
           </div>
@@ -1449,7 +1449,7 @@ export function Round1ExamPage() {
               ? `${currentTeam?.memberIds.length ?? 0}/${TEAM_MIN_MEMBERS} required members`
               : `${currentTeam?.memberIds.length ?? 0}/${TEAM_MIN_MEMBERS} thanh vien bat buoc`}
           </StatusPill>
-          <Link href="/dashboard" className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
+          <Link href="/dashboard" className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong">
             {locale === "en" ? "Invite more members" : "Mời thêm thành viên"}
           </Link>
         </div>
@@ -1467,15 +1467,15 @@ export function Round1ExamPage() {
           </Link>
 
           {pageError ? (
-            <div className="round1-warning-card rounded-[1.5rem] px-5 py-4 text-sm leading-7">
+            <div className="round1-warning-card rounded-panel px-5 py-4 text-sm leading-7">
               {pageError}
             </div>
           ) : null}
 
           <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
           <Surface className="overflow-hidden px-0 py-0">
-            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(8,47,73,0.18),rgba(23,114,208,0.14),rgba(14,165,233,0.08))] px-6 py-8 md:px-8 md:py-9">
-              <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.32em]">
+            <div className="border-b theme-border bg-[var(--brand-tint)] px-6 py-8 md:px-8 md:py-9">
+              <p className="theme-eyebrow text-sm font-semibold">
                 {locale === "en" ? "Round 1 individual test" : "Bài thi cá nhân Vòng 1"}
               </p>
               <h1 className="theme-heading mt-4 max-w-4xl text-3xl font-semibold theme-text-strong md:text-[3rem] md:leading-[1.06]">
@@ -1537,8 +1537,8 @@ export function Round1ExamPage() {
                         : "Khi đã bắt đầu, đồng hồ vẫn tiếp tục chạy. Tải lại trang không làm dừng bài thi và cùng một sinh viên không thể đặt lại hay làm lại lượt thi.",
                   },
                 ].map((item) => (
-                  <div key={item.title} className="flex items-start gap-4 rounded-[1.6rem] border theme-border theme-panel px-5 py-5">
-                    <div className="theme-panel-strong rounded-[1.1rem] border theme-border p-3">
+                  <div key={item.title} className="flex items-start gap-4 rounded-panel border theme-border theme-panel px-5 py-5">
+                    <div className="theme-panel-strong rounded-control border theme-border p-3">
                       {item.icon}
                     </div>
                     <div className="min-w-0">
@@ -1549,8 +1549,8 @@ export function Round1ExamPage() {
                 ))}
               </div>
 
-              <div className="rounded-[1.8rem] border theme-border theme-panel-subtle px-5 py-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-text-soft">
+              <div className="rounded-panel border theme-border theme-panel-subtle px-5 py-5">
+                <p className="text-xs font-semibold tracking-normal theme-text-soft">
                   {locale === "en" ? "Exam flow" : "Lưu ý"}
                 </p>
                 <div className="mt-5 space-y-4">
@@ -1581,7 +1581,7 @@ export function Round1ExamPage() {
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex gap-4">
-                      <div className="theme-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] text-sm font-semibold text-white">
+                      <div className="theme-brand-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold text-white">
                         {item.step}
                       </div>
                       <div className="min-w-0">
@@ -1596,10 +1596,10 @@ export function Round1ExamPage() {
           </Surface>
 
           <Surface className="px-6 py-6 md:px-7 md:py-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-text-soft">
+            <p className="text-xs font-semibold tracking-normal theme-text-soft">
               {locale === "en" ? "Ready to enter" : "Sẵn sàng vào thi"}
             </p>
-            <div className="mt-5 rounded-[1.8rem] border theme-border theme-panel px-5 py-5">
+            <div className="mt-5 rounded-panel border theme-border theme-panel px-5 py-5">
               <p className="text-lg font-semibold theme-text-strong">{currentUser.name}</p>
               <p className="mt-2 text-sm theme-text-soft">
                 {participantTeamRoleLabel} · {currentUser.university}
@@ -1611,8 +1611,8 @@ export function Round1ExamPage() {
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-              <div className="rounded-[1.45rem] border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs uppercase tracking-[0.2em] theme-text-soft">
+              <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs tracking-normal theme-text-soft">
                   {locale === "en" ? "Objective scoring" : "Điểm trắc nghiệm"}
                 </p>
                 <p className="mt-3 text-2xl font-semibold theme-text-strong">
@@ -1624,8 +1624,8 @@ export function Round1ExamPage() {
                     : `${ROUND1_OBJECTIVE_TOTAL} câu x 2 điểm`}
                 </p>
               </div>
-              <div className="rounded-[1.45rem] border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs uppercase tracking-[0.2em] theme-text-soft">
+              <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs tracking-normal theme-text-soft">
                   {locale === "en" ? "Essay scoring" : "Điểm tự luận"}
                 </p>
                 <p className="mt-3 text-2xl font-semibold theme-text-strong">
@@ -1646,7 +1646,7 @@ export function Round1ExamPage() {
                 setDialogMode("start");
               }}
               disabled={dialogPending}
-              className="theme-button-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[1.5rem] px-5 py-3.5 text-sm font-semibold"
+              className="theme-button-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-panel px-5 py-3.5 text-sm font-semibold"
             >
               {dialogPending && dialogMode === "start" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
               {locale === "en" ? "Start Round 1 exam" : "Bắt đầu bài thi Vòng 1"}
@@ -1656,7 +1656,7 @@ export function Round1ExamPage() {
                 ? "You have one official attempt only. If a technical problem appears after the exam starts, contact the organizer immediately."
                 : "Bạn chỉ có một lượt thi chính thức. Nếu có sự cố kỹ thuật sau khi bài thi bắt đầu, hãy liên hệ ban tổ chức ngay."}
             </p>
-            <div className="mt-4 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted">
+            <div className="mt-4 rounded-panel border theme-border theme-panel-subtle px-4 py-4 text-sm leading-7 theme-text-muted">
               {locale === "en"
                 ? `Technical support: ${contactInfo.email} · ${ROUND1_SUPPORT_PHONE}`
                 : `Hỗ trợ kỹ thuật: ${contactInfo.email} hoặc hotline: ${ROUND1_SUPPORT_PHONE}`}
@@ -1688,10 +1688,10 @@ export function Round1ExamPage() {
             },
           ].map((item) => (
             <Surface key={item.label} className="px-5 py-5">
-              <div className="inline-flex rounded-2xl border theme-border-strong theme-panel-strong p-3">
+              <div className="inline-flex rounded-lg border theme-border-strong theme-panel-strong p-3">
                 {item.icon}
               </div>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-sky-200/80">
+              <p className="mt-4 text-xs font-semibold tracking-normal text-sky-200/80">
                 {item.label}
               </p>
               <p className="mt-4 text-4xl font-semibold theme-text-strong">{item.value}</p>
@@ -1729,7 +1729,7 @@ export function Round1ExamPage() {
       {session && !existingSubmission ? (
         <>
           {captureWarning ? (
-            <div className="round1-warning-card pointer-events-none fixed bottom-5 right-5 z-[75] max-w-sm rounded-[1.4rem] px-4 py-3.5 text-sm leading-7">
+            <div className="round1-warning-card pointer-events-none fixed bottom-5 right-5 z-[75] max-w-sm rounded-lg px-4 py-3.5 text-sm leading-7">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0" />
                 <p>{captureWarning}</p>
@@ -1760,7 +1760,7 @@ export function Round1ExamPage() {
       </div>
 
       {pageError ? (
-        <div className="round1-warning-card rounded-[1.5rem] px-5 py-4 text-sm leading-7">
+        <div className="round1-warning-card rounded-panel px-5 py-4 text-sm leading-7">
           {pageError}
         </div>
       ) : null}
@@ -1768,7 +1768,7 @@ export function Round1ExamPage() {
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Surface className="px-6 py-6 md:px-8 md:py-8">
           <div className="border-b theme-border pb-6">
-            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.32em]">
+            <p className="theme-eyebrow text-sm font-semibold">
               {locale === "en" ? "Round 1 in progress" : "Đang thi Vòng 1"}
             </p>
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -1784,8 +1784,8 @@ export function Round1ExamPage() {
                     : "Mỗi lần chỉ hiển thị 1 câu hỏi. Hãy dùng mũi tên hoặc bảng số câu hỏi để nhảy đến bất kỳ vị trí nào trong đề. Phần trắc nghiệm được đảo ngẫu nhiên, còn 2 câu tự luận luôn nằm ở cuối đề."}
                 </p>
               </div>
-              <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+              <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs tracking-normal theme-text-soft">
                   {locale === "en" ? "Completion" : "Tiến độ"}
                 </p>
                 <p className="mt-3 text-3xl font-semibold theme-text-strong">{completionPercent}%</p>
@@ -1794,11 +1794,11 @@ export function Round1ExamPage() {
             <div className="mt-6">
               <div className="h-2.5 overflow-hidden rounded-full bg-[rgba(23,114,208,0.08)]">
                 <div
-                  className="theme-brand-gradient h-full rounded-full transition-[width] duration-300"
+                  className="theme-brand-fill h-full rounded-full transition-[width] duration-300"
                   style={{ width: `${completionPercent}%` }}
                 />
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs uppercase tracking-[0.2em] theme-text-soft">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs tracking-normal theme-text-soft">
                 <span>{locale === "en" ? "Objective block" : "Phần trắc nghiệm"} · {objectiveAnsweredCount}/{ROUND1_OBJECTIVE_TOTAL}</span>
                 <span>{locale === "en" ? "Essay block" : "Phần tự luận"} · {essayAnsweredCount}/{ROUND1_ESSAY_TOTAL}</span>
               </div>
@@ -1821,7 +1821,7 @@ export function Round1ExamPage() {
 	              </p>
 
 	              {currentQuestion.type === "essay" ? (
-	                <div className="mt-5 rounded-[1.35rem] border border-sky-700/18 bg-[linear-gradient(135deg,rgba(224,242,254,0.9),rgba(219,234,254,0.72))] px-4 py-3.5 text-sm leading-7 text-slate-900 shadow-[0_14px_34px_rgba(14,116,144,0.08)] dark:border-sky-300/18 dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.16),rgba(37,99,235,0.12))] dark:text-sky-100">
+	                <div className="mt-5 rounded-lg border border-sky-700/18 bg-[var(--brand-tint)] px-4 py-3.5 text-sm leading-7 text-slate-900 dark:border-sky-300/18 dark:bg-blue-400/10 dark:text-sky-100">
 	                  {locale === "en"
 	                    ? `Present your ideas clearly and do not exceed ${round1WordLimit} words.`
 	                    : `Trình bày rõ ý và không được vượt quá ${round1WordLimit} từ.`}
@@ -1853,7 +1853,7 @@ export function Round1ExamPage() {
                               : current,
                           )
                         }
-                        className={`w-full rounded-[1.5rem] border px-5 py-4 text-left transition ${
+                        className={`w-full rounded-panel border px-5 py-4 text-left transition ${
                           isSelected
                             ? "border-[rgba(23,114,208,0.45)] bg-[rgba(23,114,208,0.12)]"
                             : "theme-border theme-panel hover:bg-[rgba(23,114,208,0.05)]"
@@ -1910,7 +1910,7 @@ export function Round1ExamPage() {
                             };
                           })
                         }
-                        className={`w-full rounded-[1.5rem] border px-5 py-4 text-left transition ${
+                        className={`w-full rounded-panel border px-5 py-4 text-left transition ${
                           isSelected
                             ? "border-[rgba(23,114,208,0.45)] bg-[rgba(23,114,208,0.12)]"
                             : "theme-border theme-panel hover:bg-[rgba(23,114,208,0.05)]"
@@ -1925,7 +1925,7 @@ export function Round1ExamPage() {
                               {pickRound1QuestionText(option.text)}
                             </p>
                             {isSelected ? (
-                              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                              <p className="mt-2 text-xs font-semibold tracking-normal text-cyan-200">
                                 {locale === "en" ? "Selected" : "Đã chọn"}
                               </p>
                             ) : null}
@@ -1949,7 +1949,7 @@ export function Round1ExamPage() {
                   {currentQuestion.pairingItems.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-[1.5rem] border theme-border theme-panel px-5 py-5"
+                      className="rounded-panel border theme-border theme-panel px-5 py-5"
                     >
                       <div className="flex items-start gap-4">
                         <div className="theme-panel-strong flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border text-sm font-semibold theme-text-strong">
@@ -1960,7 +1960,7 @@ export function Round1ExamPage() {
                             {pickRound1QuestionText(item.prompt)}
                           </p>
                           <label className="mt-4 block space-y-2">
-                            <span className="text-xs uppercase tracking-[0.18em] theme-text-soft">
+                            <span className="text-xs tracking-normal theme-text-soft">
                               {locale === "en" ? "Select a match" : "Chọn cặp phù hợp"}
                             </span>
                             <select
@@ -1983,7 +1983,7 @@ export function Round1ExamPage() {
                                     : current,
                                 )
                               }
-                              className="theme-admin-select theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
+                              className="theme-admin-select theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none"
                             >
                               <option value="">
                                 {locale === "en" ? "Choose one option" : "Chọn một lựa chọn"}
@@ -2045,10 +2045,10 @@ export function Round1ExamPage() {
                       event.preventDefault();
                       showEssayPasteWarning();
                     }}
-                    className="theme-placeholder w-full rounded-[1.5rem] border theme-border theme-panel px-5 py-4 text-sm leading-7 theme-text-strong outline-none"
+                    className="theme-placeholder w-full rounded-panel border theme-border theme-panel px-5 py-4 text-sm leading-7 theme-text-strong outline-none"
                   />
                   {essayPasteWarning ? (
-                    <div className="round1-warning-card rounded-[1.35rem] px-4 py-3.5 text-sm leading-7">
+                    <div className="round1-warning-card rounded-lg px-4 py-3.5 text-sm leading-7">
                       <div className="flex items-start gap-3">
                         <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0" />
                         <p className="font-medium">{essayPasteWarning}</p>
@@ -2056,7 +2056,7 @@ export function Round1ExamPage() {
                     </div>
                   ) : null}
                   {essayWordLimitWarning ? (
-                    <div className="round1-warning-card rounded-[1.35rem] px-4 py-3.5 text-sm leading-7">
+                    <div className="round1-warning-card rounded-lg px-4 py-3.5 text-sm leading-7">
                       <div className="flex items-start gap-3">
                         <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0" />
                         <p className="font-medium">{essayWordLimitWarning}</p>
@@ -2070,7 +2070,7 @@ export function Round1ExamPage() {
                         : `Hãy giữ câu trả lời trong giới hạn ${round1WordLimit} từ.`}
                     </p>
                     <div
-                      className={`inline-flex items-center justify-end gap-2 self-end rounded-full border px-3.5 py-2 text-xs font-semibold shadow-[0_10px_24px_rgba(15,23,42,0.06)] ${
+                      className={`inline-flex items-center justify-end gap-2 self-end rounded-control border px-3.5 py-2 text-xs font-semibold ${
                         currentEssayRemainingWords === 0 || currentEssayExceedsLimit
                           ? "border-amber-500/28 bg-amber-500/12 text-amber-900 dark:border-amber-300/22 dark:bg-amber-300/12 dark:text-amber-100"
                           : "border-sky-500/20 bg-white/76 text-slate-800 dark:border-sky-300/18 dark:bg-white/8 dark:text-sky-100"
@@ -2087,7 +2087,7 @@ export function Round1ExamPage() {
                     </div>
                   </div>
                   {currentEssayAiGuard.shouldWarn ? (
-                    <div className="round1-warning-card rounded-[1.35rem] px-4 py-3.5 text-sm leading-7">
+                    <div className="round1-warning-card rounded-lg px-4 py-3.5 text-sm leading-7">
                       <div className="flex items-start gap-3">
                         <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0" />
                         <div className="space-y-1.5">
@@ -2119,14 +2119,14 @@ export function Round1ExamPage() {
                   type="button"
                   disabled={session.currentQuestionIndex === 0}
                   onClick={() => navigateToQuestion(session.currentQuestionIndex - 1)}
-                  className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {locale === "en" ? "Previous question" : "Câu trước"}
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateToQuestion(session.currentQuestionIndex + 1)}
-                  className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                  className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
                 >
                   {session.currentQuestionIndex === session.questions.length - 1
                     ? locale === "en"
@@ -2145,22 +2145,22 @@ export function Round1ExamPage() {
         <div className="space-y-4 xl:sticky xl:top-28 xl:self-start">
           <Surface className="overflow-hidden px-6 py-6">
             <div
-              className={`rounded-[1.8rem] border px-5 py-5 ${
+              className={`rounded-panel border px-5 py-5 ${
                 theme === "dark"
                   ? remainingSeconds <= 300
-                    ? "border-amber-300/18 bg-[linear-gradient(135deg,rgba(245,158,11,0.24),rgba(148,64,0,0.18))]"
-                    : "border-sky-300/18 bg-[linear-gradient(135deg,rgba(23,114,208,0.22),rgba(8,47,73,0.2))]"
+                    ? "border-amber-300/18 bg-amber-400/15"
+                    : "border-sky-300/18 bg-[var(--brand-tint)]"
                   : remainingSeconds <= 300
-                    ? "border-amber-700/16 bg-[linear-gradient(135deg,rgba(255,251,235,0.98),rgba(254,243,199,0.96),rgba(251,191,36,0.22))]"
-                    : "border-sky-700/14 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(224,242,254,0.96),rgba(191,219,254,0.86))]"
+                    ? "border-amber-700/16 bg-amber-400/15"
+                    : "border-sky-700/14 bg-[var(--panel-subtle)]"
               }`}
             >
-              <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${
+              <p className={`text-xs font-semibold tracking-normal ${
                 theme === "dark" ? "text-white/72" : "text-slate-700"
               }`}>
                 {locale === "en" ? "Time left" : "Thời gian còn lại"}
               </p>
-              <p className={`mt-4 font-mono text-5xl font-semibold tracking-[0.14em] ${
+              <p className={`mt-4 font-mono text-5xl font-semibold tracking-normal ${
                 theme === "dark" ? "text-white" : "text-slate-950"
               }`}>
                 {formatRemainingTime(remainingSeconds)}
@@ -2175,15 +2175,15 @@ export function Round1ExamPage() {
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-              <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+              <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs tracking-normal theme-text-soft">
                   {locale === "en" ? "Candidate" : "Thí sinh"}
                 </p>
                 <p className="mt-3 text-base font-semibold theme-text-strong">{currentUser.name}</p>
                 <p className="mt-2 text-sm theme-text-muted">{participantTeamRoleLabel}</p>
               </div>
-              <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
-                <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+              <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
+                <p className="text-xs tracking-normal theme-text-soft">
                   {locale === "en" ? "Scoring model" : "Cách tính điểm"}
                 </p>
                 <p className="mt-3 text-sm leading-7 theme-text-muted">
@@ -2201,7 +2201,7 @@ export function Round1ExamPage() {
                 setDialogMode("submit");
               }}
               disabled={dialogPending}
-              className="theme-button-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[1.5rem] px-5 py-3.5 text-sm font-semibold"
+              className="theme-button-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-panel px-5 py-3.5 text-sm font-semibold"
             >
               {dialogPending && dialogMode === "submit" ? (
                 <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -2219,7 +2219,7 @@ export function Round1ExamPage() {
 
           <Surface className="px-6 py-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-text-soft">
+              <p className="text-xs font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Question navigator" : "Bảng điều hướng câu hỏi"}
               </p>
               <StatusPill>{answeredCount}</StatusPill>
@@ -2234,7 +2234,7 @@ export function Round1ExamPage() {
                     key={question.id}
                     type="button"
                     onClick={() => navigateToQuestion(index)}
-                    className={`rounded-2xl border px-3 py-3 text-sm font-semibold transition ${
+                    className={`rounded-lg border px-3 py-3 text-sm font-semibold transition ${
                       isCurrent
                         ? "border-[rgba(23,114,208,0.42)] bg-[rgba(23,114,208,0.14)] theme-text-strong"
                         : isAnswered
@@ -2244,7 +2244,7 @@ export function Round1ExamPage() {
                   >
                     <span className="block">{index + 1}</span>
                     {index >= ROUND1_OBJECTIVE_TOTAL ? (
-                      <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.18em] theme-text-faint">
+                      <span className="mt-1 block text-[0.62rem] tracking-normal theme-text-faint">
                         {locale === "en" ? "Essay" : "TL"}
                       </span>
                     ) : null}
@@ -2267,7 +2267,7 @@ export function Round1ExamPage() {
               </p>
             </div>
             {remainingSeconds <= 300 ? (
-              <div className="mt-5 rounded-[1.4rem] border border-amber-300/24 bg-amber-300/10 px-4 py-4">
+              <div className="mt-5 rounded-lg border border-amber-300/24 bg-amber-300/10 px-4 py-4">
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="mt-0.5 h-4 w-4 text-amber-700 dark:text-amber-200" />
                   <p className="text-sm leading-6 text-slate-950 dark:text-amber-50">

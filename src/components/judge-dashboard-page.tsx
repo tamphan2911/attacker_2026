@@ -62,7 +62,7 @@ const roundMeta: Record<
     },
     icon: NotebookPen,
     iconClassName:
-      "bg-[linear-gradient(135deg,#1d4ed8,#0ea5e9)] text-white shadow-[0_16px_32px_rgba(14,116,221,0.18)]",
+      "bg-[var(--action)] text-white",
   },
   "round-2": {
     label: { en: "Round 2", vi: "Vòng 2" },
@@ -73,7 +73,7 @@ const roundMeta: Record<
     },
     icon: FileCheck2,
     iconClassName:
-      "bg-[linear-gradient(135deg,#0f766e,#22c55e)] text-white shadow-[0_16px_32px_rgba(34,197,94,0.18)]",
+      "bg-teal-700 text-white",
   },
   "round-3": {
     label: { en: "Final/Emerging", vi: "Chung kết/Ươm mầm" },
@@ -84,7 +84,7 @@ const roundMeta: Record<
     },
     icon: Medal,
     iconClassName:
-      "bg-[linear-gradient(135deg,#c2410c,#f59e0b)] text-slate-950 shadow-[0_16px_32px_rgba(245,158,11,0.22)]",
+      "bg-orange-700 text-slate-950",
   },
 };
 
@@ -110,13 +110,13 @@ function StatusIcon({
         className={cn(
           "inline-flex h-10 w-10 items-center justify-center rounded-full border transition",
           isScored
-            ? "border-emerald-500/26 bg-[linear-gradient(135deg,rgba(52,211,153,0.22),rgba(16,185,129,0.16))] text-emerald-700 dark:border-emerald-300/18 dark:bg-emerald-300/12 dark:text-emerald-100"
-            : "border-amber-500/24 bg-[linear-gradient(135deg,rgba(251,191,36,0.22),rgba(245,158,11,0.14))] text-amber-700 dark:border-amber-300/18 dark:bg-amber-300/12 dark:text-amber-100",
+            ? "border-emerald-500/26 bg-emerald-500/10 text-emerald-700 dark:border-emerald-300/18 dark:bg-emerald-300/12 dark:text-emerald-100"
+            : "border-amber-500/24 bg-amber-400/15 text-amber-700 dark:border-amber-300/18 dark:bg-amber-300/12 dark:text-amber-100",
         )}
       >
         {isScored ? <CheckCircle2 className="h-5 w-5" /> : <CircleDashed className="h-5 w-5" />}
       </span>
-      <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
         {label}
       </span>
     </span>
@@ -134,7 +134,7 @@ function JudgeRound1Table({
     <div className="overflow-x-auto">
       <table className="min-w-full text-left">
         <thead>
-          <tr className="border-b theme-border text-xs uppercase tracking-[0.2em] theme-text-soft">
+          <tr className="border-b theme-border text-xs tracking-normal theme-text-soft">
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Participant" : "Thí sinh"}</th>
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Team" : "Đội thi"}</th>
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Submitted" : "Thời gian nộp"}</th>
@@ -169,7 +169,7 @@ function JudgeRound1Table({
               <td className="px-4 py-4 text-right">
                 <Link
                   href={`/judge-dashboard/round-1/${task.submissionId}`}
-                  className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
+                  className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
                 >
                   <NotebookPen className="h-4 w-4" />
                   {locale === "en" ? "Score essay" : "Chấm tự luận"}
@@ -194,7 +194,7 @@ function JudgeTeamSubmissionTable({
     <div className="overflow-x-auto">
       <table className="min-w-full text-left">
         <thead>
-          <tr className="border-b theme-border text-xs uppercase tracking-[0.2em] theme-text-soft">
+          <tr className="border-b theme-border text-xs tracking-normal theme-text-soft">
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Team" : "Đội thi"}</th>
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Report" : "Hồ sơ"}</th>
             <th className="px-4 py-3 font-semibold">{locale === "en" ? "Latest activity" : "Cập nhật"}</th>
@@ -249,7 +249,7 @@ function JudgeTeamSubmissionTable({
                   {task.resourceUrl ? (
                     <a
                       href={task.resourceUrl}
-                      className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold"
+                      className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-3 py-2 text-sm font-semibold"
                     >
                       <Download className="h-4 w-4" />
                       {locale === "en" ? "Report" : "Tải hồ sơ"}
@@ -257,7 +257,7 @@ function JudgeTeamSubmissionTable({
                   ) : null}
                   <Link
                     href={`/judge-dashboard/submissions/${task.submissionId}`}
-                    className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
+                    className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
                   >
                     <FilePenLine className="h-4 w-4" />
                     {locale === "en" ? "Score" : "Chấm điểm"}
@@ -329,8 +329,8 @@ export function JudgeDashboardPage({ data }: { data: JudgeDashboardData }) {
             : "Mỗi khu vực được nhóm theo vòng, sắp theo hoạt động gần nhất và giữ thao tác chấm điểm chỉ cách một lần bấm."
         }
         aside={
-          <Surface className="rounded-[1.6rem] px-5 py-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+          <Surface className="rounded-panel px-5 py-5">
+            <p className="text-xs font-semibold tracking-normal theme-text-soft">
               {locale === "en" ? "Judge profile" : "Hồ sơ giám khảo"}
             </p>
             <p className="mt-3 text-lg font-semibold theme-text-strong">{data.judge.name}</p>
@@ -383,11 +383,11 @@ export function JudgeDashboardPage({ data }: { data: JudgeDashboardData }) {
             <div className="border-b theme-border px-6 py-6 md:px-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-start gap-4">
-                  <div className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem]", meta.iconClassName)}>
+                  <div className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-lg", meta.iconClassName)}>
                     <Icon className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">{meta.label[locale]}</p>
+                    <p className="text-xs font-semibold theme-eyebrow">{meta.label[locale]}</p>
                     <h2 className="mt-2 text-2xl font-semibold theme-text-strong">{meta.title[locale]}</h2>
                     <p className="mt-3 max-w-3xl text-sm leading-7 theme-text-muted">{meta.description[locale]}</p>
                   </div>
@@ -409,7 +409,7 @@ export function JudgeDashboardPage({ data }: { data: JudgeDashboardData }) {
                             ? "Collapse Round 1 scoring queue"
                             : "Thu gọn hàng chờ chấm Vòng 1"
                       }
-                      className="theme-button-secondary group relative inline-flex h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                      className="theme-button-secondary group relative inline-flex h-11 w-11 items-center justify-center rounded-full transition duration-300 active:translate-y-0"
                     >
                       <ChevronDown
                         className={cn(
@@ -417,7 +417,7 @@ export function JudgeDashboardPage({ data }: { data: JudgeDashboardData }) {
                           isCollapsed ? "rotate-0" : "rotate-180",
                         )}
                       />
-                      <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="theme-header-tooltip pointer-events-none absolute right-0 top-full z-20 mt-3 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                         {isCollapsed
                           ? locale === "en"
                             ? "Expand"

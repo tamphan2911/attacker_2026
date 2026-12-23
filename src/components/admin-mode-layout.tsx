@@ -282,7 +282,7 @@ function AccessDenied() {
           </div>
           <Link
             href="/auth"
-            className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Open sign in" : "Mở đăng nhập"}
           </Link>
@@ -346,12 +346,12 @@ export function AdminModeLayout({ children }: { children: React.ReactNode }) {
         >
           <div
             className={cn(
-              "flex items-center rounded-[1.35rem] border border-white/12 bg-[linear-gradient(135deg,#0b3158_0%,#105892_52%,#1772d0_100%)] text-white shadow-[0_24px_44px_rgba(11,49,88,0.18)] transition-all duration-300 ease-out",
+              "flex items-center rounded-lg border border-white/12 bg-[var(--navy)] text-white transition-all duration-300 ease-out",
               isSidebarCollapsed ? "justify-center px-2 py-2" : "justify-between gap-3 px-4 py-3",
             )}
           >
             {!isSidebarCollapsed ? (
-              <p className="min-w-0 truncate text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white/88">
+              <p className="min-w-0 truncate text-[0.68rem] font-semibold tracking-normal text-white/88">
                 {locale === "en" ? "Admin mode" : "Chế độ admin"}
               </p>
             ) : null}
@@ -376,7 +376,7 @@ export function AdminModeLayout({ children }: { children: React.ReactNode }) {
                     ? "Collapse sidebar"
                     : "Thu gọn sidebar"
               }
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/16 bg-white/12 text-white transition hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/16 bg-white/12 text-white transition hover:bg-white/20 active:translate-y-0"
             >
               {isSidebarCollapsed ? <PanelLeftOpen className="h-4.5 w-4.5" /> : <PanelLeftClose className="h-4.5 w-4.5" />}
             </button>
@@ -386,7 +386,7 @@ export function AdminModeLayout({ children }: { children: React.ReactNode }) {
             {navGroups.map((group) => (
               <div key={group.label.en} className={cn("space-y-2", isSidebarCollapsed && "flex flex-col items-center")}>
                 {!isSidebarCollapsed ? (
-                  <p className="px-3 text-[0.68rem] font-semibold uppercase tracking-[0.24em] theme-text-muted">
+                  <p className="px-3 text-[0.68rem] font-semibold tracking-normal theme-text-muted">
                     {pickText(locale, group.label)}
                   </p>
                 ) : null}
@@ -404,18 +404,18 @@ export function AdminModeLayout({ children }: { children: React.ReactNode }) {
                           href={item.href}
                           title={pickText(locale, item.label)}
                           className={cn(
-                            "group flex rounded-[1.25rem] transition",
+                            "group flex rounded-lg transition",
                             isSidebarCollapsed
                               ? "h-12 w-12 items-center justify-center p-0"
                               : "items-start gap-3 px-3 py-3",
                             active
-                              ? "bg-[linear-gradient(135deg,rgba(10,29,52,0.98),rgba(23,114,208,0.94))] text-white shadow-[0_18px_34px_rgba(23,114,208,0.16)]"
+                              ? "bg-[var(--navy)] text-white"
                               : "bg-white/36 text-[var(--text-strong)] hover:bg-[rgba(23,114,208,0.08)] hover:text-[var(--text-strong)] dark:bg-transparent",
                           )}
                         >
                           <div
                             className={cn(
-                              "flex shrink-0 items-center justify-center rounded-2xl border transition-all duration-300",
+                              "flex shrink-0 items-center justify-center rounded-lg border transition-all duration-300",
                               isSidebarCollapsed ? "h-10 w-10" : "mt-0.5 h-10 w-10",
                               active
                                 ? "border-white/14 bg-white/10 text-white"
@@ -454,7 +454,7 @@ export function AdminModeLayout({ children }: { children: React.ReactNode }) {
                                   href={child.href}
                                   title={pickText(locale, child.label)}
                                   className={cn(
-                                    "flex items-center rounded-xl text-xs font-medium transition",
+                                    "flex items-center rounded-lg text-xs font-medium transition",
                                     isSidebarCollapsed ? "h-8 w-8 justify-center p-0" : "gap-2 px-2.5 py-2",
                                     childActive
                                       ? "bg-[rgba(23,114,208,0.1)] text-[var(--text-strong)]"

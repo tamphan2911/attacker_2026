@@ -53,62 +53,30 @@ const timelinePhaseMeta: Array<{
   anchor: string;
   icon: typeof Flag;
   ruleHref: string;
-  iconClass: string;
-  buttonClass: string;
-  statusClass: string;
-  darkStatusClass: string;
 }> = [
   {
     phase: "general",
     anchor: "general-timeline",
     icon: Flag,
     ruleHref: "/rules#general-rules",
-    iconClass:
-      "border-violet-600/24 bg-[linear-gradient(135deg,rgba(124,58,237,0.2),rgba(168,85,247,0.16))] text-violet-800 dark:border-violet-300/20 dark:bg-violet-300/12 dark:text-violet-100",
-    buttonClass:
-      "border-violet-600/24 bg-[linear-gradient(135deg,rgba(124,58,237,0.12),rgba(168,85,247,0.08))] text-violet-800 hover:border-violet-600/34 hover:bg-[linear-gradient(135deg,rgba(124,58,237,0.16),rgba(168,85,247,0.12))] dark:border-violet-300/22 dark:bg-violet-300/[0.12] dark:text-violet-100",
-    statusClass:
-      "border-violet-600/20 bg-violet-500/12 text-violet-800 dark:border-violet-300/22 dark:bg-violet-300/[0.12] dark:text-violet-100",
-    darkStatusClass: "dark:border-violet-300/22 dark:bg-violet-300/[0.12] dark:text-violet-100",
   },
   {
     phase: "round-1",
     anchor: "round-1-timeline",
     icon: ShieldCheck,
     ruleHref: "/rules#round-1-rules",
-    iconClass:
-      "border-sky-600/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.2),rgba(59,130,246,0.16))] text-sky-800 dark:border-sky-300/20 dark:bg-sky-300/12 dark:text-sky-100",
-    buttonClass:
-      "border-sky-600/24 bg-[linear-gradient(135deg,rgba(14,165,233,0.12),rgba(59,130,246,0.08))] text-sky-800 hover:border-sky-600/34 hover:bg-[linear-gradient(135deg,rgba(14,165,233,0.16),rgba(59,130,246,0.12))] dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
-    statusClass:
-      "border-sky-600/20 bg-sky-500/12 text-sky-800 dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
-    darkStatusClass: "dark:border-sky-300/22 dark:bg-sky-300/[0.12] dark:text-sky-100",
   },
   {
     phase: "round-2",
     anchor: "round-2-timeline",
     icon: Route,
     ruleHref: "/rules#round-2-rules",
-    iconClass:
-      "border-emerald-600/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.2),rgba(52,211,153,0.16))] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100",
-    buttonClass:
-      "border-emerald-600/24 bg-[linear-gradient(135deg,rgba(16,185,129,0.12),rgba(52,211,153,0.08))] text-emerald-800 hover:border-emerald-600/34 hover:bg-[linear-gradient(135deg,rgba(16,185,129,0.16),rgba(52,211,153,0.12))] dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
-    statusClass:
-      "border-emerald-600/20 bg-emerald-500/12 text-emerald-800 dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
-    darkStatusClass: "dark:border-emerald-300/22 dark:bg-emerald-300/[0.12] dark:text-emerald-100",
   },
   {
     phase: "round-3",
     anchor: "round-3-timeline",
     icon: CalendarDays,
     ruleHref: "/rules#round-3-rules",
-    iconClass:
-      "border-amber-600/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.2),rgba(249,115,22,0.16))] text-amber-800 dark:border-amber-300/20 dark:bg-amber-300/12 dark:text-amber-100",
-    buttonClass:
-      "border-amber-600/24 bg-[linear-gradient(135deg,rgba(245,158,11,0.12),rgba(249,115,22,0.08))] text-amber-800 hover:border-amber-600/34 hover:bg-[linear-gradient(135deg,rgba(245,158,11,0.16),rgba(249,115,22,0.12))] dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
-    statusClass:
-      "border-amber-600/20 bg-amber-500/12 text-amber-800 dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
-    darkStatusClass: "dark:border-amber-300/22 dark:bg-amber-300/[0.12] dark:text-amber-100",
   },
 ];
 
@@ -366,21 +334,15 @@ function formatCountdown(
   return `${paddedHours}:${paddedMinutes}:${paddedSeconds}`;
 }
 
-function getTimelineCardStatusClass(
-  status: TimelineCardStatus,
-  phaseStatusClass: string,
-  phaseDarkStatusClass: string,
-) {
+function getTimelineCardStatusClass(status: TimelineCardStatus) {
   switch (status) {
     case "ongoing":
-      return `${phaseStatusClass} shadow-[0_18px_34px_rgba(15,23,42,0.08)] dark:shadow-none`;
+      return "bg-emerald-50 text-emerald-800 dark:bg-emerald-300/10 dark:text-emerald-200";
     case "upcoming":
-      return `${phaseStatusClass} shadow-[0_12px_26px_rgba(15,23,42,0.06)] dark:shadow-none`;
+      return "bg-blue-50 text-blue-800 dark:bg-sky-300/10 dark:text-sky-200";
     case "finished":
-      return "border-slate-300/28 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] text-slate-700 dark:border-sky-200/18 dark:bg-none dark:bg-sky-300/[0.08] dark:text-sky-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
     case "not-started":
-    default:
-      return `border-slate-300/24 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] text-slate-700 dark:bg-none ${phaseDarkStatusClass} dark:shadow-none`;
+      return "theme-panel-subtle theme-text-muted";
   }
 }
 
@@ -579,61 +541,45 @@ export function TimelinePage() {
   });
 
   return (
-    <div className="space-y-16 md:space-y-20">
-      <section className="space-y-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
-              {pickText(locale, pageContent.timelinePage.diagramEyebrow)}
-            </p>
-          </div>
+    <div className="space-y-12 md:space-y-16">
+      <section className="space-y-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <h1 className="theme-heading theme-text-strong text-3xl font-semibold text-balance md:text-[2.85rem] md:leading-[1.15]">
+            {pickText(locale, pageContent.timelinePage.diagramEyebrow)}
+          </h1>
           <p className="max-w-xl text-sm leading-7 theme-text-muted">
             {pickText(locale, pageContent.timelinePage.diagramHint)}
           </p>
         </div>
 
-        <Surface className="px-4 py-5 md:px-5">
-          <div className="grid gap-4 lg:grid-cols-4">
-              {phaseSummaries.map((phase) => {
-                const Icon = phase.icon;
-
-                return (
-                  <div key={phase.phase} className="h-full">
-                    <Link
-                      href={`#${phase.anchor}`}
-                      className="group relative flex h-full min-h-[15rem] flex-col rounded-[1.55rem] border theme-border bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(246,249,252,0.96))] px-4 py-4 text-left shadow-[0_18px_40px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_46px_rgba(15,23,42,0.1)] active:scale-[0.99] dark:bg-[linear-gradient(135deg,rgba(11,20,34,0.92),rgba(17,24,39,0.88))] dark:shadow-none"
-                    >
-                      <span className={`absolute inset-x-5 bottom-0 h-1 rounded-full bg-current opacity-30 ${phase.phase === "general" ? "text-violet-500 dark:text-violet-300" : phase.phase === "round-1" ? "text-sky-500 dark:text-sky-300" : phase.phase === "round-2" ? "text-emerald-500 dark:text-emerald-300" : "text-amber-500 dark:text-amber-300"}`} />
-                      <div className="flex items-start">
-                        <div className={`inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border ${phase.iconClass}`}>
-                          <Icon className="h-4.5 w-4.5" />
-                        </div>
-                      </div>
-
-                      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
-                        {pickText(locale, phase.eyebrow)}
-                      </p>
-                      <p className="mt-2 text-base font-semibold leading-7 theme-text-strong">
-                        {pickText(locale, phase.title)}
-                      </p>
-                      <p className="mt-2 text-sm leading-7 theme-text-muted">
-                        {phase.startDate && phase.endDate
-                          ? formatDateRangeLabel(locale, phase.startDate, phase.endDate, phase.startTime, phase.endTime)
-                          : pickText(locale, pageContent.timelinePage.scheduleToBeUpdated)}
-                      </p>
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold theme-accent">
-                        {pickText(locale, pageContent.timelinePage.openDetailLabel)}
-                        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                      </span>
-                    </Link>
-                  </div>
-                );
-              })}
-          </div>
-        </Surface>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {phaseSummaries.map((phase) => (
+            <Link
+              key={phase.phase}
+              href={`#${phase.anchor}`}
+              className="group flex flex-col border-t-2 border-[var(--brand)] py-4"
+            >
+              <span className="text-sm font-semibold theme-eyebrow">
+                {pickText(locale, phase.eyebrow)}
+              </span>
+              <span className="mt-2 text-lg font-semibold leading-7 theme-text-strong">
+                {pickText(locale, phase.title)}
+              </span>
+              <span className="mt-2 mb-4 text-sm leading-6 tabular-nums theme-text-muted">
+                {phase.startDate && phase.endDate
+                  ? formatDateRangeLabel(locale, phase.startDate, phase.endDate, phase.startTime, phase.endTime)
+                  : pickText(locale, pageContent.timelinePage.scheduleToBeUpdated)}
+              </span>
+              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 group-hover:underline">
+                {pickText(locale, pageContent.timelinePage.openDetailLabel)}
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="space-y-10">
         {phaseSummaries.map((phase) => {
           const Icon = phase.icon;
           const items = phase.items;
@@ -661,53 +607,48 @@ export function TimelinePage() {
             });
 
             return (
-              <Surface key={item.id} className="theme-timeline-card px-5 py-5">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.26em] theme-eyebrow">
-                      {formatDateRangeLabel(locale, item.startDate, item.endDate, item.startTime, item.endTime)}
-                    </p>
-                    <h3 className="theme-heading mt-3 text-xl font-semibold theme-text-strong">
-                      {itemTitle}
-                    </h3>
-                  </div>
+              <Surface key={item.id} className="theme-timeline-card p-5 md:p-6">
+                <div className="flex flex-col items-start justify-between gap-3 md:flex-row">
+                  <h3 className="theme-heading text-xl font-semibold theme-text-strong">
+                    {itemTitle}
+                  </h3>
                   <span
-                    className={`inline-flex min-w-[12rem] flex-col items-start rounded-[1.1rem] border px-4 py-2.5 text-left ${getTimelineCardStatusClass(statusMeta.status, phase.statusClass, phase.darkStatusClass)}`}
+                    className={`inline-flex shrink-0 flex-col items-start rounded-md px-3 py-2 text-left ${getTimelineCardStatusClass(statusMeta.status)}`}
                   >
-                    <span className="inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em]">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold">
                       <StatusIcon className="h-3.5 w-3.5" />
                       {statusMeta.label}
                     </span>
                     {statusMeta.countdown ? (
-                      <span className="mt-1 text-xs font-medium leading-5">
+                      <span className="mt-1 text-xs font-medium leading-5 tabular-nums">
                         {statusMeta.countdown}
                       </span>
                     ) : null}
                   </span>
                 </div>
 
-                <div className="mt-5 grid gap-3 md:grid-cols-3">
-                  <div className="theme-timeline-meta-card theme-timeline-meta-card--accent rounded-[1.25rem] border px-4 py-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                <dl className="mt-4 grid gap-4 border-t theme-border pt-4 md:grid-cols-3">
+                  <div>
+                    <dt className="text-sm font-semibold theme-eyebrow">
                       {pickText(locale, pageContent.timelinePage.timeLabel)}
-                    </p>
-                    <p className="mt-2 text-sm leading-7 theme-text-body">
+                    </dt>
+                    <dd className="mt-1 text-sm leading-6 tabular-nums theme-text-body">
                       {formatDateRangeLabel(locale, item.startDate, item.endDate, item.startTime, item.endTime)}
-                    </p>
+                    </dd>
                   </div>
-                  <div className="theme-timeline-meta-card theme-timeline-meta-card--accent rounded-[1.25rem] border px-4 py-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <div>
+                    <dt className="text-sm font-semibold theme-eyebrow">
                       {pickText(locale, pageContent.timelinePage.placeLabel)}
-                    </p>
-                    <p className="mt-2 text-sm leading-7 theme-text-body">{pickText(locale, item.location)}</p>
+                    </dt>
+                    <dd className="mt-1 text-sm leading-6 theme-text-body">{pickText(locale, item.location)}</dd>
                   </div>
-                  <div className="theme-timeline-meta-card rounded-[1.25rem] border px-4 py-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <div>
+                    <dt className="text-sm font-semibold theme-eyebrow">
                       {pickText(locale, pageContent.timelinePage.methodLabel)}
-                    </p>
-                    <p className="mt-2 text-sm leading-7 theme-text-body">{pickText(locale, item.method)}</p>
+                    </dt>
+                    <dd className="mt-1 text-sm leading-6 theme-text-body">{pickText(locale, item.method)}</dd>
                   </div>
-                </div>
+                </dl>
 
                 {actionLinks.length ? (
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -717,7 +658,7 @@ export function TimelinePage() {
                           key={actionLink.key}
                           type="button"
                           onClick={openEligibilityNotice}
-                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] transition active:scale-[0.98]"
+                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 min-h-11 rounded-md border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] transition-colors"
                         >
                           <actionLink.icon className="h-3.5 w-3.5" />
                           {pickText(locale, actionLink.label)}
@@ -729,7 +670,7 @@ export function TimelinePage() {
                           type="button"
                           disabled
                           title={actionLink.title ? pickText(locale, actionLink.title) : undefined}
-                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] opacity-75"
+                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 min-h-11 rounded-md border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] cursor-not-allowed opacity-75"
                         >
                           <actionLink.icon className="h-3.5 w-3.5" />
                           {pickText(locale, actionLink.label)}
@@ -739,7 +680,7 @@ export function TimelinePage() {
                           key={actionLink.key}
                           href={actionLink.href ?? "#"}
                           title={actionLink.title ? pickText(locale, actionLink.title) : undefined}
-                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] transition active:scale-[0.98]"
+                          className="theme-timeline-link theme-timeline-link--accent inline-flex items-center gap-2 min-h-11 rounded-md border px-4 py-2 text-sm font-medium leading-5 [font-family:inherit] transition-colors"
                         >
                           <actionLink.icon className="h-3.5 w-3.5" />
                           {pickText(locale, actionLink.label)}
@@ -757,18 +698,16 @@ export function TimelinePage() {
             <section
               key={phase.phase}
               id={phase.anchor}
-              className="theme-timeline-shell scroll-mt-36 rounded-[2rem] border px-5 py-6 md:px-7 md:py-7"
+              className="scroll-mt-36 border-t theme-border pt-8"
             >
               {phase.phase === "round-3" ? (
                 <div className="space-y-8">
                   <div className="grid gap-6 xl:grid-cols-[290px_minmax(0,1fr)] xl:items-start">
                     <div className="space-y-4">
-                      <div className={`inline-flex h-12 w-12 items-center justify-center rounded-[1.25rem] border ${phase.iconClass}`}>
-                        <Icon className="h-5 w-5" />
-                      </div>
+                      <Icon aria-hidden="true" className="h-6 w-6 theme-accent" />
 
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
+                        <p className="text-sm font-semibold theme-eyebrow">
                           {pickText(locale, phase.eyebrow)}
                         </p>
                         <h2 className="theme-heading mt-3 text-2xl font-semibold theme-text-strong md:text-[2.25rem] md:leading-[1.08]">
@@ -781,7 +720,7 @@ export function TimelinePage() {
 
                       <Link
                         href={phase.ruleHref}
-                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition active:scale-[0.98] ${phase.buttonClass}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
                       >
                         {pickText(locale, pageContent.timelinePage.openRuleBlockLabel)}
                         <ArrowRight className="h-4 w-4" />
@@ -795,12 +734,12 @@ export function TimelinePage() {
                     </div>
                   </div>
 
-                  <div className="-mx-5 border-t theme-border md:-mx-7" />
+                  <div className="border-t theme-border" />
 
                   <div className="grid gap-6 xl:grid-cols-[290px_minmax(0,1fr)] xl:items-start">
                     <div className="space-y-4">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
+                        <p className="text-sm font-semibold theme-eyebrow">
                           {pickText(locale, pageContent.timelinePage.round3Presentation.eyebrow)}
                         </p>
                         <h2 className="theme-heading mt-3 text-2xl font-semibold theme-text-strong md:text-[2.25rem] md:leading-[1.08]">
@@ -813,7 +752,7 @@ export function TimelinePage() {
 
                       <Link
                         href={phase.ruleHref}
-                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition active:scale-[0.98] ${phase.buttonClass}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
                       >
                         {pickText(locale, pageContent.timelinePage.openRuleBlockLabel)}
                         <ArrowRight className="h-4 w-4" />
@@ -830,12 +769,10 @@ export function TimelinePage() {
               ) : (
                 <div className="grid gap-6 xl:grid-cols-[290px_minmax(0,1fr)] xl:items-start">
                   <div className="space-y-4 xl:sticky xl:top-32 xl:self-start">
-                    <div className={`inline-flex h-12 w-12 items-center justify-center rounded-[1.25rem] border ${phase.iconClass}`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
+                    <Icon aria-hidden="true" className="h-6 w-6 theme-accent" />
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-eyebrow">
+                      <p className="text-sm font-semibold theme-eyebrow">
                         {pickText(locale, phase.eyebrow)}
                       </p>
                       <h2 className="theme-heading mt-3 text-2xl font-semibold theme-text-strong md:text-[2.25rem] md:leading-[1.08]">
@@ -848,7 +785,7 @@ export function TimelinePage() {
 
                     <Link
                       href={phase.ruleHref}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition active:scale-[0.98] ${phase.buttonClass}`}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
                     >
                       {pickText(locale, pageContent.timelinePage.openRuleBlockLabel)}
                       <ArrowRight className="h-4 w-4" />
@@ -867,16 +804,16 @@ export function TimelinePage() {
 
       {eligibilityNotice ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="timeline-eligibility-title"
         >
-          <div className="theme-panel theme-card-shadow w-full max-w-xl overflow-hidden rounded-[2rem] border theme-border">
+          <div className="theme-panel w-full max-w-xl overflow-hidden rounded-lg border theme-border">
             <div className="flex items-start justify-between gap-4 border-b theme-border px-5 py-5 md:px-6">
               <div>
                 <p
-                  className={`text-xs font-semibold uppercase tracking-[0.28em] ${
+                  className={`text-sm font-semibold ${
                     eligibilityNotice.tone === "success"
                       ? "text-emerald-700 dark:text-emerald-200"
                       : "text-amber-700 dark:text-amber-200"
@@ -892,7 +829,7 @@ export function TimelinePage() {
               <button
                 type="button"
                 onClick={() => setEligibilityNotice(null)}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border theme-border theme-panel-subtle theme-text-soft transition hover:bg-white/75 dark:hover:bg-white/8"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border theme-border theme-panel-subtle theme-text-soft transition hover:bg-white/75 dark:hover:bg-white/8"
                 aria-label={pickText(locale, pageContent.timelinePage.closeEligibilityMessageLabel)}
               >
                 <X className="h-4 w-4" />
@@ -902,7 +839,7 @@ export function TimelinePage() {
             {eligibilityNotice.reasons.length > 0 ? (
               <div className="px-5 py-5 md:px-6">
                 <div
-                  className={`rounded-[1.5rem] border px-4 py-4 ${
+                  className={`rounded-md border px-4 py-4 ${
                     eligibilityNotice.tone === "success"
                       ? "border-emerald-400/28 bg-emerald-400/12"
                       : "border-amber-400/35 bg-amber-400/12"
@@ -928,7 +865,7 @@ export function TimelinePage() {
               <button
                 type="button"
                 onClick={() => setEligibilityNotice(null)}
-                className="theme-button-primary inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold"
+                className="theme-button-primary inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold"
               >
                 {pickText(locale, pageContent.timelinePage.gotItLabel)}
               </button>

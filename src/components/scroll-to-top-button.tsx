@@ -2,21 +2,16 @@
 
 import { ArrowUp } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useState } from "react";
+import type { Locale } from "@/types/site";
 
 const SCROLL_TOP_VISIBILITY_OFFSET = 320;
 
-export function ScrollToTopButton() {
+export function ScrollToTopButton({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
 
-  const syncVisibility = useEffectEvent(() => {
-    setIsVisible(window.scrollY > SCROLL_TOP_VISIBILITY_OFFSET);
-  });
-
   useEffect(() => {
-    syncVisibility();
-
     let frameId = 0;
 
     const handleScroll = () => {
@@ -25,11 +20,12 @@ export function ScrollToTopButton() {
       }
 
       frameId = window.requestAnimationFrame(() => {
-        syncVisibility();
+        setIsVisible(window.scrollY > SCROLL_TOP_VISIBILITY_OFFSET);
         frameId = 0;
       });
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -38,25 +34,20 @@ export function ScrollToTopButton() {
         window.cancelAnimationFrame(frameId);
       }
     };
-  }, []);
-
-  useEffect(() => {
-    syncVisibility();
   }, [pathname]);
 
   return (
     <button
       type="button"
-      aria-label="Scroll to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`theme-scroll-top-button fixed bottom-5 right-5 z-[72] inline-flex h-12 w-12 items-center justify-center rounded-full border transition-[opacity,transform,box-shadow,background-color,border-color,color] duration-300 ease-out md:bottom-8 md:right-8 ${
-        isVisible
-          ? "pointer-events-auto translate-y-0 opacity-100 scale-100"
-          : "pointer-events-none translate-y-4 opacity-0 scale-95"
+      aria-label={locale === "en" ? "Scroll to top" : "Lên đầu trang"}
+      disabled={!isVisible}
+      aria-hidden={!isVisible}
+      onClick={() => window.scrollTo({ top: 0 })}
+      className={`theme-scroll-top-button fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-md border transition-opacity duration-150 md:bottom-8 md:right-8 ${
+        isVisible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
       <ArrowUp className="h-4.5 w-4.5" />
-      <span className="sr-only">Scroll to top</span>
     </button>
   );
 }

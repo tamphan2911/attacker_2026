@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Sprout, Users2 } from "lucide-react";
+import { Users2 } from "lucide-react";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
 import { GradientAvatar, SectionHeading, StatusPill, Surface } from "@/components/site-ui";
@@ -84,27 +84,20 @@ export function EmergingResultsPage() {
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-        <Surface className="overflow-hidden px-5 py-6 md:px-7 md:py-7">
-          <div className="flex items-start gap-4">
-            <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.15rem] border border-emerald-500/22 bg-[linear-gradient(135deg,rgba(16,185,129,0.2),rgba(14,165,233,0.14))] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
-              <Sprout className="h-6 w-6" />
-            </span>
-            <SectionHeading
-              eyebrow={pickText(locale, content.header.eyebrow)}
-              title={pickText(locale, content.header.title)}
-              description={pickText(locale, content.header.description)}
-            />
-          </div>
-        </Surface>
+      <section className="grid gap-6 border-b theme-border pb-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <SectionHeading
+          eyebrow={pickText(locale, content.header.eyebrow)}
+          title={pickText(locale, content.header.title)}
+          description={pickText(locale, content.header.description)}
+        />
 
-        <Surface className="px-5 py-5 md:px-6">
-          <div className="flex h-full flex-col justify-between gap-5">
+        <div className="lg:border-l lg:pl-8 theme-border">
+          <div className="flex flex-col gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+              <p className="text-sm font-semibold theme-eyebrow">
                 {pickText(locale, content.announcementLabel)}
               </p>
-              <p className="mt-2 text-sm font-semibold leading-7 theme-text-strong">
+              <p className="mt-2 text-lg font-semibold leading-7 tabular-nums theme-text-strong">
                 {announcementItem
                   ? formatDateRangeLabel(
                       locale,
@@ -127,7 +120,7 @@ export function EmergingResultsPage() {
               </StatusPill>
             </div>
           </div>
-        </Surface>
+        </div>
       </section>
 
       <section className="space-y-5">
@@ -138,13 +131,13 @@ export function EmergingResultsPage() {
 
             if (!team) {
               return (
-                <Surface key={`emerging-award-slot-${rank}`} className="border-dashed px-5 py-5 md:px-6">
+                <Surface key={`emerging-award-slot-${rank}`} className="border-dashed p-5 md:px-6">
                   <div className="flex items-start gap-4">
-                    <span className="inline-flex h-[4.25rem] w-[4.25rem] shrink-0 items-center justify-center rounded-[1.25rem] border border-emerald-500/18 bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(14,165,233,0.1))] text-emerald-700 dark:border-emerald-300/18 dark:bg-emerald-300/10 dark:text-emerald-100">
-                      <Sprout className="h-6 w-6" />
+                    <span className="shrink-0 font-mono text-xl tabular-nums theme-accent">
+                      {String(rank).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
-                      <p className="theme-heading text-xl font-semibold theme-text-strong">
+                      <p className="theme-heading text-lg font-semibold theme-text-strong">
                         {pickText(locale, content.emptySlotTitle)}
                       </p>
                       <p className="mt-2 text-sm leading-7 theme-text-soft">
@@ -162,7 +155,7 @@ export function EmergingResultsPage() {
               <Surface
                 key={team.id}
                 className={`overflow-hidden px-5 py-5 md:px-6 ${
-                  isCurrentTeam ? "border-emerald-500/34 shadow-[0_24px_54px_rgba(16,185,129,0.14)]" : ""
+                  isCurrentTeam ? "ring-2 ring-[var(--brand)]" : ""
                 }`}
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
@@ -171,11 +164,11 @@ export function EmergingResultsPage() {
                       label={team.name}
                       tone={team.avatarTone}
                       imageSrc={team.avatarImageSrc}
-                      className="h-[4.25rem] w-[4.25rem] shrink-0 rounded-[1.25rem]"
+                      className="h-14 w-14 shrink-0 rounded-lg"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="theme-heading text-xl font-semibold theme-text-strong">
+                        <h2 className="theme-heading text-xl [overflow-wrap:anywhere] font-semibold theme-text-strong">
                           {team.name}
                         </h2>
                         <StatusPill>{`#${team.tag}`}</StatusPill>
@@ -196,9 +189,9 @@ export function EmergingResultsPage() {
                     </div>
                   </div>
 
-                  <div className="grid gap-3 md:min-w-[18rem]">
-                    <div className="rounded-[1.1rem] border theme-border bg-white/72 px-4 py-3 dark:bg-white/[0.04]">
-                      <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
+                  <div className="grid gap-3 md:w-2/5 md:shrink-0">
+                    <div className="border-t theme-border pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+                      <p className="inline-flex items-center gap-2 text-sm font-semibold theme-eyebrow">
                         <Users2 className="h-3.5 w-3.5" />
                         {pickText(locale, content.leaderLabel)}
                       </p>

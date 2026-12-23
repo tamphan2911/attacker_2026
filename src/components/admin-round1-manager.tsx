@@ -120,7 +120,7 @@ interface IndividualScoreRow {
 }
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 
 function cn(...values: Array<string | undefined | false>) {
   return values.filter(Boolean).join(" ");
@@ -719,11 +719,11 @@ function WaitingEssayScoreBadge({ locale, label }: { locale: Locale; label?: str
       <span
         title={badgeLabel}
         aria-label={badgeLabel}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/12 text-amber-700 shadow-[0_14px_30px_rgba(245,158,11,0.14)] dark:text-amber-200"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/12 text-amber-700 dark:text-amber-200"
       >
         <UserRound className="h-4 w-4" />
       </span>
-      <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-semibold opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-30 mt-3 -translate-x-1/2 whitespace-nowrap rounded-control px-3 py-1.5 text-[0.68rem] font-semibold opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
         {badgeLabel}
       </span>
     </span>
@@ -918,10 +918,10 @@ function MetricCard({
 }) {
   return (
     <Surface className="px-5 py-5">
-      <div className="inline-flex rounded-2xl border theme-border-strong theme-panel-strong p-3">
+      <div className="inline-flex rounded-lg border theme-border-strong theme-panel-strong p-3">
         {icon}
       </div>
-      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-sky-200/80">
+      <p className="mt-4 text-xs font-semibold tracking-normal text-sky-200/80">
         {label}
       </p>
       <p className="mt-4 text-4xl font-semibold theme-text-strong">{value}</p>
@@ -1048,7 +1048,7 @@ export function AdminRound1Manager() {
   return (
     <div className="space-y-8">
       <div id={ADMIN_TITLE_ID} className="scroll-mt-32 space-y-2">
-        <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
+        <p className="theme-eyebrow text-sm font-semibold">
           {locale === "en" ? "Admin / Round 1" : "Admin / Vòng 1"}
         </p>
         <h1 className="theme-heading text-3xl font-semibold theme-text-strong md:text-[2.6rem]">
@@ -1060,7 +1060,7 @@ export function AdminRound1Manager() {
         <Surface className="px-6 py-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+              <p className="text-xs font-semibold theme-eyebrow">
                 {locale === "en" ? "Round 1 reset" : "Làm mới dữ liệu Vòng 1"}
               </p>
               <p className="mt-2 text-sm leading-7 theme-text-muted">
@@ -1076,7 +1076,7 @@ export function AdminRound1Manager() {
                 setIsResetConfirmOpen(true);
               }}
               disabled={resetPending}
-              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
+              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
             >
               <Trash2 className={`h-4 w-4 ${resetPending ? "animate-pulse" : ""}`} />
               {locale === "en" ? "Rebuild Round 1 submissions" : "Dựng lại bài nộp Vòng 1"}
@@ -1097,7 +1097,7 @@ export function AdminRound1Manager() {
           <button
             type="button"
             aria-label={locale === "en" ? "Close rebuild confirmation" : "Đóng xác nhận dựng lại"}
-            className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-slate-950/55"
             onClick={() => {
               if (!resetPending) {
                 setIsResetConfirmOpen(false);
@@ -1107,11 +1107,11 @@ export function AdminRound1Manager() {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
+            className="relative w-full max-w-xl overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
           >
-            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.14),rgba(59,130,246,0.08))] px-6 py-5">
+            <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
                   <Trash2 className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -1129,8 +1129,8 @@ export function AdminRound1Manager() {
 
             <div className="space-y-4 px-6 py-5">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
+                <div className="rounded-lg border theme-border theme-panel-subtle p-4">
+                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
                     {locale === "en" ? "Will be removed" : "Sẽ bị xóa"}
                   </p>
                   <p className="mt-2 text-sm leading-6 theme-text-body">
@@ -1139,8 +1139,8 @@ export function AdminRound1Manager() {
                       : "Bài nộp, lượt thi và phiếu chấm"}
                   </p>
                 </div>
-                <div className="rounded-[1.25rem] border theme-border theme-panel-subtle p-4">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
+                <div className="rounded-lg border theme-border theme-panel-subtle p-4">
+                  <p className="text-[0.68rem] font-semibold theme-eyebrow">
                     {locale === "en" ? "Will be created" : "Sẽ được tạo lại"}
                   </p>
                   <p className="mt-2 text-sm leading-6 theme-text-body">
@@ -1151,14 +1151,14 @@ export function AdminRound1Manager() {
                 </div>
               </div>
 
-              <div className="rounded-[1.25rem] border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-100">
+              <div className="rounded-lg border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-100">
                 {locale === "en"
                   ? "Use this only when you are intentionally rebuilding the Round 1 dataset."
                   : "Chỉ dùng thao tác này khi bạn thật sự muốn dựng lại dữ liệu Vòng 1."}
               </div>
 
               {resetMessage?.tone === "warning" ? (
-                <div className="rounded-[1.25rem] border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
+                <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
                   {resetMessage.text}
                 </div>
               ) : null}
@@ -1169,7 +1169,7 @@ export function AdminRound1Manager() {
                 type="button"
                 disabled={resetPending}
                 onClick={() => setIsResetConfirmOpen(false)}
-                className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -1179,7 +1179,7 @@ export function AdminRound1Manager() {
                 onClick={() => {
                   void handleResetRound1Submissions();
                 }}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Trash2 className={cn("h-4 w-4", resetPending ? "animate-pulse" : "")} />
                 {resetPending
@@ -1234,7 +1234,7 @@ export function AdminRound1Manager() {
               onClick={() =>
                 exportRowsToWorkbook("attacker-2027-round1-banks.xlsx", "Round1Banks", bankExportRows)
               }
-              className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+              className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
             >
               <span className="inline-flex items-center gap-2">
                 <Download className="h-4 w-4" />
@@ -1284,7 +1284,7 @@ export function AdminRound1Manager() {
                           {bank.status}
                         </StatusPill>
                         <StatusPill>{getBankTypeLabel(locale, bank.bankType)}</StatusPill>
-                        <span className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+                        <span className="text-xs tracking-normal theme-text-soft">
                           {formatDateLabel(locale, bank.publishedAt)}
                         </span>
                       </div>
@@ -1307,14 +1307,14 @@ export function AdminRound1Manager() {
                       ) : null}
 	                      <Link
 	                        href={`/admin/round-1/banks/${bank.id}/questions/new`}
-	                        className="theme-button-secondary inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold"
+	                        className="theme-button-secondary inline-flex items-center justify-center gap-2 rounded-control border px-5 py-3 text-sm font-semibold"
 	                      >
 	                        <CirclePlus className="h-4 w-4" />
 	                        {locale === "en" ? "Add question" : "Thêm câu hỏi"}
 	                      </Link>
 	                      <Link
 	                        href={`/admin/round-1/banks/${bank.id}`}
-	                        className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+	                        className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
 	                      >
                         {locale === "en" ? "Open bank detail" : "Mở chi tiết bank"}
                         <ArrowRight className="h-4 w-4" />
@@ -1567,7 +1567,7 @@ export function AdminRound1ScoresManager() {
   return (
     <div className="space-y-8">
       <div id={ADMIN_TITLE_ID} className="scroll-mt-32 space-y-2">
-        <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
+        <p className="theme-eyebrow text-sm font-semibold">
           {locale === "en" ? "Admin / Round 1 / Scores" : "Admin / Vòng 1 / Điểm số"}
         </p>
         <h1 className="theme-heading text-3xl font-semibold theme-text-strong md:text-[2.6rem]">
@@ -1631,10 +1631,10 @@ export function AdminRound1ScoresManager() {
             </p>
           </div>
 
-          <div className="relative inline-grid grid-cols-2 rounded-[1.4rem] border theme-border theme-panel p-1.5">
+          <div className="relative inline-grid grid-cols-2 rounded-lg border theme-border theme-panel p-1.5">
             <span
               className={cn(
-                "pointer-events-none absolute bottom-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-[1rem] bg-[linear-gradient(135deg,#58c4ff,#418bca,#2d75c5)] shadow-[0_18px_40px_rgba(45,117,197,0.24)] transition-transform duration-300",
+                "pointer-events-none absolute bottom-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-control bg-[var(--action)] transition-transform duration-300",
                 activeScoreView === "team" ? "translate-x-0 left-1.5" : "translate-x-full left-1.5",
               )}
             />
@@ -1653,7 +1653,7 @@ export function AdminRound1ScoresManager() {
                 type="button"
                 onClick={() => setActiveScoreView(item.id)}
                 className={cn(
-                  "relative z-10 inline-flex min-w-[152px] items-center justify-center rounded-[1rem] px-4 py-3 text-sm font-semibold transition",
+                  "relative z-10 inline-flex min-w-[152px] items-center justify-center rounded-control px-4 py-3 text-sm font-semibold transition",
                   activeScoreView === item.id ? "text-white" : "theme-text-muted",
                 )}
               >
@@ -1679,7 +1679,7 @@ export function AdminRound1ScoresManager() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <label className="min-w-[min(100%,22rem)] space-y-2">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
                 <Search className="h-3.5 w-3.5" />
                 {locale === "en" ? "Search individual" : "Tìm cá nhân"}
               </span>
@@ -1689,7 +1689,7 @@ export function AdminRound1ScoresManager() {
                   value={individualScoreSearch}
                   onChange={(event) => setIndividualScoreSearch(event.target.value)}
                   placeholder={locale === "en" ? "Name, login ID, team, judge..." : "Tên, mã đăng nhập, đội, giám khảo..."}
-                  className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
+                  className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
                 />
               </div>
             </label>
@@ -1702,7 +1702,7 @@ export function AdminRound1ScoresManager() {
                   individualExportRows,
                 )
               }
-              className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+              className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
             >
               <span className="inline-flex items-center gap-2">
                 <Download className="h-4 w-4" />
@@ -1715,7 +1715,7 @@ export function AdminRound1ScoresManager() {
                   type="button"
                   onClick={() => setBulkDialog("selected")}
                   disabled={selectedIndividualRows.length === 0 || bulkDeleting}
-                  className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                  className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Trash2 className="h-4 w-4" />
                   {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -1724,7 +1724,7 @@ export function AdminRound1ScoresManager() {
                   type="button"
                   onClick={() => setBulkDialog("all")}
                   disabled={filteredIndividualRows.length === 0 || bulkDeleting}
-                  className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                  className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Trash2 className="h-4 w-4" />
                   {locale === "en" ? "Delete all scores" : "Xóa tất cả điểm"}
@@ -1895,7 +1895,7 @@ export function AdminRound1ScoresManager() {
                   <td className="px-4 py-4">
                     <Link
                       href={`/admin/round-1/exams/${row.userId}`}
-                      className="inline-flex items-center gap-2 rounded-full border theme-border theme-panel px-4 py-2 text-xs font-semibold theme-text-strong"
+                      className="inline-flex items-center gap-2 rounded-control border theme-border theme-panel px-4 py-2 text-xs font-semibold theme-text-strong"
                     >
                       {locale === "en" ? "Open detail" : "Mở chi tiết"}
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -1932,7 +1932,7 @@ export function AdminRound1ScoresManager() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <label className="min-w-[min(100%,22rem)] space-y-2">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
                 <Search className="h-3.5 w-3.5" />
                 {locale === "en" ? "Search team" : "Tìm đội"}
               </span>
@@ -1942,7 +1942,7 @@ export function AdminRound1ScoresManager() {
                   value={teamScoreSearch}
                   onChange={(event) => setTeamScoreSearch(event.target.value)}
                   placeholder={locale === "en" ? "Team name, tag, rank, member..." : "Tên đội, mã đội, hạng, thành viên..."}
-                  className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
+                  className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
                 />
               </div>
             </label>
@@ -1955,7 +1955,7 @@ export function AdminRound1ScoresManager() {
                   teamExportRows,
                 )
               }
-              className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+              className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
             >
               <span className="inline-flex items-center gap-2">
                 <Download className="h-4 w-4" />
@@ -2095,7 +2095,7 @@ export function AdminRound1ScoresManager() {
                   <td className="px-4 py-4">
                     <Link
                       href={`/admin/round-1/scores/${group.team.id}`}
-                      className="inline-flex items-center gap-2 rounded-full border theme-border theme-panel px-4 py-2 text-xs font-semibold theme-text-strong"
+                      className="inline-flex items-center gap-2 rounded-control border theme-border theme-panel px-4 py-2 text-xs font-semibold theme-text-strong"
                     >
                       {locale === "en" ? "Open detail" : "Mở chi tiết"}
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -2483,7 +2483,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/admin/round-1/banks/${bank.id}/questions/new`}
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <CirclePlus className="h-4 w-4" />
             {locale === "en" ? "Add question" : "Thêm câu hỏi"}
@@ -2493,7 +2493,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
             onClick={() =>
               exportRowsToWorkbook("attacker-2027-round1-bank-detail.xlsx", "Round1Bank", bankExportRows)
             }
-            className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+            className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
             <span className="inline-flex items-center gap-2">
               <Download className="h-4 w-4" />
@@ -2507,7 +2507,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
         <Surface className="px-6 py-6 md:px-8 md:py-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+              <p className="text-xs font-semibold theme-eyebrow">
                 {locale === "en" ? "Fixed essay question" : "Câu tự luận cố định"}
               </p>
               <h2 className="mt-2 text-xl font-semibold theme-text-strong">
@@ -2523,7 +2523,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
               type="button"
               onClick={() => void handleSaveFixedEssayPrompt()}
               disabled={isSavingFixedEssayPrompt}
-              className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              className="theme-button-primary inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {isSavingFixedEssayPrompt
@@ -2538,7 +2538,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <label className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+              <span className="text-xs font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Question content (English)" : "Nội dung câu hỏi (English)"}
               </span>
               <textarea
@@ -2547,12 +2547,12 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
                 onChange={(event) =>
                   setFixedEssayPromptDraft((current) => ({ ...current, en: event.target.value }))
                 }
-                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
                 placeholder={locale === "en" ? "Enter the fixed second essay question..." : "Nhập câu tự luận cố định số 2..."}
               />
             </label>
             <label className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+              <span className="text-xs font-semibold tracking-normal theme-text-soft">
                 {locale === "en" ? "Question content (Vietnamese)" : "Nội dung câu hỏi (Tiếng Việt)"}
               </span>
               <textarea
@@ -2561,14 +2561,14 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
                 onChange={(event) =>
                   setFixedEssayPromptDraft((current) => ({ ...current, vi: event.target.value }))
                 }
-                className="theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
+                className="theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm leading-7 theme-text-strong outline-none"
                 placeholder={locale === "en" ? "Enter the Vietnamese version..." : "Nhập phiên bản tiếng Việt..."}
               />
             </label>
           </div>
 
           {fixedEssayPromptError ? (
-            <div className="mt-5 rounded-[1.25rem] border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
+            <div className="mt-5 rounded-lg border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100">
               {fixedEssayPromptError}
             </div>
           ) : null}
@@ -2585,7 +2585,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
           )}
         >
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -2595,20 +2595,20 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
                 value={questionSearch}
                 onChange={(event) => setQuestionSearch(event.target.value)}
                 placeholder={locale === "en" ? "Search by Question ID, prompt, topic..." : "Tìm theo mã câu hỏi, nội dung, chủ đề..."}
-                className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
               />
             </div>
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Type" : "Loại"}
             </span>
             <select
               value={typeFilter}
               onChange={(event) => setTypeFilter(event.target.value as "all" | Round1QuestionType)}
-              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All types" : "Tất cả loại"}</option>
               {(["single-choice", "multiple-choice", "true-false", "pairing", "essay"] as Round1QuestionType[]).map((value) => (
@@ -2620,14 +2620,14 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <ListFilter className="h-3.5 w-3.5" />
               {locale === "en" ? "Topic" : "Chủ đề"}
             </span>
             <select
               value={topicFilter}
               onChange={(event) => setTopicFilter(event.target.value)}
-              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All topics" : "Tất cả chủ đề"}</option>
               {topicOptions.map((topic) => (
@@ -2640,14 +2640,14 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
 
           {isEssayBank ? null : (
             <label className="space-y-2">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
                 <Filter className="h-3.5 w-3.5" />
                 {locale === "en" ? "Difficulty" : "Độ khó"}
               </span>
               <select
                 value={difficultyFilter}
                 onChange={(event) => setDifficultyFilter(event.target.value as "all" | Round1Question["difficulty"])}
-                className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+                className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
               >
                 <option value="all">{locale === "en" ? "All levels" : "Tất cả mức độ"}</option>
                 <option value="easy">{locale === "en" ? "Easy" : "Dễ"}</option>
@@ -2812,7 +2812,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
           <button
             type="button"
             aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-            className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-slate-950/55"
             onClick={() => {
               if (!deletePendingQuestionId) {
                 setPendingDeleteQuestion(null);
@@ -2823,11 +2823,11 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
+            className="relative w-full max-w-xl overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
           >
-            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.14),rgba(59,130,246,0.08))] px-6 py-5">
+            <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
                   <Trash2 className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -2844,11 +2844,11 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
             </div>
 
             <div className="space-y-4 px-6 py-5">
-              <div className="rounded-[1.4rem] border theme-border theme-panel-subtle p-4">
+              <div className="rounded-lg border theme-border theme-panel-subtle p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill tone="info">{pendingDeleteQuestion.id}</StatusPill>
                   <StatusPill>{pickRound1TypeLabel(locale, pendingDeleteQuestion.type)}</StatusPill>
-                  <span className="theme-chip inline-flex rounded-full px-3 py-1 text-[0.68rem] font-semibold">
+                  <span className="theme-chip inline-flex rounded-control px-3 py-1 text-[0.68rem] font-semibold">
                     {pendingDeleteQuestion.topic}
                   </span>
                 </div>
@@ -2858,7 +2858,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
               </div>
 
               {deleteQuestionError ? (
-                <div className="rounded-2xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
+                <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
                   {deleteQuestionError}
                 </div>
               ) : null}
@@ -2872,7 +2872,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
                   setPendingDeleteQuestion(null);
                   setDeleteQuestionError("");
                 }}
-                className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -2882,7 +2882,7 @@ export function AdminRound1BankDetail({ bankId }: { bankId: string }) {
                 onClick={() => {
                   void handleDeleteQuestion();
                 }}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Trash2 className={cn("h-4 w-4", deletePendingQuestionId ? "animate-pulse" : "")} />
                 {deletePendingQuestionId
@@ -2974,7 +2974,7 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/admin/teams/${group.team.id}`}
-            className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+            className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
             {locale === "en" ? "Open team record" : "Mở hồ sơ đội"}
           </Link>
@@ -2987,7 +2987,7 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
                 detailExportRows,
               )
             }
-            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold"
           >
             <span className="inline-flex items-center gap-2">
               <Download className="h-4 w-4" />
@@ -3052,8 +3052,8 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
             {locale === "en" ? "Team context" : "Thông tin đội"}
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-[minmax(min(100%,24rem),max-content)_minmax(14rem,1fr)]">
-            <div className="min-w-0 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="min-w-0 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Leader" : "Đội trưởng"}
               </p>
               <p className="mt-2 text-lg font-semibold theme-text-strong">
@@ -3068,14 +3068,14 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
                 </Link>
               ) : null}
             </div>
-            <div className="min-w-0 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="min-w-0 rounded-panel border theme-border theme-panel-subtle px-4 py-4">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Keyword" : "Từ khóa"}
               </p>
               <p className="mt-2 text-lg font-semibold theme-text-strong break-words">{team.track}</p>
             </div>
-            <div className="rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4 md:col-span-2">
-              <p className="text-xs uppercase tracking-[0.22em] theme-text-soft">
+            <div className="rounded-panel border theme-border theme-panel-subtle px-4 py-4 md:col-span-2">
+              <p className="text-xs tracking-normal theme-text-soft">
                 {locale === "en" ? "Team bio" : "Bio của đội"}
               </p>
               <p className="mt-2 text-sm leading-7 theme-text-muted">
@@ -3086,11 +3086,11 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
         </Surface>
 
         <Surface className="px-6 py-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] theme-text-soft">
+          <p className="text-xs font-semibold tracking-normal theme-text-soft">
             {locale === "en" ? "Round 1 standing" : "Trạng thái Vòng 1"}
           </p>
           <div className="mt-5 space-y-4">
-            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
+            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
               <p className="text-sm theme-text-muted">
                 {locale === "en" ? "Current status" : "Trạng thái hiện tại"}
               </p>
@@ -3100,7 +3100,7 @@ export function AdminRound1TeamResultDetail({ teamId }: { teamId: string }) {
                 </StatusPill>
               </div>
             </div>
-            <div className="rounded-[1.4rem] border theme-border theme-panel-subtle px-4 py-4">
+            <div className="rounded-lg border theme-border theme-panel-subtle px-4 py-4">
               <p className="text-sm theme-text-muted">
                 {locale === "en" ? "Scoring rule" : "Quy tắc tính điểm"}
               </p>
@@ -3463,7 +3463,7 @@ function AdminRound1QuestionEditorInner({
           <button
             type="button"
             onClick={() => pristineQuestion && setDraft(cloneRound1Question(pristineQuestion))}
-            className="rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+            className="rounded-control border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -3471,7 +3471,7 @@ function AdminRound1QuestionEditorInner({
             type="button"
             disabled={savePending || !isDirty}
             onClick={() => void saveDraft()}
-            className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {mode === "create"
@@ -3486,7 +3486,7 @@ function AdminRound1QuestionEditorInner({
       </div>
 
       {validationMessage ? (
-        <div className="rounded-[1.35rem] border border-amber-400/30 bg-amber-400/12 px-5 py-4 text-sm font-semibold leading-7 text-amber-800 shadow-[0_18px_45px_rgba(245,158,11,0.12)] dark:border-amber-300/25 dark:bg-amber-300/10 dark:text-amber-100">
+        <div className="rounded-lg border border-amber-400/30 bg-amber-400/12 px-5 py-4 text-sm font-semibold leading-7 text-amber-800 dark:border-amber-300/25 dark:bg-amber-300/10 dark:text-amber-100">
           {validationMessage[locale]}
         </div>
       ) : null}
@@ -3639,7 +3639,7 @@ function AdminRound1QuestionEditorInner({
                     return (
                       <div
                         key={option.id}
-                        className="rounded-[1.75rem] border theme-border theme-panel-subtle px-5 py-5"
+                        className="rounded-panel border theme-border theme-panel-subtle px-5 py-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <p className="text-lg font-semibold theme-text-strong">
@@ -3725,7 +3725,7 @@ function AdminRound1QuestionEditorInner({
                     {draft.pairingItems.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-[1.75rem] border theme-border theme-panel-subtle px-5 py-5"
+                        className="rounded-panel border theme-border theme-panel-subtle px-5 py-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <p className="text-lg font-semibold theme-text-strong">

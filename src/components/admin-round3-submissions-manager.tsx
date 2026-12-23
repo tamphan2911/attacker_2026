@@ -47,9 +47,9 @@ const round3Tabs: Array<{
 ];
 
 const stickyTeamHeadClass =
-  "theme-admin-sticky-head sticky left-0 z-30 min-w-[240px] shadow-[12px_0_24px_rgba(14,116,144,0.08)]";
+  "theme-admin-sticky-head sticky left-0 z-30 min-w-[240px]";
 const stickyTeamCellClass =
-  "theme-admin-sticky-cell sticky left-0 z-20 min-w-[240px] shadow-[12px_0_24px_rgba(14,116,144,0.08)]";
+  "theme-admin-sticky-cell sticky left-0 z-20 min-w-[240px]";
 
 function formatDateTime(locale: "en" | "vi", value: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "vi-VN", {
@@ -545,7 +545,7 @@ export function AdminRound3SubmissionsManager() {
               type="button"
               onClick={() => setBatchDeleteOpen(true)}
               disabled={selectedRows.length === 0 || batchDeleting}
-              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa bài đã chọn"}
@@ -579,15 +579,15 @@ export function AdminRound3SubmissionsManager() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center justify-between gap-4 rounded-[1rem] border px-4 py-3 text-left transition duration-200 ${
+                className={`flex items-center justify-between gap-4 rounded-control border px-4 py-3 text-left transition duration-200 ${
                   selected
-                    ? "border-sky-400/40 bg-sky-500/12 shadow-[0_16px_34px_rgba(14,116,144,0.12)]"
+                    ? "border-sky-400/40 bg-sky-500/12"
                     : "theme-border bg-transparent hover:bg-[var(--panel-strong)]"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.9rem] border ${
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border ${
                       selected
                         ? "border-sky-400/35 bg-sky-500/16 text-sky-700 dark:text-sky-100"
                         : "theme-border theme-text-soft"
@@ -614,11 +614,11 @@ export function AdminRound3SubmissionsManager() {
           <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="max-w-4xl">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border border-emerald-500/24 bg-emerald-500/12 text-emerald-700 dark:text-emerald-100">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-control border border-emerald-500/24 bg-emerald-500/12 text-emerald-700 dark:text-emerald-100">
                   <Bot className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+                  <p className="text-xs font-semibold theme-eyebrow">
                     {locale === "en" ? "Emerging GPT scoring" : "Chấm GPT Vòng Đội ươm mầm"}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold theme-text-strong">
@@ -632,7 +632,7 @@ export function AdminRound3SubmissionsManager() {
                   : "Chấm GPT mở sau hạn nộp báo cáo Ươm mầm. Hệ thống dùng rubric Vòng 2 và so sánh từng báo cáo với điểm/nhận xét Vòng 2 của đội."}
               </p>
               {aiError ? (
-                <div className="mt-3 rounded-[1.1rem] border border-amber-300/40 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-900 dark:border-amber-200/24 dark:bg-amber-300/12 dark:text-amber-100">
+                <div className="mt-3 rounded-control border border-amber-300/40 bg-amber-400/12 px-4 py-3 text-sm leading-6 text-amber-900 dark:border-amber-200/24 dark:bg-amber-300/12 dark:text-amber-100">
                   {aiError}
                 </div>
               ) : null}
@@ -646,26 +646,26 @@ export function AdminRound3SubmissionsManager() {
                   { label: locale === "en" ? "GPT scored" : "GPT đã chấm", value: aiOverview?.totals.gptScored ?? "--" },
                   { label: locale === "en" ? "Failed" : "Lỗi", value: aiOverview?.totals.failed ?? "--" },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-[1rem] border theme-border theme-panel-subtle px-3 py-3">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-text-soft">{item.label}</p>
+                  <div key={item.label} className="rounded-control border theme-border theme-panel-subtle px-3 py-3">
+                    <p className="text-[0.68rem] font-semibold tracking-normal theme-text-soft">{item.label}</p>
                     <p className="mt-1 text-lg font-semibold theme-text-strong">{item.value}</p>
                   </div>
                 ))}
               </div>
 
               {activeAiJob ? (
-                <div className="rounded-[1rem] border border-emerald-500/22 bg-emerald-500/10 px-3 py-3 text-sm leading-6 text-emerald-900 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
+                <div className="rounded-control border border-emerald-500/22 bg-emerald-500/10 px-3 py-3 text-sm leading-6 text-emerald-900 dark:border-emerald-300/20 dark:bg-emerald-300/12 dark:text-emerald-100">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 font-semibold">
                       <LoaderCircle className="h-4 w-4 animate-spin" />
                       {locale === "en" ? "Live scoring progress" : "Tiến độ chấm GPT"}
                     </span>
-                    <span className="shrink-0 rounded-full border border-white/50 bg-white/70 px-2.5 py-1 text-xs font-semibold text-emerald-950 dark:border-white/12 dark:bg-white/10 dark:text-emerald-100">
+                    <span className="shrink-0 rounded-control border border-white/50 bg-white/70 px-2.5 py-1 text-xs font-semibold text-emerald-950 dark:border-white/12 dark:bg-white/10 dark:text-emerald-100">
                       {activeAiJob.processedCount}/{activeAiJob.totalEligible} · {activeAiProgressPercent}%
                     </span>
                   </div>
                   <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-950/10 dark:bg-white/10">
-                    <div className="h-full rounded-full bg-[linear-gradient(90deg,#86efac,#22c55e,#059669)] transition-[width] duration-700 ease-out" style={{ width: `${activeAiProgressPercent}%` }} />
+                    <div className="h-full rounded-full bg-emerald-600 transition-[width] duration-700 ease-out" style={{ width: `${activeAiProgressPercent}%` }} />
                   </div>
                 </div>
               ) : null}
@@ -675,7 +675,7 @@ export function AdminRound3SubmissionsManager() {
                   type="button"
                   onClick={() => void startAiScoring("run-all")}
                   disabled={!aiOverview?.emergingClosed || Boolean(activeAiJob) || aiActionLoading != null}
-                  className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                  className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {aiActionLoading === "run-all" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   {locale === "en" ? "Score with GPT" : "Chấm bằng GPT"}
@@ -684,7 +684,7 @@ export function AdminRound3SubmissionsManager() {
                   type="button"
                   onClick={() => void startAiScoring("retry-failed")}
                   disabled={!aiOverview?.emergingClosed || Boolean(activeAiJob) || aiActionLoading != null || (aiOverview?.totals.failed ?? 0) === 0}
-                  className="theme-button-secondary inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                  className="theme-button-secondary inline-flex items-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {aiActionLoading === "retry-failed" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
                   {locale === "en" ? "Retry failed" : "Chạy lại lỗi"}
@@ -698,7 +698,7 @@ export function AdminRound3SubmissionsManager() {
       <Surface className="px-5 py-5 md:px-6">
         <div className={`grid gap-3 ${activeTab === "emerging" ? "lg:grid-cols-[minmax(0,1.35fr)_210px_210px_230px]" : "lg:grid-cols-[minmax(0,1.35fr)_210px_210px]"}`}>
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <Search className="h-3.5 w-3.5" />
               {locale === "en" ? "Search" : "Tìm kiếm"}
             </span>
@@ -708,20 +708,20 @@ export function AdminRound3SubmissionsManager() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={locale === "en" ? "Search by team, title, submitter, or file..." : "Tìm theo đội, tiêu đề, người nộp hoặc tệp..."}
-                className="theme-field h-12 w-full rounded-[1rem] border pl-10 pr-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-control border pl-10 pr-4 text-sm outline-none"
               />
             </div>
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Version" : "Phiên bản"}
             </span>
             <select
               value={versionFilter}
               onChange={(event) => setVersionFilter(event.target.value as "all" | "latest" | "history")}
-              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All versions" : "Tất cả phiên bản"}</option>
               <option value="latest">{locale === "en" ? "Latest only" : "Chỉ bản mới nhất"}</option>
@@ -730,14 +730,14 @@ export function AdminRound3SubmissionsManager() {
           </label>
 
           <label className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
               <Filter className="h-3.5 w-3.5" />
               {locale === "en" ? "Score" : "Điểm"}
             </span>
             <select
               value={scoreFilter}
               onChange={(event) => setScoreFilter(event.target.value as "all" | "scored" | "unscored")}
-              className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+              className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
             >
               <option value="all">{locale === "en" ? "All score states" : "Tất cả trạng thái điểm"}</option>
               <option value="scored">{locale === "en" ? "Scored" : "Đã nhập điểm"}</option>
@@ -747,14 +747,14 @@ export function AdminRound3SubmissionsManager() {
 
           {activeTab === "emerging" ? (
             <label className="space-y-2">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold theme-eyebrow">
                 <Filter className="h-3.5 w-3.5" />
                 {locale === "en" ? "Emerging result" : "Kết quả Ươm mầm"}
               </span>
               <select
                 value={emergingRankFilter}
                 onChange={(event) => setEmergingRankFilter(event.target.value as "all" | "awarded" | "not-awarded")}
-                className="theme-admin-select theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+                className="theme-admin-select theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
               >
                 <option value="all">{locale === "en" ? "All Emerging teams" : "Tất cả đội Ươm mầm"}</option>
                 <option value="awarded">{locale === "en" ? "Awarded top 10" : "Top 10 đạt giải"}</option>
@@ -798,7 +798,7 @@ export function AdminRound3SubmissionsManager() {
                 ].map((label, columnIndex) => (
                   <th
                     key={label}
-                    className={`px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] ${
+                    className={`px-4 py-3 text-xs font-semibold tracking-normal ${
                       columnIndex === 1 ? stickyTeamHeadClass : ""
                     }`}
                   >
@@ -899,7 +899,7 @@ export function AdminRound3SubmissionsManager() {
                             }))
                           }
                           placeholder={locale === "en" ? "Score" : "Điểm"}
-                          className="theme-field h-10 w-24 rounded-[0.8rem] border px-3 text-sm outline-none"
+                          className="theme-field h-10 w-24 rounded-control border px-3 text-sm outline-none"
                         />
                         <button
                           type="button"
@@ -956,7 +956,7 @@ export function AdminRound3SubmissionsManager() {
                         href={row.resourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="theme-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
+                        className="theme-button-primary inline-flex items-center gap-2 rounded-control px-4 py-2 text-xs font-semibold"
                       >
                         <Download className="h-3.5 w-3.5" />
                         {locale === "en" ? "Download" : "Tải tệp"}

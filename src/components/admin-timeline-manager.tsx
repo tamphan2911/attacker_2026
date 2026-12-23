@@ -13,7 +13,7 @@ import { pickText } from "@/lib/site";
 import type { CompetitionRoundKey, TimelineItem } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder h-12 w-full rounded-2xl border theme-border theme-panel px-4 text-sm theme-text-strong outline-none";
+  "theme-placeholder h-12 w-full rounded-lg border theme-border theme-panel px-4 text-sm theme-text-strong outline-none";
 
 const phaseMeta: Record<"general" | CompetitionRoundKey, { en: string; vi: string; tone: "default" | "info" | "success" | "warning" }> = {
   general: { en: "Preparation", vi: "Chuẩn bị", tone: "default" },
@@ -169,7 +169,7 @@ export function AdminTimelineManager() {
             <button
               type="button"
               onClick={handleReset}
-              className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
             >
               <RotateCcw className="h-4 w-4" />
               {locale === "en" ? "Reset changes" : "Đặt lại thay đổi"}
@@ -178,7 +178,7 @@ export function AdminTimelineManager() {
               type="button"
               onClick={handleSave}
               disabled={isSaving || !isDirty}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {isSaving
@@ -228,11 +228,11 @@ export function AdminTimelineManager() {
 
                 <div className="mt-5 space-y-4">
                   {items.map((item) => (
-                    <div key={item.id} className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
+                    <div key={item.id} className="rounded-panel border theme-border theme-panel px-4 py-4">
                       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1.7fr)_170px_140px_170px_140px] lg:items-end">
                         <div className="min-w-0">
                           <div className="inline-flex items-center gap-2">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-2xl border theme-border theme-panel-subtle theme-text-strong">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-lg border theme-border theme-panel-subtle theme-text-strong">
                               <CalendarClock className="h-4 w-4" />
                             </div>
                             <p className="min-w-0 text-sm font-semibold theme-text-strong">{pickText(locale, item.title)}</p>
@@ -240,7 +240,7 @@ export function AdminTimelineManager() {
                         </div>
 
                         <label className="space-y-2">
-                          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+                          <span className="text-xs font-semibold tracking-normal theme-text-soft">
                             {locale === "en" ? "Start date" : "Ngày bắt đầu"}
                           </span>
                           <input
@@ -252,7 +252,7 @@ export function AdminTimelineManager() {
                         </label>
 
                         <label className="space-y-2">
-                          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+                          <span className="text-xs font-semibold tracking-normal theme-text-soft">
                             {locale === "en" ? "Start time" : "Giờ bắt đầu"}
                           </span>
                           <input
@@ -265,7 +265,7 @@ export function AdminTimelineManager() {
                         </label>
 
                         <label className="space-y-2">
-                          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+                          <span className="text-xs font-semibold tracking-normal theme-text-soft">
                             {locale === "en" ? "End date" : "Ngày kết thúc"}
                           </span>
                           <input
@@ -277,7 +277,7 @@ export function AdminTimelineManager() {
                         </label>
 
                         <label className="space-y-2">
-                          <span className="text-xs font-semibold uppercase tracking-[0.22em] theme-text-soft">
+                          <span className="text-xs font-semibold tracking-normal theme-text-soft">
                             {locale === "en" ? "End time" : "Giờ kết thúc"}
                           </span>
                           <input

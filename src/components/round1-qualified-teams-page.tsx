@@ -106,14 +106,7 @@ export function Round1QualifiedTeamsPage() {
       payload.announcementStartTime,
       payload.announcementEndTime,
     );
-  }, [
-    content.toBeAnnouncedLabel,
-    locale,
-    payload?.announcementEndDate,
-    payload?.announcementEndTime,
-    payload?.announcementStartDate,
-    payload?.announcementStartTime,
-  ]);
+  }, [content.toBeAnnouncedLabel, locale, payload]);
 
   const qualifiedTeams = useMemo(() => payload?.qualifiedTeams ?? [], [payload?.qualifiedTeams]);
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
@@ -166,14 +159,12 @@ export function Round1QualifiedTeamsPage() {
         <Surface className="overflow-hidden px-6 py-6 md:px-8 md:py-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
             <div className="flex items-start gap-4">
-              <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.25rem] border border-sky-400/28 bg-[linear-gradient(135deg,rgba(186,230,253,0.92),rgba(191,219,254,0.72))] text-sky-800 dark:border-sky-300/20 dark:bg-sky-300/12 dark:text-sky-100">
-                <Clock3 className="h-6 w-6" />
-              </div>
+              <Clock3 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 theme-accent" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] theme-eyebrow">
+                <p className="text-sm font-semibold theme-eyebrow">
                   {pickText(locale, content.announcementDateLabel)}
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold theme-text-strong">{announcementLabel}</h2>
+                <h2 className="mt-2 text-2xl font-semibold tabular-nums theme-text-strong">{announcementLabel}</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-7 theme-text-muted">
                   {pickText(locale, content.waitingNotice)}
                 </p>
@@ -182,15 +173,15 @@ export function Round1QualifiedTeamsPage() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/timeline"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-sky-300/45 bg-sky-100/75 px-5 py-3 text-sm font-semibold text-sky-900 transition hover:-translate-y-0.5 hover:bg-sky-100 dark:border-sky-300/18 dark:bg-sky-300/12 dark:text-sky-100"
+                href="/competition/timeline"
+                className="theme-button-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold"
               >
                 {pickText(locale, content.viewTimelineLabel)}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/news"
-                className="inline-flex items-center justify-center gap-2 rounded-full border theme-border theme-panel px-5 py-3 text-sm font-semibold theme-text-strong"
+                className="theme-button-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold"
               >
                 {pickText(locale, content.openNewsLabel)}
               </Link>
@@ -210,11 +201,9 @@ export function Round1QualifiedTeamsPage() {
       />
 
       {payload.adminPreview ? (
-        <Surface className="border-sky-500/28 bg-[linear-gradient(135deg,rgba(224,242,254,0.92),rgba(219,234,254,0.70))] px-5 py-4 dark:border-sky-300/20 dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.14),rgba(37,99,235,0.10))]">
+        <Surface className="px-5 py-4">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-500/24 bg-white/70 text-sky-700 dark:border-sky-200/18 dark:bg-white/10 dark:text-sky-100">
-              <ShieldCheck className="h-4.5 w-4.5" />
-            </span>
+            <ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 theme-accent" />
             <div>
               <p className="text-sm font-semibold theme-text-strong">
                 {pickText(locale, content.adminPreviewTitle)}
@@ -242,7 +231,7 @@ export function Round1QualifiedTeamsPage() {
           <div className="border-b theme-border px-5 py-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] theme-eyebrow">
+                <p className="text-sm font-semibold theme-eyebrow">
                   {pickText(locale, content.listHeader.eyebrow)}
                 </p>
                 <p className="mt-2 text-sm leading-6 theme-text-muted">
@@ -255,7 +244,7 @@ export function Round1QualifiedTeamsPage() {
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder={pickText(locale, content.searchPlaceholder)}
-                  className="theme-field h-12 w-full rounded-full border px-11 text-sm font-medium outline-none transition focus:border-sky-400/60"
+                  className="theme-field h-12 w-full rounded-md border px-11 text-sm font-medium transition-colors focus:border-[var(--brand)]"
                 />
               </label>
             </div>
@@ -264,28 +253,25 @@ export function Round1QualifiedTeamsPage() {
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
-                <tr className="border-b theme-border bg-[rgba(244,249,255,0.9)] dark:bg-white/[0.04]">
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                <tr className="border-b theme-border theme-panel-subtle">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, content.teamColumnLabel)}
                   </th>
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, content.membersColumnLabel)}
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {filteredTeams.map((team, index) => {
-                  const rowToneClassName =
-                    currentTeam?.id === team.teamId
-                      ? "bg-cyan-100/82 shadow-[inset_4px_0_0_rgba(14,165,233,0.82)] dark:bg-cyan-300/[0.14] dark:shadow-[inset_4px_0_0_rgba(103,232,249,0.72)]"
-                      : index % 2 === 0
-                        ? "bg-white/72 dark:bg-white/[0.035]"
-                        : "bg-sky-50/72 dark:bg-sky-300/[0.055]";
+                {filteredTeams.map((team) => {
+                  const isCurrentTeam = currentTeam?.id === team.teamId;
 
                   return (
                     <tr
                       key={team.teamId}
-                      className={`border-b border-slate-200/75 transition-colors last:border-b-0 hover:bg-sky-100/70 dark:border-white/10 dark:hover:bg-sky-300/[0.10] ${rowToneClassName}`}
+                      className={`border-b theme-border last:border-b-0 ${
+                        isCurrentTeam ? "bg-blue-50 dark:bg-sky-300/10" : ""
+                      }`}
                     >
                       <td className="px-5 py-4">
                         <div className="flex min-w-[15rem] items-center gap-3">
@@ -293,7 +279,7 @@ export function Round1QualifiedTeamsPage() {
                             label={team.teamName}
                             tone={team.avatarTone}
                             imageSrc={team.avatarImageSrc ?? undefined}
-                            className="h-10 w-10 rounded-[0.95rem]"
+                            className="h-10 w-10 shrink-0 rounded-md"
                           />
                           <div>
                             <p className="font-semibold theme-text-strong">{team.teamName}</p>
@@ -303,32 +289,32 @@ export function Round1QualifiedTeamsPage() {
                       </td>
                       <td className="px-5 py-4">
                         <div className="min-w-[32rem]">
-                          <div className="mb-3 inline-flex items-center gap-2 rounded-full border theme-border theme-panel px-3 py-1 text-xs font-semibold theme-text-strong">
+                          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold theme-text-strong">
                             <Users2 className="h-3.5 w-3.5 theme-text-soft" />
                             {team.memberCount} {pickText(locale, content.membersSuffix)}
                           </div>
-                          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                             {team.members.map((member) => (
                               <div
                                 key={member.userId}
-                                className="flex min-w-0 items-center gap-2 rounded-[1rem] border theme-border bg-white/70 px-3 py-2 dark:bg-white/[0.04]"
+                                className="flex min-w-0 items-center gap-2"
                               >
                                 <GradientAvatar
                                   label={member.name}
                                   tone={member.avatarTone}
                                   imageSrc={member.avatarImageSrc ?? undefined}
-                                  className="h-8 w-8 rounded-xl"
+                                  className="h-8 w-8 shrink-0 rounded-md"
                                 />
                                 <div className="min-w-0">
                                   <div className="flex min-w-0 items-center gap-2">
                                     <p className="truncate text-xs font-semibold theme-text-strong">{member.name}</p>
                                     {member.isLeader ? (
-                                      <span className="shrink-0 rounded-full border border-sky-600/20 bg-sky-100/82 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-sky-800 dark:border-sky-300/18 dark:bg-sky-300/12 dark:text-sky-100">
+                                      <span className="shrink-0 rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-800 dark:bg-sky-300/10 dark:text-sky-100">
                                         {pickText(locale, content.leaderLabel)}
                                       </span>
                                     ) : null}
                                   </div>
-                                  <p className="mt-0.5 line-clamp-2 text-[0.68rem] leading-4 theme-text-soft">
+                                  <p className="mt-0.5 line-clamp-2 text-xs leading-4 theme-text-soft">
                                     {member.university || pickText(locale, content.universityMissingLabel)}
                                   </p>
                                 </div>

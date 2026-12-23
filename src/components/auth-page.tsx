@@ -152,7 +152,7 @@ const authFieldClassName =
   "theme-placeholder w-full bg-transparent text-[0.95rem] theme-text-strong outline-none placeholder:text-[0.78rem] md:placeholder:text-[0.84rem] lg:placeholder:text-[0.9rem]";
 
 const authTextareaClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3.5 text-[0.95rem] theme-text-strong outline-none placeholder:text-[0.78rem] md:placeholder:text-[0.84rem] lg:placeholder:text-[0.9rem]";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3.5 text-[0.95rem] theme-text-strong outline-none placeholder:text-[0.78rem] md:placeholder:text-[0.84rem] lg:placeholder:text-[0.9rem]";
 
 function requiredFieldLabel(label: string) {
   return `${label} (*)`;
@@ -813,7 +813,7 @@ export function AuthPage() {
       <div className="mx-auto max-w-3xl">
         <Surface className="px-6 py-6 md:px-8 md:py-8 xl:px-10 xl:py-10">
           <div className="mb-6 space-y-3 text-center">
-            <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.3em]">
+            <p className="theme-eyebrow text-sm font-semibold">
               {pickText(locale, pageContent.auth.header.eyebrow)}
             </p>
             <h1 className="theme-heading text-3xl font-semibold theme-text-strong">
@@ -824,9 +824,9 @@ export function AuthPage() {
             </p>
           </div>
 
-          <div className="relative grid grid-cols-2 rounded-[1.6rem] border theme-border theme-panel p-1.5">
+          <div className="relative grid grid-cols-2 rounded-panel border theme-border theme-panel p-1.5">
             <span
-              className={`pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-[1.2rem] bg-[linear-gradient(135deg,#58c4ff,#418bca,#2d75c5)] shadow-[0_18px_40px_rgba(45,117,197,0.24)] transition-transform duration-300 ${
+              className={`pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-lg bg-[var(--action)] transition-transform duration-300 ${
                 mode === "register" ? "translate-x-full" : "translate-x-0"
               }`}
             />
@@ -849,7 +849,7 @@ export function AuthPage() {
                   key={item.id}
                   type="button"
                   onClick={() => toggleMode(item.id as "signin" | "register")}
-                  className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-[1.2rem] px-4 py-3 text-sm font-semibold transition ${
+                  className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition ${
                     mode === item.id ? "text-white" : "theme-text-muted"
                   }`}
                 >
@@ -868,7 +868,7 @@ export function AuthPage() {
                     <span className="text-sm theme-text-muted">
                       {locale === "en" ? "Email" : "Email"}
                     </span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <ShieldCheck className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={loginId}
@@ -886,7 +886,7 @@ export function AuthPage() {
 
                   <label className="space-y-2 xl:col-span-2">
                     <span className="text-sm theme-text-muted">{locale === "en" ? "Password" : "Mật khẩu"}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <LockKeyhole className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         type={isSigninPasswordVisible ? "text" : "password"}
@@ -927,7 +927,7 @@ export function AuthPage() {
                   <p className="text-sm theme-text-muted">
                     {locale === "en" ? "Security check" : "Xác minh bảo mật"}
                   </p>
-                  <div className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
+                  <div className="rounded-panel border theme-border theme-panel px-4 py-4">
                     {HAS_TURNSTILE_SITE_KEY ? (
                       <>
                         <div ref={turnstileContainerRef} className="min-h-[70px]" />
@@ -945,7 +945,7 @@ export function AuthPage() {
                 <button
                   type="submit"
                   disabled={isBusy || authStatus === "loading" || !turnstileToken}
-                  className="w-full rounded-[1.4rem] bg-[linear-gradient(135deg,#58c4ff,#418bca,#2d75c5)] px-5 py-3.5 text-sm font-semibold text-white"
+                  className="theme-button-primary w-full px-5 py-3.5 text-sm"
                 >
                   {isBusy
                     ? locale === "en"
@@ -961,7 +961,7 @@ export function AuthPage() {
                 <div className="grid gap-4 xl:grid-cols-2">
                   <label className="space-y-2 xl:col-span-2">
 	                    <span className="text-sm theme-text-muted">{requiredFieldLabel(locale === "en" ? "Full name" : "Họ tên")}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <UserRound className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={registerForm.name}
@@ -975,7 +975,7 @@ export function AuthPage() {
 
                   <label className="space-y-2 xl:col-span-2">
                     <span className="text-sm theme-text-muted">{requiredFieldLabel("Email")}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <Mail className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={registerForm.email}
@@ -990,7 +990,7 @@ export function AuthPage() {
                   <label className="space-y-2 xl:col-span-2">
 	                    <span className="text-sm theme-text-muted">{requiredFieldLabel(locale === "en" ? "University" : "Trường")}</span>
                     <div ref={universityMenuRef} className="relative">
-                      <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                      <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                         <Building2 className="mr-3 h-4 w-4 theme-text-faint" />
                         <input
                           value={registerForm.university}
@@ -1015,7 +1015,7 @@ export function AuthPage() {
                       </div>
 
                       {isUniversityMenuOpen ? (
-                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.6rem)] z-20 rounded-[1.4rem] border theme-border p-2 shadow-[0_22px_55px_rgba(15,23,42,0.14)]">
+                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.6rem)] z-20 rounded-lg border theme-border p-2">
                           <div className="max-h-64 space-y-1 overflow-y-auto pr-1">
                             {filteredUniversities.slice(0, 8).map((entry) => {
                               const label = pickText(locale, entry);
@@ -1026,10 +1026,10 @@ export function AuthPage() {
                                   type="button"
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => applyUniversityValue(label)}
-                                  className="flex w-full items-center justify-between rounded-[1rem] px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)]"
+                                  className="flex w-full items-center justify-between rounded-control px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)]"
                                 >
                                   <span className="theme-text-strong">{label}</span>
-                                  <span className="text-[11px] uppercase tracking-[0.22em] theme-text-faint">
+                                  <span className="text-[11px] tracking-normal theme-text-faint">
                                     {locale === "en" ? "Pick" : "Chọn"}
                                   </span>
                                 </button>
@@ -1041,10 +1041,10 @@ export function AuthPage() {
                                 type="button"
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => applyUniversityValue(registerForm.university.trim())}
-                                className="flex w-full items-center justify-between rounded-[1rem] border border-dashed theme-border px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.05)]"
+                                className="flex w-full items-center justify-between rounded-control border border-dashed theme-border px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.05)]"
                               >
                                 <span className="theme-text-strong">{registerForm.university.trim()}</span>
-                                <span className="text-[11px] uppercase tracking-[0.22em] theme-text-faint">
+                                <span className="text-[11px] tracking-normal theme-text-faint">
                                   {locale === "en" ? "Use custom" : "Dùng tên này"}
                                 </span>
                               </button>
@@ -1062,7 +1062,7 @@ export function AuthPage() {
 
                   <label className="space-y-2">
 	                    <span className="text-sm theme-text-muted">{requiredFieldLabel(locale === "en" ? "Major" : "Chuyên ngành")}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <Building2 className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={registerForm.major}
@@ -1076,7 +1076,7 @@ export function AuthPage() {
 
                   <label className="space-y-2">
 	                    <span className="text-sm theme-text-muted">{requiredFieldLabel(locale === "en" ? "Student ID" : "Mã số sinh viên")}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <UserRound className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={registerForm.studentId}
@@ -1094,7 +1094,7 @@ export function AuthPage() {
                       <button
                         type="button"
                         onClick={() => setIsClassYearMenuOpen((current) => !current)}
-                        className="flex w-full items-center rounded-2xl border theme-border theme-panel px-4 py-3.5 text-left outline-none transition hover:border-sky-400/32 focus:border-sky-400/44 focus:ring-4 focus:ring-sky-400/12"
+                        className="flex w-full items-center rounded-lg border theme-border theme-panel px-4 py-3.5 text-left outline-none transition hover:border-sky-400/32 focus:border-sky-400/44 focus:ring-4 focus:ring-sky-400/12"
                         aria-haspopup="listbox"
                         aria-expanded={isClassYearMenuOpen}
                       >
@@ -1112,7 +1112,7 @@ export function AuthPage() {
                       </button>
 
                       {isClassYearMenuOpen ? (
-                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.6rem)] z-20 rounded-[1.4rem] border theme-border p-2 shadow-[0_22px_55px_rgba(15,23,42,0.14)]">
+                        <div className="theme-auth-university-menu theme-panel-strong absolute left-0 right-0 top-[calc(100%+0.6rem)] z-20 rounded-lg border theme-border p-2">
                           <div className="max-h-64 space-y-1 overflow-y-auto pr-1" role="listbox">
                             {classYearOptions.map((option) => {
                               const label = pickText(locale, option.label);
@@ -1126,12 +1126,12 @@ export function AuthPage() {
                                   aria-selected={isSelected}
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => applyClassYearValue(option.value)}
-                                  className={`flex w-full items-center justify-between rounded-[1rem] px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)] ${
+                                  className={`flex w-full items-center justify-between rounded-control px-3 py-3 text-left text-sm transition hover:bg-[rgba(23,114,208,0.06)] ${
                                     isSelected ? "bg-[rgba(23,114,208,0.08)]" : ""
                                   }`}
                                 >
                                   <span className="theme-text-strong">{label}</span>
-                                  <span className="text-[11px] uppercase tracking-[0.22em] theme-text-faint">
+                                  <span className="text-[11px] tracking-normal theme-text-faint">
                                     {isSelected ? (locale === "en" ? "Selected" : "Đã chọn") : locale === "en" ? "Pick" : "Chọn"}
                                   </span>
                                 </button>
@@ -1160,7 +1160,7 @@ export function AuthPage() {
 
                   <label className="space-y-2 xl:col-span-2">
 	                    <span className="text-sm theme-text-muted">{requiredFieldLabel(locale === "en" ? "Password" : "Mật khẩu")}</span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <LockKeyhole className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         type={isRegisterPasswordVisible ? "text" : "password"}
@@ -1191,7 +1191,7 @@ export function AuthPage() {
                     <span className="text-sm theme-text-muted">
 	                      {requiredFieldLabel(locale === "en" ? "Confirm password" : "Xác nhận mật khẩu")}
                     </span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <CircleCheck className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         type={isRegisterConfirmPasswordVisible ? "text" : "password"}
@@ -1222,7 +1222,7 @@ export function AuthPage() {
                     <span className="text-sm theme-text-muted">
                       {locale === "en" ? "Referal code (optional)" : "Referal code (không bắt buộc)"}
                     </span>
-                    <div className="flex items-center rounded-2xl border theme-border theme-panel px-4 py-3.5">
+                    <div className="flex items-center rounded-lg border theme-border theme-panel px-4 py-3.5">
                       <Ticket className="mr-3 h-4 w-4 theme-text-faint" />
                       <input
                         value={registerForm.referralCode}
@@ -1239,7 +1239,7 @@ export function AuthPage() {
                   <p className="text-sm theme-text-muted">
                     {requiredFieldLabel(locale === "en" ? "Security check" : "Xác minh bảo mật")}
                   </p>
-                  <div className="rounded-[1.5rem] border theme-border theme-panel px-4 py-4">
+                  <div className="rounded-panel border theme-border theme-panel px-4 py-4">
                     {HAS_TURNSTILE_SITE_KEY ? (
                       <>
                         <div ref={turnstileContainerRef} className="min-h-[70px]" />
@@ -1257,7 +1257,7 @@ export function AuthPage() {
                 <button
                   type="submit"
                   disabled={isBusy || authStatus === "loading"}
-                  className="w-full rounded-[1.4rem] bg-[linear-gradient(135deg,#58c4ff,#418bca,#2d75c5)] px-5 py-3.5 text-sm font-semibold text-white"
+                  className="theme-button-primary w-full px-5 py-3.5 text-sm"
                 >
                   {isBusy
                     ? locale === "en"
@@ -1272,19 +1272,19 @@ export function AuthPage() {
 
             {signinMessage ? (
               <div
-                className={`space-y-3 rounded-[1.5rem] border px-4 py-4 text-left shadow-[0_12px_32px_rgba(15,23,42,0.08)] ${
+                className={`space-y-3 rounded-panel border px-4 py-4 text-left ${
                   signinMessageTone === "success"
-                    ? "border-emerald-500/28 bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(52,211,153,0.08))] dark:border-emerald-300/18 dark:bg-emerald-300/10"
+                    ? "border-emerald-500/28 bg-emerald-500/10 dark:border-emerald-300/18 dark:bg-emerald-300/10"
                     : signinMessageTone === "warning"
-                      ? "border-amber-500/30 bg-[linear-gradient(135deg,rgba(251,191,36,0.16),rgba(245,158,11,0.08))] dark:border-amber-300/20 dark:bg-amber-300/10"
+                      ? "border-amber-500/30 bg-amber-400/15 dark:border-amber-300/20 dark:bg-amber-300/10"
                       : signinMessageTone === "error"
-                        ? "border-rose-500/28 bg-[linear-gradient(135deg,rgba(244,63,94,0.14),rgba(251,113,133,0.08))] dark:border-rose-300/20 dark:bg-rose-300/10"
-                        : "border-sky-500/24 bg-[linear-gradient(135deg,rgba(56,189,248,0.14),rgba(59,130,246,0.08))] dark:border-sky-300/18 dark:bg-sky-300/10"
+                        ? "border-rose-500/28 bg-rose-500/10 dark:border-rose-300/20 dark:bg-rose-300/10"
+                        : "border-sky-500/24 bg-[var(--brand-tint)] dark:border-sky-300/18 dark:bg-sky-300/10"
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border ${
+                    className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                       signinMessageTone === "success"
                         ? "border-emerald-500/20 bg-white/70 text-emerald-700 dark:border-emerald-300/18 dark:bg-white/5 dark:text-emerald-200"
                         : signinMessageTone === "warning"
@@ -1301,7 +1301,7 @@ export function AuthPage() {
                     )}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] theme-text-faint">
+                    <p className="text-[0.7rem] font-semibold tracking-normal theme-text-faint">
                       {signinMessageTone === "success"
                         ? locale === "en"
                           ? "Success"
@@ -1326,7 +1326,7 @@ export function AuthPage() {
                 {signinActionHref && signinActionLabel ? (
                   <Link
                     href={signinActionHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/72 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:border-sky-500/28 hover:bg-white/92 active:scale-[0.98] dark:border-white/10 dark:bg-white/6 dark:text-white dark:hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-control border border-slate-900/10 bg-white/72 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:border-sky-500/28 hover:bg-white/92 active:scale-[0.98] dark:border-white/10 dark:bg-white/6 dark:text-white dark:hover:bg-white/10"
                   >
                     {typeof signinActionLabel === "string" ? signinActionLabel : pickText(locale, signinActionLabel)}
                   </Link>

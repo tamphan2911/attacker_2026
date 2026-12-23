@@ -50,7 +50,7 @@ function HeaderBrandLogo({
   const darkImage = darkImageSrc || lightImage;
 
   return (
-    <span className="relative block h-10 w-[10.75rem] max-w-[58vw] overflow-hidden transition duration-300 group-hover:-translate-y-0.5 sm:h-11 sm:w-[12rem] sm:max-w-none">
+    <span className="relative block h-10 w-[10.75rem] max-w-[58vw] overflow-hidden sm:h-11 sm:w-[12rem] sm:max-w-none">
       <Image
         src={lightImage}
         alt={label}
@@ -81,7 +81,7 @@ function HeaderTooltip({
   return (
     <div className="group relative inline-flex">
       {children}
-      <span className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-40 mt-3 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-medium opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <span aria-hidden="true" className="theme-header-tooltip pointer-events-none absolute left-1/2 top-full z-40 mt-3 -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
         {label}
       </span>
     </div>
@@ -297,14 +297,14 @@ function NotificationMenu({
       <button
         type="button"
         onClick={handleButtonClick}
-        className="theme-panel-strong theme-text-strong relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition hover:-translate-y-0.5"
+        className="theme-text-strong relative inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors hover:bg-blue-500/10"
         aria-label={locale === "en" ? "Open notifications" : "Mở thông báo"}
         aria-haspopup={unreadCount > 0 ? "menu" : undefined}
         aria-expanded={unreadCount > 0 ? isOpen : undefined}
       >
-        <Bell className="h-4 w-4 theme-accent" />
+        <Bell className="h-[1.125rem] w-[1.125rem]" />
         {unreadCount > 0 ? (
-          <span className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-white bg-[linear-gradient(135deg,#fb7185,#f97316)] px-1 text-[0.65rem] font-bold leading-none text-white shadow-[0_12px_24px_rgba(249,115,22,0.34)]">
+          <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-700 px-1 text-[0.65rem] font-bold leading-none text-white">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
@@ -313,10 +313,10 @@ function NotificationMenu({
       {isOpen && unreadCount > 0 ? (
         <div
           role="menu"
-          className="theme-card-shadow-soft theme-profile-menu absolute right-0 top-full z-50 mt-3 w-[23rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[1.6rem] border p-2 backdrop-blur-2xl"
+          className="theme-profile-menu absolute right-0 top-full z-50 mt-3 w-[23rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border p-2"
         >
           <div className="px-3 py-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+            <p className="text-sm font-semibold theme-text-strong">
               {locale === "en" ? "Notifications" : "Thông báo"}
             </p>
           </div>
@@ -328,7 +328,7 @@ function NotificationMenu({
                 role="menuitem"
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  "grid gap-1 rounded-[1.1rem] border px-3 py-3 transition hover:bg-[rgba(23,114,208,0.08)] dark:hover:bg-[rgba(88,196,255,0.12)]",
+                  "grid gap-1 rounded-md border px-3 py-3 transition-colors hover:bg-blue-500/10",
                   item.meta?.isTeamRemoval
                     ? "border-rose-300/36 bg-rose-400/10"
                     : item.meta?.isMessageRequest
@@ -342,21 +342,21 @@ function NotificationMenu({
                   <span className="truncate text-sm font-semibold theme-text-strong">{getItemTitle(item)}</span>
                   <span
                     className={cn(
-                      "shrink-0 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold",
+                      "shrink-0 rounded px-2 py-0.5 text-[0.7rem] font-semibold",
                       item.meta?.isTeamRemoval
-                        ? "border-rose-400/42 bg-[linear-gradient(135deg,rgba(251,113,133,0.24),rgba(244,63,94,0.18))] text-rose-900 dark:text-rose-100"
+                        ? "bg-rose-400/15 text-rose-900 dark:text-rose-100"
                         : item.meta?.isMessageRequest
-                        ? "border-amber-400/45 bg-[linear-gradient(135deg,rgba(251,191,36,0.28),rgba(249,115,22,0.18))] text-amber-950 dark:text-amber-100"
+                        ? "bg-amber-400/15 text-amber-950 dark:text-amber-100"
                         : item.meta?.isOrganizer
-                          ? "border-cyan-300/34 bg-cyan-400/14 text-cyan-800 dark:text-cyan-100"
-                          : "theme-border bg-white/50 theme-text-soft dark:bg-white/6",
+                          ? "bg-cyan-400/15 text-cyan-900 dark:text-cyan-100"
+                          : "bg-blue-500/10 theme-text-body",
                     )}
                   >
                     {getItemBadgeLabel(item)}
                   </span>
                 </span>
                 <span className="line-clamp-2 text-xs leading-5 theme-text-muted">{getItemDescription(item)}</span>
-                <span className="text-[0.68rem] font-medium theme-text-faint">
+                <span className="text-xs theme-text-muted">
                   {formatNotificationTime(locale, item.createdAt)}
                 </span>
               </Link>
@@ -365,7 +365,7 @@ function NotificationMenu({
           <Link
             href="/messages"
             onClick={() => setIsOpen(false)}
-            className="mt-2 flex items-center justify-center gap-2 rounded-[1.1rem] border theme-border theme-panel-subtle px-3 py-3 text-sm font-semibold theme-text-strong transition hover:border-sky-300/28"
+            className="mt-2 flex items-center justify-center gap-2 border-t theme-border px-3 py-3 text-sm font-semibold theme-accent underline-offset-4 hover:underline"
           >
             {locale === "en" ? "Open message center" : "Mở trung tâm tin nhắn"}
             <ArrowRight className="h-4 w-4" />
@@ -446,34 +446,43 @@ export function SiteHeader() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const closeMobileMenu = () => setIsOpen(false);
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMobileMenu();
+    };
+    desktop.addEventListener("change", closeMobileMenu);
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeMobileMenu);
+      window.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
 
-  const topbarContactWrapClass =
-    "inline-flex items-center overflow-hidden rounded-full border border-white/18 bg-slate-950/24 shadow-[0_12px_30px_rgba(2,8,20,0.18)] ring-1 ring-white/10 backdrop-blur-md dark:border-white/12 dark:bg-[rgba(255,255,255,0.09)] dark:shadow-[0_12px_30px_rgba(2,8,20,0.16)]";
   const topbarContactLinkClass =
-    "topbar-contact-link inline-flex h-8 items-center gap-2 bg-white/[0.08] px-3 text-[0.68rem] font-semibold text-white transition hover:bg-white/[0.16] hover:text-white md:text-[0.7rem]";
+    "topbar-contact-link h-8 items-center gap-2 px-2.5 text-xs font-medium text-white underline-offset-4 hover:underline lg:px-4 last:pr-0";
   const topbarContactIconClass = "topbar-contact-icon h-3.5 w-3.5 text-white";
-  const topbarContactDividerClass = "h-4 w-px bg-white/20";
+  const topbarContactDividerClass = "h-3 w-px bg-white/30";
+  const mobileLinkClass = "flex min-h-12 items-center px-2 text-base font-medium transition-colors hover:bg-blue-500/10";
+  const mobileControlClass = "theme-panel-strong theme-text-strong inline-flex min-h-12 items-center justify-center gap-2 rounded-md border px-3 text-sm font-medium";
 
   return (
     <header className="sticky top-0 z-50">
       <div className="theme-topbar">
-        <div className="mx-auto max-w-7xl px-4 py-2 md:px-8">
-          <div className="flex items-center justify-between gap-4 overflow-hidden xl:flex-nowrap">
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <p className="text-center text-[0.61rem] font-semibold uppercase tracking-[0.1em] text-white/95 md:text-left lg:text-[0.71rem] lg:tracking-[0.18em]">
+        <div className="mx-auto max-w-7xl px-4 py-2 md:px-8 md:py-1">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="text-center text-[0.65rem] font-medium tracking-wide text-white md:text-left lg:text-xs">
                 {pickText(locale, topbarSlogan)}
               </p>
             </div>
 
             <div className="hidden shrink-0 items-center md:flex">
-              <div className={topbarContactWrapClass}>
+              <div className="inline-flex items-center">
                 <Link
-                  className={topbarContactLinkClass}
+                  className={cn("inline-flex", topbarContactLinkClass)}
                   href="/messages?organizer=1"
                   aria-label={topbarSupportLabel}
                 >
@@ -482,7 +491,7 @@ export function SiteHeader() {
                 </Link>
                 <span className={topbarContactDividerClass} />
                 <a
-                  className={topbarContactLinkClass}
+                  className={cn("inline-flex", topbarContactLinkClass)}
                   href={`mailto:${topbarEmail}`}
                   aria-label={topbarEmail}
                 >
@@ -491,7 +500,7 @@ export function SiteHeader() {
                 </a>
                 <span className={topbarContactDividerClass} />
                 <a
-                  className={topbarContactLinkClass}
+                  className={cn("inline-flex", topbarContactLinkClass)}
                   href={`tel:${topbarPhone}`}
                 >
                   <PhoneCall className={topbarContactIconClass} />
@@ -514,9 +523,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="theme-navbar relative border-b backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <Link href="/" className="group min-w-0 shrink-0" onClick={() => setIsOpen(false)}>
+      <div className="theme-navbar border-b">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 md:px-8 xl:py-3">
+          <Link href="/" className="min-w-0 shrink-0" onClick={() => setIsOpen(false)}>
             <HeaderBrandLogo
               lightImageSrc={headerBrandLogoLightImage}
               darkImageSrc={headerBrandLogoDarkImage}
@@ -524,7 +533,7 @@ export function SiteHeader() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:gap-7 xl:flex">
+          <nav aria-label={locale === "en" ? "Main navigation" : "Điều hướng chính"} className="hidden items-center gap-7 xl:flex">
             {primaryNavItems.map((item) => {
               const isActive =
                 isActiveRoute(item.href) ||
@@ -535,10 +544,8 @@ export function SiteHeader() {
                 <div
                   key={item.href}
                   className={cn(
-                    "group relative py-2.5 text-sm font-medium transition",
-                    isActive
-                      ? "text-[var(--text-strong)]"
-                      : "theme-text-muted hover:text-[var(--text-strong)]",
+                    "group relative py-2.5 text-sm font-medium",
+                    isActive ? "theme-accent" : "theme-text-body",
                   )}
                   onMouseEnter={() => {
                     if (item.children) {
@@ -561,56 +568,48 @@ export function SiteHeader() {
                     }
                   }}
                 >
-                  <span
-                    className={cn(
-                      "pointer-events-none absolute inset-y-0 -inset-x-3 rounded-full transition duration-200",
-                      isActive
-                        ? "bg-[rgba(23,114,208,0.1)]"
-                        : "bg-[rgba(23,114,208,0.08)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
-                    )}
-                  />
                   <Link
                     href={item.href}
                     onClick={() => setOpenDesktopDropdownHref(null)}
-                    className="relative z-10 inline-flex items-center gap-1.5"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className="inline-flex items-center gap-1.5"
                   >
                     <span>{pickText(locale, item.label)}</span>
                     {item.children ? (
                       <ChevronDown
                         className={cn(
-                          "h-3.5 w-3.5 transition",
-                          isDesktopDropdownOpen ? "translate-y-0.5" : "group-hover:translate-y-0.5 group-focus-within:translate-y-0.5",
+                          "h-3.5 w-3.5 transition-transform",
+                          isDesktopDropdownOpen && "rotate-180",
                         )}
                       />
                     ) : null}
                   </Link>
                   <span
                     className={cn(
-                      "pointer-events-none absolute bottom-0 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[var(--brand)] transition-all duration-200",
-                      isActive
-                        ? "w-full"
-                        : "w-0 group-hover:w-full group-focus-within:w-full",
+                      "pointer-events-none absolute inset-x-0 -bottom-[13px] h-0.5 bg-[var(--brand)] transition-opacity",
+                      !isActive && "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                     )}
                   />
 
                   {item.children ? (
                     <div
                       className={cn(
-                        "absolute left-1/2 top-full z-30 w-56 -translate-x-1/2 pt-3 transition duration-200",
-                        isDesktopDropdownOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+                        "absolute left-0 top-full z-30 w-56 pt-3 transition-opacity",
+                        isDesktopDropdownOpen ? "visible opacity-100" : "invisible opacity-0",
                       )}
                     >
-                      <div className="theme-card-shadow-soft theme-nav-dropdown rounded-[1.5rem] border theme-border p-2 backdrop-blur-xl">
+                      <div className="theme-nav-dropdown rounded-lg border p-1.5">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
                             onClick={() => setOpenDesktopDropdownHref(null)}
+                            aria-current={pathname === child.href ? "page" : undefined}
                             className={cn(
-                              "block rounded-[1rem] px-4 py-3 text-sm transition",
+                              "block rounded-md px-3 py-2.5 text-sm transition-colors",
                               isActiveChildRoute(child.href)
-                                ? "bg-[rgba(23,114,208,0.08)] text-[var(--text-strong)]"
-                                : "theme-text-body hover:bg-[rgba(23,114,208,0.06)] hover:text-[var(--text-strong)]",
+                                ? "theme-text-strong bg-blue-500/10"
+                                : "theme-text-body hover:bg-blue-500/10",
                             )}
                           >
                             {pickText(locale, child.label)}
@@ -624,7 +623,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 xl:flex">
+          <div className="hidden items-center gap-1.5 xl:flex">
             <NotificationMenu isLoggedIn={isLoggedIn} locale={locale} />
             <HeaderTooltip
               label={
@@ -640,13 +639,13 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="theme-panel-strong theme-text-strong inline-flex h-10 w-10 items-center justify-center rounded-full border transition hover:-translate-y-0.5"
-                aria-label="Toggle color theme"
+                className="theme-text-strong inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors hover:bg-blue-500/10"
+                aria-label={locale === "en" ? "Toggle color theme" : "Đổi giao diện"}
               >
                 {theme === "dark" ? (
-                  <SunMedium className="h-4 w-4 text-amber-300" />
+                  <SunMedium className="h-[1.125rem] w-[1.125rem]" />
                 ) : (
-                  <MoonStar className="h-4 w-4 theme-accent" />
+                  <MoonStar className="h-[1.125rem] w-[1.125rem]" />
                 )}
               </button>
             </HeaderTooltip>
@@ -660,9 +659,9 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="theme-panel-strong theme-text-strong inline-flex items-center gap-2 rounded-full border px-3.5 py-2.5 text-sm font-medium transition hover:-translate-y-0.5"
+                className="theme-text-strong mr-2 inline-flex h-10 items-center gap-2 rounded-md px-2.5 text-sm font-medium transition-colors hover:bg-blue-500/10"
               >
-                <Globe2 className="h-4 w-4 theme-accent" />
+                <Globe2 className="h-4 w-4" />
                 <span>{locale === "en" ? "VI" : "EN"}</span>
                 {isPending ? <span className="theme-text-soft text-xs">...</span> : null}
               </button>
@@ -676,26 +675,24 @@ export function SiteHeader() {
                   aria-expanded={isProfileMenuOpen}
                   onClick={() => setIsProfileMenuOpen((current) => !current)}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-full p-0.5 transition hover:-translate-y-0.5",
-                    isProfileRoute || isProfileMenuOpen
-                      ? "bg-[linear-gradient(135deg,rgba(23,114,208,0.92),rgba(14,165,233,0.86))] shadow-[0_12px_32px_rgba(14,165,233,0.24)]"
-                      : "border border-white/10 bg-white/20 hover:border-sky-300/26 hover:bg-white/28",
+                    "inline-flex items-center justify-center rounded-full border-2 p-0.5 transition-colors hover:border-[var(--brand)]",
+                    isProfileRoute || isProfileMenuOpen ? "border-[var(--brand)]" : "border-transparent",
                   )}
                 >
                   <GradientAvatar
                     label={currentUser.name}
                     tone={currentUser.avatarTone}
                     imageSrc={currentUser.avatarImageSrc}
-                    className="h-10 w-10 rounded-full border border-white/65 bg-slate-900 text-xs"
+                    className="h-9 w-9 rounded-full text-xs"
                   />
                 </button>
 
                 {isProfileMenuOpen ? (
                   <div
                     role="menu"
-                    className="theme-card-shadow-soft theme-profile-menu absolute right-0 top-full z-40 mt-3 w-[20rem] max-w-[calc(100vw-1rem)] rounded-[1.6rem] border p-3 backdrop-blur-2xl"
+                    className="theme-profile-menu absolute right-0 top-full z-40 mt-3 w-[20rem] max-w-[calc(100vw-1rem)] rounded-lg border p-2"
                   >
-                    <div className="theme-profile-summary rounded-[1.2rem] border px-4 py-4">
+                    <div className="theme-border border-b px-3 py-3">
                       <div className="flex items-center gap-3">
                         <GradientAvatar
                           label={currentUser.name}
@@ -710,14 +707,14 @@ export function SiteHeader() {
                       </div>
                     </div>
 
-                    <div className="mt-3 grid gap-1.5">
+                    <div className="mt-2 grid gap-1">
                       <Link
                         href="/profile"
                         role="menuitem"
                         onClick={() => setIsProfileMenuOpen(false)}
-                        className="inline-flex items-center gap-3 rounded-[1rem] px-4 py-3 text-sm font-medium theme-text-body transition hover:bg-[rgba(23,114,208,0.08)] hover:text-[var(--text-strong)] dark:hover:bg-[rgba(88,196,255,0.12)]"
+                        className="inline-flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium theme-text-body transition-colors hover:bg-blue-500/10"
                       >
-                        <UserRound className="h-4 w-4 text-sky-400" />
+                        <UserRound className="h-4 w-4" />
                         <span>{locale === "en" ? "Profile" : "Hồ sơ"}</span>
                       </Link>
                       <button
@@ -727,9 +724,9 @@ export function SiteHeader() {
                           setIsProfileMenuOpen(false);
                           void signOutCurrentUser();
                         }}
-                        className="inline-flex items-center gap-3 rounded-[1rem] px-4 py-3 text-left text-sm font-medium theme-text-body transition hover:bg-[rgba(23,114,208,0.08)] hover:text-[var(--text-strong)] dark:hover:bg-[rgba(88,196,255,0.12)]"
+                        className="inline-flex items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium theme-text-body transition-colors hover:bg-blue-500/10"
                       >
-                        <LogOut className="h-4 w-4 text-sky-400" />
+                        <LogOut className="h-4 w-4" />
                         <span>{locale === "en" ? "Log out" : "Đăng xuất"}</span>
                       </button>
                     </div>
@@ -739,7 +736,7 @@ export function SiteHeader() {
             ) : (
               <Link
                 href="/auth"
-                className="theme-button-primary inline-flex min-w-[7rem] items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition hover:brightness-110"
+                className="theme-button-primary inline-flex h-10 items-center justify-center rounded-md px-5 text-sm font-semibold whitespace-nowrap transition-colors"
               >
                 {locale === "en" ? "Log in" : "Đăng nhập"}
               </Link>
@@ -754,10 +751,10 @@ export function SiteHeader() {
               setIsProfileMenuOpen(false);
             }}
             className={cn(
-              "theme-panel-strong theme-text-strong inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition xl:hidden",
-              isOpen ? "shadow-[0_16px_36px_rgba(23,114,208,0.18)]" : "hover:-translate-y-0.5",
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-blue-500/10 xl:hidden",
+              isOpen ? "bg-blue-500/10 theme-accent" : "theme-text-strong",
             )}
-            aria-label={locale === "en" ? "Toggle navigation" : "Mở menu điều hướng"}
+            aria-label={locale === "en" ? "Toggle navigation" : isOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
             aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -765,9 +762,9 @@ export function SiteHeader() {
         </div>
 
         {isOpen ? (
-          <div className="absolute left-0 right-0 top-full z-40 min-h-[calc(100dvh-7.25rem)] border-t theme-border bg-[rgba(239,247,255,0.94)] px-3 py-3 shadow-[0_28px_70px_rgba(13,37,66,0.18)] backdrop-blur-2xl dark:bg-[rgba(7,18,35,0.94)] xl:hidden">
-            <div className="mx-auto max-h-[calc(100dvh-7.25rem)] max-w-md overflow-y-auto overscroll-contain pr-1">
-              <div className="grid gap-2 pb-3">
+          <div className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain bg-[var(--header-bar)] px-4 pb-8 xl:hidden">
+            <div className="mx-auto max-w-lg">
+              <nav aria-label={locale === "en" ? "Main navigation" : "Điều hướng chính"} className="grid divide-y divide-[var(--line)]">
                 {primaryNavItems.map((item) => {
                   const isActive =
                     isActiveRoute(item.href) ||
@@ -777,17 +774,13 @@ export function SiteHeader() {
 
                   if (item.children) {
                     return (
-                      <div key={item.href} className="theme-panel-strong rounded-[1.25rem] border p-1.5">
-                        <div className="flex items-stretch gap-1.5">
+                      <div key={item.href}>
+                        <div className="flex items-stretch">
                           <Link
                             href={item.href}
                             onClick={() => setIsOpen(false)}
-                            className={cn(
-                              "flex min-h-12 flex-1 items-center rounded-[1rem] px-4 text-sm font-semibold transition",
-                              isActive
-                                ? "theme-button-primary"
-                                : "theme-text-strong hover:bg-[rgba(23,114,208,0.08)]",
-                            )}
+                            aria-current={pathname === item.href ? "page" : undefined}
+                            className={cn(mobileLinkClass, "flex-1", isActive ? "theme-accent" : "theme-text-strong")}
                           >
                             {itemLabel}
                           </Link>
@@ -798,7 +791,7 @@ export function SiteHeader() {
                                 current === item.href ? null : item.href,
                               )
                             }
-                            className="theme-panel-subtle inline-flex min-h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border theme-border transition hover:bg-[rgba(23,114,208,0.08)]"
+                            className="inline-flex min-h-12 w-12 shrink-0 items-center justify-center transition-colors hover:bg-blue-500/10"
                             aria-label={
                               locale === "en"
                                 ? `Toggle ${itemLabel} links`
@@ -810,33 +803,24 @@ export function SiteHeader() {
                           </button>
                         </div>
 
-                        <div
-                          className={cn(
-                            "grid transition-all duration-300 ease-out",
-                            isDropdownOpen ? "mt-1.5 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                          )}
-                        >
-                          <div className="overflow-hidden">
-                            <div className="grid gap-1 border-t theme-border px-1.5 pt-1.5">
-                              {item.children.map((child) => (
-                                <Link
-                                  key={child.href}
-                                  href={child.href}
-                                  onClick={() => setIsOpen(false)}
-                                  className={cn(
-                                    "flex min-h-11 items-center justify-between rounded-[0.95rem] px-3.5 text-sm font-medium transition",
-                                    isActiveChildRoute(child.href)
-                                      ? "bg-[rgba(23,114,208,0.1)] text-[var(--text-strong)]"
-                                      : "theme-text-muted hover:bg-[rgba(23,114,208,0.07)] hover:text-[var(--text-strong)]",
-                                  )}
-                                >
-                                  <span>{pickText(locale, child.label)}</span>
-                                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                                </Link>
-                              ))}
-                            </div>
+                        {isDropdownOpen ? (
+                          <div className="ml-2 mb-3 grid border-l theme-border pl-3">
+                            {item.children.map((child) => (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                onClick={() => setIsOpen(false)}
+                                aria-current={pathname === child.href ? "page" : undefined}
+                                className={cn(
+                                  "flex min-h-11 items-center px-2 text-sm font-medium transition-colors hover:bg-blue-500/10",
+                                  isActiveChildRoute(child.href) ? "theme-accent" : "theme-text-body",
+                                )}
+                              >
+                                {pickText(locale, child.label)}
+                              </Link>
+                            ))}
                           </div>
-                        </div>
+                        ) : null}
                       </div>
                     );
                   }
@@ -846,29 +830,24 @@ export function SiteHeader() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "theme-panel-strong flex min-h-13 items-center justify-between rounded-[1.25rem] border px-4 text-sm font-semibold transition",
-                        isActive
-                          ? "theme-button-primary"
-                          : "theme-text-strong hover:-translate-y-0.5 hover:bg-[rgba(23,114,208,0.08)]",
-                      )}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className={cn(mobileLinkClass, isActive ? "theme-accent" : "theme-text-strong")}
                     >
-                      <span>{itemLabel}</span>
-                      <ArrowRight className="h-4 w-4 shrink-0" />
+                      {itemLabel}
                     </Link>
                   );
                 })}
-              </div>
+              </nav>
 
-              <div className="grid gap-2 border-t theme-border pt-3">
+              <div className="grid gap-2 border-t theme-border pt-5">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="theme-panel-strong theme-text-strong inline-flex min-h-12 items-center justify-center gap-2 rounded-[1.1rem] border px-3 text-sm font-semibold"
+                    className={mobileControlClass}
                   >
                     {theme === "dark" ? (
-                      <SunMedium className="h-4 w-4 text-amber-300" />
+                      <SunMedium className="h-4 w-4 theme-accent" />
                     ) : (
                       <MoonStar className="h-4 w-4 theme-accent" />
                     )}
@@ -885,7 +864,7 @@ export function SiteHeader() {
                   <button
                     type="button"
                     onClick={toggleLocale}
-                    className="theme-panel-strong theme-text-strong inline-flex min-h-12 items-center justify-center gap-2 rounded-[1.1rem] border px-3 text-sm font-semibold"
+                    className={mobileControlClass}
                   >
                     <Globe2 className="h-4 w-4 theme-accent" />
                     <span>{locale === "en" ? "VI" : "EN"}</span>
@@ -898,7 +877,7 @@ export function SiteHeader() {
                     <Link
                       href="/messages"
                       onClick={() => setIsOpen(false)}
-                      className="theme-panel-strong theme-text-strong inline-flex min-h-12 items-center justify-center gap-2 rounded-[1.1rem] border px-4 text-center text-sm font-semibold"
+                      className={mobileControlClass}
                     >
                       <Bell className="h-4 w-4 theme-accent" />
                       <span>{locale === "en" ? "Messages" : "Tin nhắn"}</span>
@@ -908,8 +887,8 @@ export function SiteHeader() {
                         href="/profile"
                         onClick={() => setIsOpen(false)}
                         className={cn(
-                          "inline-flex min-h-12 items-center justify-center gap-2 rounded-[1.1rem] border px-3 text-center text-sm font-semibold",
-                          isProfileRoute ? "theme-button-primary" : "theme-panel-strong theme-text-strong",
+                          mobileControlClass,
+                          isProfileRoute && "underline underline-offset-4",
                         )}
                       >
                         <GradientAvatar
@@ -926,7 +905,7 @@ export function SiteHeader() {
                           setIsOpen(false);
                           void signOutCurrentUser();
                         }}
-                        className="theme-panel-strong theme-text-strong inline-flex min-h-12 items-center justify-center gap-2 rounded-[1.1rem] border px-3 text-center text-sm font-semibold"
+                        className={mobileControlClass}
                       >
                         <LogOut className="h-4 w-4" />
                         <span>{locale === "en" ? "Log out" : "Đăng xuất"}</span>
@@ -937,7 +916,7 @@ export function SiteHeader() {
                   <Link
                     href="/auth"
                     onClick={() => setIsOpen(false)}
-                    className="theme-button-primary inline-flex min-h-12 items-center justify-center rounded-[1.1rem] px-4 text-center text-sm font-semibold"
+                    className="theme-button-primary inline-flex min-h-12 items-center justify-center rounded-md px-4 text-center text-sm font-semibold"
                   >
                     {locale === "en" ? "Log in" : "Đăng nhập"}
                   </Link>

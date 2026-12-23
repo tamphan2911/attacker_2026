@@ -13,7 +13,7 @@ import {
 import type { Locale, Round1TestBank } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 const selectFieldClassName = `${fieldClassName} theme-admin-select`;
 
 function sortTopics(locale: Locale, topics: string[]) {
@@ -272,7 +272,7 @@ export function Round1TopicsManager() {
     <Surface className="px-6 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="max-w-3xl">
-          <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
+          <p className="theme-eyebrow text-sm font-semibold">
             {locale === "en" ? "Round 1 topics" : "Chủ đề Vòng 1"}
           </p>
           <h2 className="mt-2 theme-heading text-3xl font-semibold theme-text-strong">
@@ -290,7 +290,7 @@ export function Round1TopicsManager() {
       </div>
 
       {!canManageTopics ? (
-        <div className="mt-5 rounded-[1.35rem] border border-amber-500/20 bg-amber-400/10 px-4 py-3 text-sm leading-6 text-amber-950 dark:text-amber-100">
+        <div className="mt-5 rounded-lg border border-amber-500/20 bg-amber-400/10 px-4 py-3 text-sm leading-6 text-amber-950 dark:text-amber-100">
           {locale === "en"
             ? "Only admin accounts can add, edit, or delete Round 1 topics."
             : "Chỉ tài khoản admin mới có thể thêm, sửa hoặc xóa chủ đề Vòng 1."}
@@ -303,9 +303,9 @@ export function Round1TopicsManager() {
         </div>
       ) : null}
 
-      <div className="mt-6 overflow-x-auto rounded-[1.5rem] border theme-border">
+      <div className="mt-6 overflow-x-auto rounded-panel border theme-border">
         <div className="min-w-[680px]">
-          <div className="grid grid-cols-[64px_minmax(220px,1fr)_220px_130px] border-b theme-border bg-[var(--panel-strong)] px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] theme-text-soft">
+          <div className="grid grid-cols-[64px_minmax(220px,1fr)_220px_130px] border-b theme-border bg-[var(--panel-strong)] px-4 py-3 text-xs font-semibold tracking-normal theme-text-soft">
             <span>#</span>
             <span>{locale === "en" ? "Topic name" : "Tên chủ đề"}</span>
             <span>{locale === "en" ? "Questions" : "Câu hỏi"}</span>
@@ -390,7 +390,7 @@ export function Round1TopicsManager() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 rounded-[1.5rem] border theme-border theme-panel-subtle px-4 py-4 md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col gap-3 rounded-panel border theme-border theme-panel-subtle px-4 py-4 md:flex-row md:items-center">
         <input
           value={newTopic}
           onChange={(event) => setNewTopic(event.target.value)}
@@ -410,7 +410,7 @@ export function Round1TopicsManager() {
           type="button"
           onClick={() => void addTopic()}
           disabled={!canManageTopics || !canAddMoreTopics || saving}
-          className="theme-button-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
+          className="theme-button-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
         >
           <CirclePlus className="h-4 w-4" />
           {locale === "en" ? "Add topic" : "Thêm chủ đề"}
@@ -419,7 +419,7 @@ export function Round1TopicsManager() {
 
       {pendingDeleteTopic ? (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/55 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/55 px-4 py-6"
           role="dialog"
           aria-modal="true"
           onMouseDown={(event) => {
@@ -428,10 +428,10 @@ export function Round1TopicsManager() {
             }
           }}
         >
-          <Surface className="w-full max-w-lg rounded-[1.75rem] px-6 py-6 shadow-[0_28px_80px_rgba(2,8,20,0.28)]">
+          <Surface className="w-full max-w-lg rounded-panel px-6 py-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.24em]">
+                <p className="theme-eyebrow text-sm font-semibold">
                   {locale === "en" ? "Confirm deletion" : "Xác nhận xóa"}
                 </p>
                 <h3 className="mt-2 theme-heading text-2xl font-semibold theme-text-strong">
@@ -447,7 +447,7 @@ export function Round1TopicsManager() {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-5 rounded-[1.25rem] border theme-border theme-panel-subtle px-4 py-4">
+            <div className="mt-5 rounded-lg border theme-border theme-panel-subtle px-4 py-4">
               <p className="text-sm theme-text-muted">{locale === "en" ? "Topic" : "Chủ đề"}</p>
               <p className="mt-1 text-lg font-semibold theme-text-strong">{pendingDeleteTopic}</p>
             </div>
@@ -460,7 +460,7 @@ export function Round1TopicsManager() {
               <button
                 type="button"
                 onClick={() => setPendingDeleteIndex(null)}
-                className="theme-button-secondary inline-flex justify-center rounded-full border px-5 py-3 text-sm font-semibold"
+                className="theme-button-secondary inline-flex justify-center rounded-control border px-5 py-3 text-sm font-semibold"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -468,7 +468,7 @@ export function Round1TopicsManager() {
                 type="button"
                 onClick={() => void confirmDeleteTopic()}
                 disabled={saving}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-55"
               >
                 <Trash2 className="h-4 w-4" />
                 {locale === "en" ? "Delete topic" : "Xóa chủ đề"}

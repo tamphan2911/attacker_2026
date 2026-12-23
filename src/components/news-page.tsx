@@ -95,11 +95,11 @@ export function NewsPage() {
       <div className="space-y-8">
         <SectionHeading
           eyebrow={pickText(locale, pageContent.news.latest.eyebrow)}
-          title={locale === "en" ? "No news articles yet." : "Chua co bai viet nao."}
+          title={locale === "en" ? "No news yet" : "Chưa có tin mới"}
           description={
             locale === "en"
-              ? "Admin can add articles from admin mode."
-              : "Admin co the them bai viet tu admin mode."
+              ? "Competition updates will appear here."
+              : "Thông tin mới về cuộc thi sẽ được cập nhật tại đây."
           }
         />
       </div>
@@ -110,7 +110,7 @@ export function NewsPage() {
     <div className="space-y-10">
       <section>
         <div className="grid gap-3 xl:grid-cols-[minmax(22rem,1.35fr)_minmax(13rem,0.75fr)_minmax(13rem,0.75fr)_auto] xl:items-center">
-          <label className="theme-news-search group flex h-12 w-full min-w-0 items-center gap-3 rounded-[1.2rem] border px-3.5 transition">
+          <label className="theme-news-search group flex h-12 w-full min-w-0 items-center gap-3 rounded-lg border px-3.5 transition">
             <div className="theme-news-search-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition">
               <Search className="h-4 w-4" />
             </div>
@@ -134,14 +134,14 @@ export function NewsPage() {
                   setQuery("");
                   setPageState(1);
                 }}
-                className="theme-news-search-clear rounded-full border px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] transition"
+                className="theme-news-search-clear rounded-control border px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal transition"
               >
                 {locale === "en" ? "Clear" : "Xóa"}
               </button>
             ) : null}
           </label>
 
-          <label className="theme-news-filter-control group relative flex h-12 min-w-0 items-center gap-2 rounded-[1.2rem] border px-3.5 text-sm">
+          <label className="theme-news-filter-control group relative flex h-12 min-w-0 items-center gap-2 rounded-lg border px-3.5 text-sm">
             <Filter className="h-4 w-4 shrink-0 text-[var(--brand-deep)] dark:text-[var(--brand-soft)]" />
             <span className="sr-only">{locale === "en" ? "Category" : "Chuyên mục"}</span>
             <select
@@ -164,7 +164,7 @@ export function NewsPage() {
             </span>
           </label>
 
-          <label className="theme-news-filter-control group relative flex h-12 min-w-0 items-center gap-2 rounded-[1.2rem] border px-3.5 text-sm">
+          <label className="theme-news-filter-control group relative flex h-12 min-w-0 items-center gap-2 rounded-lg border px-3.5 text-sm">
             <Tag className="h-4 w-4 shrink-0 text-[var(--brand-deep)] dark:text-[var(--brand-soft)]" />
             <span className="sr-only">{locale === "en" ? "Tag" : "Thẻ"}</span>
             <select
@@ -196,7 +196,7 @@ export function NewsPage() {
               setTagFilter("all");
               setPageState(1);
             }}
-            className="theme-button-secondary inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+            className="theme-button-secondary inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-control border px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
           >
             <X className="h-4 w-4" />
             {locale === "en" ? "Reset filters" : "Xóa bộ lọc"}
@@ -219,7 +219,7 @@ export function NewsPage() {
         ) : (
           paginatedPosts.map((post) => (
             <Link key={post.slug} href={`/news/${post.slug}`}>
-              <Surface className="group overflow-hidden px-0 py-0 transition hover:-translate-y-0.5 hover:border-sky-300/22 hover:bg-[var(--panel-strong)]">
+              <Surface className="group overflow-hidden px-0 py-0 transition hover:border-sky-300/22 hover:bg-[var(--panel-strong)]">
                 <div className="grid gap-0 lg:grid-cols-[360px_minmax(0,1fr)]">
                   <div className="relative min-h-[280px] overflow-hidden">
                     <Image
@@ -227,14 +227,14 @@ export function NewsPage() {
                       alt={pickText(locale, post.featuredImageAlt ?? post.coverImageAlt)}
                       fill
                       sizes="(min-width: 1024px) 360px, 100vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.02]"
+                      className="object-cover transition duration-700"
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,18,35,0.08),rgba(7,18,35,0.18),rgba(7,18,35,0.82))]" />
                     <div className="absolute left-6 top-6 z-10">
                       <StatusPill>{pickText(locale, post.category)}</StatusPill>
                     </div>
                     <div className="absolute inset-x-0 bottom-0 px-6 py-6 text-white">
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/66">
+                      <p className="text-xs font-semibold tracking-normal text-white/66">
                         {pickText(locale, post.coverLabel)}
                       </p>
                       <p className="mt-3 text-sm text-white/78">
@@ -257,7 +257,7 @@ export function NewsPage() {
                         {post.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border theme-border-strong theme-panel px-3 py-1 text-xs theme-text-muted"
+                            className="rounded-control border theme-border-strong theme-panel px-3 py-1 text-xs theme-text-muted"
                           >
                             #{tag}
                           </span>
@@ -279,7 +279,7 @@ export function NewsPage() {
       {filteredPosts.length > NEWS_PAGE_SIZE ? (
         <section>
           <div className="flex flex-col gap-3 border-t theme-border pt-5 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] theme-text-soft">
+            <p className="text-xs font-medium tracking-normal theme-text-soft">
               {locale === "en"
                 ? `Showing ${(page - 1) * NEWS_PAGE_SIZE + 1}-${Math.min(page * NEWS_PAGE_SIZE, filteredPosts.length)} of ${filteredPosts.length}`
                 : `Hiển thị ${(page - 1) * NEWS_PAGE_SIZE + 1}-${Math.min(page * NEWS_PAGE_SIZE, filteredPosts.length)} / ${filteredPosts.length}`}
@@ -301,7 +301,7 @@ export function NewsPage() {
                   <button
                     type="button"
                     onClick={() => setPageState(1)}
-                    className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong transition hover:bg-[var(--panel-strong)]"
+                    className="inline-flex h-10 min-w-10 items-center justify-center rounded-control border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong transition hover:bg-[var(--panel-strong)]"
                   >
                     1
                   </button>
@@ -315,9 +315,9 @@ export function NewsPage() {
                   type="button"
                   onClick={() => setPageState(value)}
                   className={cn(
-                    "inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold transition",
+                    "inline-flex h-10 min-w-10 items-center justify-center rounded-control border px-3 text-sm font-semibold transition",
                     value === page
-                      ? "border-sky-300/26 bg-[linear-gradient(135deg,#0a1d34,#1772d0)] text-white shadow-[0_16px_34px_rgba(23,114,208,0.18)]"
+                      ? "border-sky-300/26 bg-[var(--navy)] text-white"
                       : "theme-border theme-panel theme-text-strong hover:bg-[var(--panel-strong)]",
                   )}
                 >
@@ -333,7 +333,7 @@ export function NewsPage() {
                   <button
                     type="button"
                     onClick={() => setPageState(pageCount)}
-                    className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong transition hover:bg-[var(--panel-strong)]"
+                    className="inline-flex h-10 min-w-10 items-center justify-center rounded-control border theme-border theme-panel px-3 text-sm font-semibold theme-text-strong transition hover:bg-[var(--panel-strong)]"
                   >
                     {pageCount}
                   </button>

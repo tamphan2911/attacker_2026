@@ -54,14 +54,14 @@ export function AdminBulkDeleteDialog({
       <button
         type="button"
         aria-label={locale === "en" ? "Close dialog" : "Đóng hộp thoại"}
-        className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-slate-950/55"
         onClick={busy ? undefined : onClose}
       />
-      <div className="theme-panel theme-card-shadow relative w-full max-w-2xl overflow-hidden rounded-[2rem] border theme-border">
+      <div className="theme-panel shadow-sm relative w-full max-w-2xl overflow-hidden rounded-panel border theme-border">
         <div className="border-b theme-border bg-red-50/80 px-6 py-5 dark:bg-red-400/10">
           <div className="flex items-start justify-between gap-4">
             <div className="flex gap-4">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-300/50 bg-red-100 text-red-800 dark:border-red-200/20 dark:bg-red-400/15 dark:text-red-100">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-red-300/50 bg-red-100 text-red-800 dark:border-red-200/20 dark:bg-red-400/15 dark:text-red-100">
                 <Trash2 className="h-5 w-5" />
               </span>
               <div>
@@ -81,7 +81,7 @@ export function AdminBulkDeleteDialog({
         </div>
 
         <div className="space-y-4 px-6 py-5">
-          <div className="rounded-[1.25rem] border border-red-300/45 bg-red-50/80 px-4 py-4 dark:border-red-200/20 dark:bg-red-400/10">
+          <div className="rounded-lg border border-red-300/45 bg-red-50/80 px-4 py-4 dark:border-red-200/20 dark:bg-red-400/10">
             <p className="text-sm font-semibold text-red-900 dark:text-red-100">
               {locale === "en" ? "Records to be deleted" : "Dữ liệu sẽ bị xóa"}
             </p>
@@ -89,7 +89,7 @@ export function AdminBulkDeleteDialog({
               {previewItems.map((item) => (
                 <p
                   key={item}
-                  className="rounded-xl border border-red-300/35 bg-white/65 px-3 py-2 text-xs font-semibold text-red-900 dark:border-red-200/15 dark:bg-white/5 dark:text-red-100"
+                  className="rounded-lg border border-red-300/35 bg-white/65 px-3 py-2 text-xs font-semibold text-red-900 dark:border-red-200/15 dark:bg-white/5 dark:text-red-100"
                 >
                   {item}
                 </p>
@@ -104,7 +104,7 @@ export function AdminBulkDeleteDialog({
 
           {passwordRequired ? (
             <label className="block space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] theme-eyebrow">
+              <span className="text-xs font-semibold theme-eyebrow">
                 {locale === "en" ? "Delete-all password" : "Mật khẩu xác nhận xóa tất cả"}
               </span>
               <input
@@ -115,7 +115,7 @@ export function AdminBulkDeleteDialog({
                   setPasswordError("");
                 }}
                 placeholder={locale === "en" ? "Enter confirmation password" : "Nhập mật khẩu xác nhận"}
-                className="theme-field h-12 w-full rounded-[1rem] border px-4 text-sm outline-none"
+                className="theme-field h-12 w-full rounded-control border px-4 text-sm outline-none"
               />
               {passwordError ? (
                 <p className="text-sm font-semibold text-red-600 dark:text-red-200">{passwordError}</p>
@@ -129,7 +129,7 @@ export function AdminBulkDeleteDialog({
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
@@ -137,7 +137,7 @@ export function AdminBulkDeleteDialog({
             type="button"
             onClick={submit}
             disabled={busy}
-            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Trash2 className={cn("h-4 w-4", busy && "animate-pulse")} />
             {busy ? (locale === "en" ? "Deleting..." : "Đang xóa...") : confirmLabel}

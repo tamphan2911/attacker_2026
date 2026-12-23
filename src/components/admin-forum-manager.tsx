@@ -94,7 +94,7 @@ function IconActionButton({
       className="theme-button-danger group relative inline-flex h-10 w-10 items-center justify-center rounded-full border disabled:cursor-not-allowed disabled:opacity-50"
     >
       {children}
-      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-700 shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
+      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-control border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal text-slate-700 group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
         {label}
       </span>
     </button>
@@ -257,7 +257,7 @@ export function AdminForumManager() {
       <Surface className="overflow-hidden px-0 py-0">
         <div className="border-b theme-border px-5 py-5">
           <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_220px_180px]">
-            <label className="theme-news-search flex items-center gap-3 rounded-[1.25rem] border px-4 py-3">
+            <label className="theme-news-search flex items-center gap-3 rounded-lg border px-4 py-3">
               <span className="theme-news-search-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                 <Search className="h-4 w-4" />
               </span>
@@ -269,12 +269,12 @@ export function AdminForumManager() {
               />
             </label>
 
-            <label className="theme-panel-subtle flex items-center gap-3 rounded-[1.25rem] border theme-border px-4 py-3">
+            <label className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
               <Filter className="h-4 w-4 text-sky-700 dark:text-sky-200" />
               <select
                 value={categoryFilter}
                 onChange={(event) => setCategoryFilter(event.target.value as ThreadCategoryFilter)}
-                className="theme-admin-select h-11 w-full rounded-[1rem] border px-3 text-sm font-semibold outline-none"
+                className="theme-admin-select h-11 w-full rounded-control border px-3 text-sm font-semibold outline-none"
               >
                 <option value="all">{locale === "en" ? "All categories" : "Tất cả phân loại"}</option>
                 {categoryOptions.map((category) => (
@@ -285,12 +285,12 @@ export function AdminForumManager() {
               </select>
             </label>
 
-            <label className="theme-panel-subtle flex items-center gap-3 rounded-[1.25rem] border theme-border px-4 py-3">
+            <label className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
               <MessageSquare className="h-4 w-4 text-emerald-700 dark:text-emerald-200" />
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value as ThreadStatusFilter)}
-                className="theme-admin-select h-11 w-full rounded-[1rem] border px-3 text-sm font-semibold outline-none"
+                className="theme-admin-select h-11 w-full rounded-control border px-3 text-sm font-semibold outline-none"
               >
                 <option value="all">{locale === "en" ? "All status" : "Tất cả trạng thái"}</option>
                 <option value="open">{getStatusLabel(locale, "open")}</option>
@@ -300,7 +300,7 @@ export function AdminForumManager() {
           </div>
 
           {error ? (
-            <div className="mt-4 rounded-[1.25rem] border border-rose-500/18 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-100">
+            <div className="mt-4 rounded-lg border border-rose-500/18 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-100">
               {error}
             </div>
           ) : null}
@@ -309,7 +309,7 @@ export function AdminForumManager() {
               type="button"
               onClick={() => setBatchDeleteOpen(true)}
               disabled={selectedThreads.length === 0 || batchDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -320,7 +320,7 @@ export function AdminForumManager() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] text-left text-sm">
             <thead className="border-b theme-border theme-panel-subtle">
-              <tr className="text-xs uppercase tracking-[0.18em] theme-text-soft">
+              <tr className="text-xs tracking-normal theme-text-soft">
                 <th className="px-4 py-3 text-center">
                   <input
                     type="checkbox"
@@ -396,7 +396,7 @@ export function AdminForumManager() {
                     >
                       <Link
                         href={`/forum?thread=${encodeURIComponent(thread.slug)}`}
-                        className="group inline-flex min-w-0 flex-col rounded-xl transition hover:text-sky-700 dark:hover:text-sky-200"
+                        className="group inline-flex min-w-0 flex-col rounded-lg transition hover:text-sky-700 dark:hover:text-sky-200"
                       >
                         <span className="truncate font-semibold theme-text-strong group-hover:text-sky-700 dark:group-hover:text-sky-200">
                           {thread.title}
@@ -411,7 +411,7 @@ export function AdminForumManager() {
                       <p className="mt-1 truncate text-xs theme-text-soft">{thread.author.university || thread.university}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="theme-chip inline-flex rounded-full px-3 py-1 text-[0.68rem] font-semibold">
+                      <span className="theme-chip inline-flex rounded-control px-3 py-1 text-[0.68rem] font-semibold">
                         {getCategoryLabel(locale, thread.category)}
                       </span>
                     </td>
@@ -455,10 +455,10 @@ export function AdminForumManager() {
       </Surface>
 
       {pendingDeleteThread ? (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4 backdrop-blur-sm">
-          <div className="theme-panel theme-card-shadow w-full max-w-lg rounded-[1.8rem] border px-6 py-6">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[rgba(7,18,35,0.62)] p-4">
+          <div className="theme-panel shadow-sm w-full max-w-lg rounded-panel border px-6 py-6">
             <div className="flex items-start gap-4">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-rose-500/24 bg-rose-500/12 text-rose-800 dark:text-rose-100">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-rose-500/24 bg-rose-500/12 text-rose-800 dark:text-rose-100">
                 <Trash2 className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
@@ -476,7 +476,7 @@ export function AdminForumManager() {
               <button
                 type="button"
                 onClick={() => setPendingDeleteThread(null)}
-                className="theme-button-secondary inline-flex items-center justify-center rounded-full border px-4 py-2.5 text-sm font-semibold"
+                className="theme-button-secondary inline-flex items-center justify-center rounded-control border px-4 py-2.5 text-sm font-semibold"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -484,7 +484,7 @@ export function AdminForumManager() {
                 type="button"
                 disabled={Boolean(isDeletingSlug)}
                 onClick={() => void handleDeleteThread(pendingDeleteThread)}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control border px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
               >
                 {isDeletingSlug ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                 {locale === "en" ? "Delete thread" : "Xóa chủ đề"}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
-import { SectionHeading, StatusPill, Surface } from "@/components/site-ui";
+import { GradientAvatar, SectionHeading, StatusPill, Surface } from "@/components/site-ui";
 import { formatDateRangeLabel, pickText } from "@/lib/site";
 import type { EditableFinalistsGuidancePanel } from "@/types/site";
 
@@ -29,42 +29,6 @@ interface Round2FinalistsPayload {
 
 function createEmptySlots<T>(items: T[], count: number) {
   return Array.from({ length: count }, (_, index) => items[index] ?? null);
-}
-
-function getTeamInitials(label: string) {
-  return label
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
-function TeamRectangleAvatar({
-  label,
-  tone,
-  imageSrc,
-  className,
-}: {
-  label: string;
-  tone: string;
-  imageSrc?: string;
-  className: string;
-}) {
-  return (
-    <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[0.85rem] bg-gradient-to-br text-sm font-semibold text-white ${tone} ${className}`}
-    >
-      {imageSrc ? (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${imageSrc})` }}
-        />
-      ) : null}
-      <span className={imageSrc ? "hidden" : "relative z-10"}>{getTeamInitials(label)}</span>
-    </div>
-  );
 }
 
 function GuidancePanel({
@@ -165,7 +129,7 @@ export function FinalistsPage() {
             {finalistSlots.map((team, index) => {
               if (!team) {
                 return (
-                  <Surface key={`finalist-slot-${index}`} className="overflow-hidden border-dashed px-5 py-5 md:px-6">
+                  <Surface key={`finalist-slot-${index}`} className="min-w-0 border-dashed px-5 py-5 md:px-6">
                     <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                       <div className="flex items-start gap-4">
                         <div className="min-w-0">
@@ -183,11 +147,11 @@ export function FinalistsPage() {
                         </div>
                       </div>
 
-                      <div className="w-full shrink-0 rounded-[1.2rem] border theme-border bg-white/82 px-4 py-3 dark:bg-white/[0.05] md:w-[18.5rem]">
-                        <p className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] theme-eyebrow sm:tracking-[0.22em]">
+                      <div className="w-full shrink-0 border-t theme-border pt-4 md:w-2/5 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+                        <p className="text-sm font-semibold theme-eyebrow">
                           {pickText(locale, pageContent.finalists.presentationDayLabel)}
                         </p>
-                        <p className="mt-2 text-sm font-semibold theme-text-strong">
+                        <p className="mt-2 text-sm font-semibold tabular-nums theme-text-strong">
                           {finalPresentationItem
                             ? formatDateRangeLabel(
                                 locale,
@@ -209,15 +173,15 @@ export function FinalistsPage() {
               return (
                 <Surface
                   key={team.id}
-                  className={`overflow-hidden px-5 py-5 md:px-6 ${isCurrentTeam ? "border-sky-500/30 shadow-[0_26px_58px_rgba(23,114,208,0.14)]" : ""}`}
+                  className={`min-w-0 px-5 py-5 md:px-6 ${isCurrentTeam ? "ring-2 ring-[var(--brand)]" : ""}`}
                 >
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                    <div className="flex items-start gap-4">
-                      <TeamRectangleAvatar
+                    <div className="flex min-w-0 items-start gap-4 [overflow-wrap:anywhere]">
+                      <GradientAvatar
                         label={team.name}
                         tone={team.avatarTone}
                         imageSrc={team.avatarImageSrc}
-                        className="h-16 w-16"
+                        className="h-14 w-14 shrink-0 rounded-md"
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -245,11 +209,11 @@ export function FinalistsPage() {
                       </div>
                     </div>
 
-                    <div className="w-full shrink-0 rounded-[1.2rem] border theme-border bg-white/82 px-4 py-3 dark:bg-white/[0.05] md:w-[18.5rem]">
-                      <p className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] theme-eyebrow sm:tracking-[0.22em]">
+                    <div className="w-full shrink-0 border-t theme-border pt-4 md:w-2/5 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+                      <p className="text-sm font-semibold theme-eyebrow">
                         {pickText(locale, pageContent.finalists.presentationDayLabel)}
                       </p>
-                      <p className="mt-2 text-sm font-semibold theme-text-strong">
+                      <p className="mt-2 text-sm font-semibold tabular-nums theme-text-strong">
                         {finalPresentationItem
                           ? formatDateRangeLabel(
                               locale,
@@ -290,20 +254,20 @@ export function FinalistsPage() {
 
         <Surface className="overflow-hidden px-0 py-0">
           <div className="overflow-x-auto">
-            <table className="min-w-full text-sm">
+            <table className="min-w-full text-sm tabular-nums">
               <thead>
-                <tr className="border-b theme-border bg-[rgba(244,249,255,0.88)] dark:bg-white/[0.04]">
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">#</th>
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                <tr className="border-b theme-border theme-panel-subtle">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">#</th>
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, pageContent.finalists.teamColumnLabel)}
                   </th>
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, pageContent.finalists.leaderColumnLabel)}
                   </th>
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, pageContent.finalists.keywordColumnLabel)}
                   </th>
-                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.22em] theme-eyebrow">
+                  <th className="px-5 py-4 text-left text-sm font-semibold theme-eyebrow">
                     {pickText(locale, pageContent.finalists.recognitionColumnLabel)}
                   </th>
                 </tr>
@@ -338,16 +302,16 @@ export function FinalistsPage() {
                     return (
                       <tr
                         key={team.id}
-                        className={`border-b theme-border last:border-b-0 ${isCurrentTeam ? "bg-sky-500/6 dark:bg-sky-300/[0.06]" : ""}`}
+                        className={`border-b theme-border last:border-b-0 ${isCurrentTeam ? "bg-blue-50 dark:bg-sky-300/10" : ""}`}
                       >
                         <td className="px-5 py-4 font-semibold theme-text-strong">{String(index + 1).padStart(2, "0")}</td>
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <TeamRectangleAvatar
+                            <GradientAvatar
                               label={team.name}
                               tone={team.avatarTone}
                               imageSrc={team.avatarImageSrc}
-                              className="h-11 w-11"
+                              className="h-11 w-11 shrink-0 rounded-md"
                             />
                             <div className="min-w-0">
                               <p className="font-semibold theme-text-strong">{team.name}</p>

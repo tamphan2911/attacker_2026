@@ -148,7 +148,7 @@ function IconActionButton({
       className="theme-button-danger group relative inline-flex h-10 w-10 items-center justify-center rounded-full border disabled:cursor-not-allowed disabled:opacity-50"
     >
       {children}
-      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-700 shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
+      <span className="pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-control border border-slate-900/8 bg-white px-3 py-1.5 text-[0.68rem] font-semibold tracking-normal text-slate-700 group-hover:flex dark:border-white/10 dark:bg-[rgba(7,18,35,0.96)] dark:text-white/80">
         {label}
       </span>
     </button>
@@ -358,7 +358,7 @@ export function AdminMessagesManager() {
       <Surface className="overflow-hidden px-0 py-0">
         <div className="border-b theme-border px-5 py-5">
           <div className="grid gap-3 xl:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)_210px_190px]">
-            <label className="theme-news-search flex items-center gap-3 rounded-[1.25rem] border px-4 py-3">
+            <label className="theme-news-search flex items-center gap-3 rounded-lg border px-4 py-3">
               <span className="theme-news-search-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                 <Search className="h-4 w-4" />
               </span>
@@ -370,7 +370,7 @@ export function AdminMessagesManager() {
               />
             </label>
 
-            <label className="theme-panel-subtle flex items-center gap-3 rounded-[1.25rem] border theme-border px-4 py-3">
+            <label className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
               <UsersRound className="h-4 w-4 text-sky-700 dark:text-sky-200" />
               <input
                 value={userFilter}
@@ -380,12 +380,12 @@ export function AdminMessagesManager() {
               />
             </label>
 
-            <label className="theme-panel-subtle flex items-center gap-3 rounded-[1.25rem] border theme-border px-4 py-3">
+            <label className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
               <Filter className="h-4 w-4 text-emerald-700 dark:text-emerald-200" />
               <select
                 value={kindFilter}
                 onChange={(event) => setKindFilter(event.target.value as ConversationKindFilter)}
-                className="theme-admin-select w-full rounded-[1rem] border px-3 py-2 text-sm font-semibold outline-none"
+                className="theme-admin-select w-full rounded-control border px-3 py-2 text-sm font-semibold outline-none"
               >
                 <option value="all">{locale === "en" ? "All conversations" : "Tất cả cuộc trò chuyện"}</option>
                 <option value="direct">{getKindLabel(locale, "direct")}</option>
@@ -393,12 +393,12 @@ export function AdminMessagesManager() {
               </select>
             </label>
 
-            <label className="theme-panel-subtle flex items-center gap-3 rounded-[1.25rem] border theme-border px-4 py-3">
+            <label className="theme-panel-subtle flex items-center gap-3 rounded-lg border theme-border px-4 py-3">
               <MessageSquare className="h-4 w-4 text-indigo-700 dark:text-indigo-200" />
               <select
                 value={messageStateFilter}
                 onChange={(event) => setMessageStateFilter(event.target.value as MessageStateFilter)}
-                className="theme-admin-select w-full rounded-[1rem] border px-3 py-2 text-sm font-semibold outline-none"
+                className="theme-admin-select w-full rounded-control border px-3 py-2 text-sm font-semibold outline-none"
               >
                 <option value="all">{locale === "en" ? "All states" : "Tất cả trạng thái"}</option>
                 <option value="active">{locale === "en" ? "Has messages" : "Có tin nhắn"}</option>
@@ -408,7 +408,7 @@ export function AdminMessagesManager() {
           </div>
 
           {error ? (
-            <div className="mt-4 rounded-[1.25rem] border border-rose-500/18 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-100">
+            <div className="mt-4 rounded-lg border border-rose-500/18 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-100">
               {error}
             </div>
           ) : null}
@@ -417,7 +417,7 @@ export function AdminMessagesManager() {
               type="button"
               onClick={() => setBatchDeleteOpen(true)}
               disabled={selectedConversations.length === 0 || batchDeleting}
-              className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+              className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Trash2 className="h-4 w-4" />
               {locale === "en" ? "Delete selected" : "Xóa đã chọn"}
@@ -428,7 +428,7 @@ export function AdminMessagesManager() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1180px] text-left text-sm">
             <thead className="border-b theme-border theme-panel-subtle">
-              <tr className="text-xs uppercase tracking-[0.18em] theme-text-soft">
+              <tr className="text-xs tracking-normal theme-text-soft">
                 <th className="px-4 py-3 text-center">
                   <input
                     type="checkbox"
@@ -514,12 +514,12 @@ export function AdminMessagesManager() {
                         {conversation.participants.map((participant) => (
                           <span
                             key={participant.id}
-                            className="inline-flex max-w-[260px] items-center gap-2 rounded-full border theme-border theme-panel-subtle px-3 py-1.5"
+                            className="inline-flex max-w-[260px] items-center gap-2 rounded-control border theme-border theme-panel-subtle px-3 py-1.5"
                             title={`${participant.name} · ${participant.email}`}
                           >
                             <span className="h-2 w-2 shrink-0 rounded-full bg-sky-400" />
                             <span className="truncate text-xs font-semibold theme-text-strong">{participant.name}</span>
-                            <span className="shrink-0 text-[0.65rem] uppercase tracking-[0.14em] theme-text-soft">
+                            <span className="shrink-0 text-[0.65rem] tracking-normal theme-text-soft">
                               {getRoleLabel(locale, participant.role)}
                             </span>
                           </span>
@@ -532,7 +532,7 @@ export function AdminMessagesManager() {
                       </StatusPill>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border theme-border theme-panel px-3 font-semibold theme-text-strong">
+                      <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-control border theme-border theme-panel px-3 font-semibold theme-text-strong">
                         {conversation.messageCount}
                       </span>
                     </td>
@@ -589,7 +589,7 @@ export function AdminMessagesManager() {
           <button
             type="button"
             aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-            className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-slate-950/55"
             onClick={() => {
               if (!isDeletingId) {
                 setPendingDeleteConversation(null);
@@ -599,11 +599,11 @@ export function AdminMessagesManager() {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
+            className="relative w-full max-w-xl overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
           >
-            <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.14),rgba(59,130,246,0.08))] px-6 py-5">
+            <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
                   <Trash2 className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -620,9 +620,9 @@ export function AdminMessagesManager() {
             </div>
 
             <div className="space-y-4 px-6 py-5">
-              <div className="rounded-[1.4rem] border theme-border theme-panel-subtle p-4">
+              <div className="rounded-lg border theme-border theme-panel-subtle p-4">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-500/12 text-sky-700 dark:text-sky-200">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/12 text-sky-700 dark:text-sky-200">
                     {pendingDeleteConversation.kind === "organizer" ? (
                       <ShieldCheck className="h-4 w-4" />
                     ) : (
@@ -642,7 +642,7 @@ export function AdminMessagesManager() {
               </div>
 
               {error ? (
-                <div className="rounded-2xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
+                <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">
                   {error}
                 </div>
               ) : null}
@@ -653,7 +653,7 @@ export function AdminMessagesManager() {
                 type="button"
                 disabled={Boolean(isDeletingId)}
                 onClick={() => setPendingDeleteConversation(null)}
-                className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {locale === "en" ? "Cancel" : "Hủy"}
               </button>
@@ -661,7 +661,7 @@ export function AdminMessagesManager() {
                 type="button"
                 disabled={Boolean(isDeletingId)}
                 onClick={() => void handleDeleteConversation(pendingDeleteConversation)}
-                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isDeletingId ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                 {isDeletingId

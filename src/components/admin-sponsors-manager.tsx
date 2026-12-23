@@ -34,9 +34,9 @@ import { pickText } from "@/lib/site";
 import type { Locale, LocalizedText, SponsorProfile } from "@/types/site";
 
 const fieldClassName =
-  "theme-placeholder w-full rounded-2xl border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
+  "theme-placeholder w-full rounded-lg border theme-border theme-panel px-4 py-3 text-sm theme-text-strong outline-none";
 const tableFieldClassName =
-  "theme-admin-select theme-field h-11 w-full rounded-[1rem] border px-3 text-sm font-semibold outline-none";
+  "theme-admin-select theme-field h-11 w-full rounded-control border px-3 text-sm font-semibold outline-none";
 
 function cn(...values: Array<string | undefined | false>) {
   return values.filter(Boolean).join(" ");
@@ -115,7 +115,7 @@ function LogoPreview({
   size?: "sm" | "md" | "lg";
 }) {
   const sizeClass =
-    size === "lg" ? "h-28 w-44 rounded-[1.5rem]" : size === "sm" ? "h-14 w-20 rounded-[1rem]" : "h-20 w-32 rounded-[1.25rem]";
+    size === "lg" ? "h-28 w-44 rounded-panel" : size === "sm" ? "h-14 w-20 rounded-control" : "h-20 w-32 rounded-lg";
 
   return (
     <div className={cn("relative flex shrink-0 items-center justify-center overflow-hidden border theme-border bg-white/86 p-3 dark:bg-white/[0.06]", sizeClass)}>
@@ -230,10 +230,10 @@ function SponsorFormFields({
           </label>
         </div>
 
-        <div className="rounded-[1.7rem] border theme-border theme-panel-subtle p-4">
+        <div className="rounded-panel border theme-border theme-panel-subtle p-4">
           <LogoPreview sponsor={draft} locale={locale} size="lg" />
           <div className="mt-4 flex flex-wrap gap-2">
-            <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+            <label className="theme-button-secondary inline-flex cursor-pointer items-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold">
               <Upload className="h-4 w-4" />
               {isUploading
                 ? locale === "en"
@@ -260,7 +260,7 @@ function SponsorFormFields({
               <button
                 type="button"
                 onClick={() => onChange({ ...draft, logoSrc: "" })}
-                className="theme-button-danger inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                className="theme-button-danger inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-semibold"
               >
                 <Trash2 className="h-4 w-4" />
                 {locale === "en" ? "Remove" : "Gỡ"}
@@ -273,7 +273,7 @@ function SponsorFormFields({
               : "JPG, PNG hoặc WEBP. Tối đa 2MB."}
           </p>
           {uploadMessage ? (
-            <div className="mt-3 rounded-[1rem] border border-amber-400/24 bg-amber-400/12 px-3 py-2 text-xs leading-5 text-amber-800 dark:text-amber-100">
+            <div className="mt-3 rounded-control border border-amber-400/24 bg-amber-400/12 px-3 py-2 text-xs leading-5 text-amber-800 dark:text-amber-100">
               {uploadMessage}
             </div>
           ) : null}
@@ -335,17 +335,17 @@ function SponsorDeleteDialog({
       <button
         type="button"
         aria-label={locale === "en" ? "Close delete confirmation" : "Đóng xác nhận xóa"}
-        className="absolute inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-slate-950/55"
         onClick={onCancel}
       />
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/20 bg-[var(--panel)] shadow-[0_32px_90px_rgba(15,23,42,0.34)]"
+        className="relative w-full max-w-xl overflow-hidden rounded-panel border border-white/20 bg-[var(--panel)]"
       >
-        <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(239,68,68,0.15),rgba(14,165,233,0.1))] px-6 py-5">
+        <div className="border-b theme-border bg-rose-500/10 px-6 py-5">
           <div className="flex items-start gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-500/12 text-red-500 ring-1 ring-red-500/20">
               <Trash2 className="h-5 w-5" />
             </span>
             <div className="min-w-0">
@@ -362,7 +362,7 @@ function SponsorDeleteDialog({
               type="button"
               aria-label={locale === "en" ? "Close" : "Đóng"}
               onClick={onCancel}
-              className="ml-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
+              className="ml-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
             >
               <X className="h-4 w-4" />
             </button>
@@ -370,17 +370,17 @@ function SponsorDeleteDialog({
         </div>
 
         <div className="space-y-4 px-6 py-5">
-          <div className="flex items-center gap-4 rounded-[1.4rem] border theme-border theme-panel-subtle p-4">
+          <div className="flex items-center gap-4 rounded-lg border theme-border theme-panel-subtle p-4">
             <LogoPreview sponsor={sponsor} locale={locale} size="sm" />
             <div className="min-w-0">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] theme-eyebrow">
+              <p className="text-[0.68rem] font-semibold theme-eyebrow">
                 {locale === "en" ? "Sponsor" : "Nhà tài trợ"}
               </p>
               <p className="mt-1 font-semibold theme-text-strong">{sponsor.name || "--"}</p>
               <p className="mt-1 text-sm theme-text-soft">{pickText(locale, sponsor.tier) || "--"}</p>
             </div>
           </div>
-          <div className="rounded-[1.2rem] border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-600 dark:text-red-100">
+          <div className="rounded-lg border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-600 dark:text-red-100">
             {locale === "en"
               ? "Deleting this sponsor cannot be undone from this page."
               : "Sau khi xóa, bạn không thể khôi phục nhà tài trợ này từ trang này."}
@@ -391,14 +391,14 @@ function SponsorDeleteDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="theme-button-secondary rounded-full border px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-control border px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Cancel" : "Hủy"}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete sponsor" : "Xóa nhà tài trợ"}
@@ -446,15 +446,15 @@ function AddSponsorModal({
       <button
         type="button"
         aria-label={locale === "en" ? "Close add sponsor" : "Đóng thêm nhà tài trợ"}
-        className="fixed inset-0 cursor-default bg-slate-950/55 backdrop-blur-sm"
+        className="fixed inset-0 cursor-default bg-slate-950/55"
         onClick={onClose}
       />
       <div className="relative mx-auto w-full max-w-5xl">
-        <Surface className="overflow-hidden px-0 py-0 shadow-[0_32px_90px_rgba(15,23,42,0.34)]">
-          <div className="border-b theme-border bg-[linear-gradient(135deg,rgba(23,114,208,0.15),rgba(34,211,238,0.08))] px-6 py-5">
+        <Surface className="overflow-hidden px-0 py-0">
+          <div className="border-b theme-border bg-[var(--brand-tint)] px-6 py-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.24em]">
+                <p className="theme-eyebrow text-sm font-semibold">
                   {locale === "en" ? "New sponsor" : "Nhà tài trợ mới"}
                 </p>
                 <h2 className="mt-2 theme-heading text-2xl font-semibold theme-text-strong">
@@ -464,7 +464,7 @@ function AddSponsorModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border theme-border bg-white/70 theme-text-soft transition hover:bg-white dark:bg-white/10 dark:hover:bg-white/15"
                 aria-label={locale === "en" ? "Close" : "Đóng"}
               >
                 <X className="h-4 w-4" />
@@ -482,7 +482,7 @@ function AddSponsorModal({
               onUploadLogo={onUploadLogo}
             />
             {validationMessage ? (
-              <div className="mt-5 rounded-[1.35rem] border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
+              <div className="mt-5 rounded-lg border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
                 {validationMessage}
               </div>
             ) : null}
@@ -492,14 +492,14 @@ function AddSponsorModal({
             <button
               type="button"
               onClick={onClose}
-              className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
             >
               {locale === "en" ? "Cancel" : "Hủy"}
             </button>
             <button
               type="button"
               onClick={onSave}
-              className="theme-button-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+              className="theme-button-primary inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               {locale === "en" ? "Add sponsor" : "Thêm nhà tài trợ"}
@@ -654,7 +654,7 @@ export function AdminSponsorsList() {
   return (
     <div className="space-y-8">
       <div id={ADMIN_TITLE_ID} className="scroll-mt-32 space-y-2">
-        <p className="theme-eyebrow text-xs font-semibold uppercase tracking-[0.28em]">
+        <p className="theme-eyebrow text-sm font-semibold">
           {locale === "en" ? "Admin / Content / Sponsors" : "Admin / Nội dung / Nhà tài trợ"}
         </p>
         <h1 className="theme-heading text-3xl font-semibold theme-text-strong md:text-[2.6rem]">
@@ -664,7 +664,7 @@ export function AdminSponsorsList() {
 
       <section className="grid gap-4 md:grid-cols-3">
         <Surface className="px-5 py-5">
-          <div className="theme-brand-gradient flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_18px_40px_rgba(23,114,208,0.2)]">
+          <div className="theme-brand-fill flex h-12 w-12 items-center justify-center rounded-lg text-white">
             <Handshake className="h-5 w-5" />
           </div>
           <p className="mt-5 text-4xl font-semibold theme-text-strong">{visibleSponsorCount}</p>
@@ -673,7 +673,7 @@ export function AdminSponsorsList() {
           </p>
         </Surface>
         <Surface className="px-5 py-5">
-          <div className="theme-brand-gradient flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_18px_40px_rgba(23,114,208,0.2)]">
+          <div className="theme-brand-fill flex h-12 w-12 items-center justify-center rounded-lg text-white">
             <Sparkles className="h-5 w-5" />
           </div>
           <p className="mt-5 text-4xl font-semibold theme-text-strong">{tierOptions.length}</p>
@@ -682,7 +682,7 @@ export function AdminSponsorsList() {
           </p>
         </Surface>
         <Surface className="px-5 py-5">
-          <div className="theme-brand-gradient flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_18px_40px_rgba(23,114,208,0.2)]">
+          <div className="theme-brand-fill flex h-12 w-12 items-center justify-center rounded-lg text-white">
             <Building2 className="h-5 w-5" />
           </div>
           <p className="mt-5 text-4xl font-semibold theme-text-strong">{categoryOptions.length}</p>
@@ -707,7 +707,7 @@ export function AdminSponsorsList() {
               setUploadMessage("");
               setIsAddOpen(true);
             }}
-            className="theme-button-secondary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
+            className="theme-button-secondary inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             {locale === "en" ? "New sponsor" : "Nhà tài trợ mới"}
@@ -717,7 +717,7 @@ export function AdminSponsorsList() {
         <div className="mt-5 overflow-x-auto">
           <table className="min-w-[1300px] border-separate border-spacing-y-3 text-sm">
             <thead>
-              <tr className="text-left text-[0.72rem] font-semibold uppercase tracking-[0.22em] theme-text-soft">
+              <tr className="text-left text-[0.72rem] font-semibold tracking-normal theme-text-soft">
                 <th className="w-[72px] px-4 py-2">#</th>
                 <th className="min-w-[280px] px-4 py-2">{locale === "en" ? "Sponsor" : "Nhà tài trợ"}</th>
                 <th className="min-w-[130px] px-4 py-2">{locale === "en" ? "Status" : "Trạng thái"}</th>
@@ -735,7 +735,7 @@ export function AdminSponsorsList() {
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                       placeholder={locale === "en" ? "Search sponsor" : "Tìm nhà tài trợ"}
-                      className="theme-field h-11 w-full rounded-[1rem] border pl-9 pr-3 text-sm outline-none"
+                      className="theme-field h-11 w-full rounded-control border pl-9 pr-3 text-sm outline-none"
                     />
                   </div>
                 </th>
@@ -780,7 +780,7 @@ export function AdminSponsorsList() {
             <tbody>
               {paginatedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="rounded-[1.4rem] border theme-border theme-panel px-4 py-8 text-center text-sm theme-text-muted">
+                  <td colSpan={7} className="rounded-lg border theme-border theme-panel px-4 py-8 text-center text-sm theme-text-muted">
                     {locale === "en" ? "No sponsor matches the current filters." : "Không có nhà tài trợ nào khớp bộ lọc hiện tại."}
                   </td>
                 </tr>
@@ -1053,7 +1053,7 @@ export function AdminSponsorEditor({ sponsorIndex }: { sponsorIndex: number }) {
               setValidationMessage("");
               setUploadMessage("");
             }}
-            className="theme-button-secondary rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-secondary rounded-control px-5 py-3 text-sm font-semibold"
           >
             {locale === "en" ? "Reset draft" : "Đặt lại bản nháp"}
           </button>
@@ -1061,14 +1061,14 @@ export function AdminSponsorEditor({ sponsorIndex }: { sponsorIndex: number }) {
             type="button"
             disabled={!isDirty}
             onClick={saveSponsor}
-            className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-button-primary rounded-control px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save sponsor" : "Lưu nhà tài trợ"}
           </button>
           <button
             type="button"
             onClick={() => setShowDeleteDialog(true)}
-            className="theme-button-danger inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+            className="theme-button-danger inline-flex items-center gap-2 rounded-control px-5 py-3 text-sm font-semibold"
           >
             <Trash2 className="h-4 w-4" />
             {locale === "en" ? "Delete" : "Xóa"}
@@ -1091,7 +1091,7 @@ export function AdminSponsorEditor({ sponsorIndex }: { sponsorIndex: number }) {
           }}
         />
         {validationMessage ? (
-          <div className="mt-5 rounded-[1.35rem] border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
+          <div className="mt-5 rounded-lg border border-amber-400/24 bg-amber-400/12 px-4 py-3 text-sm leading-7 text-amber-800 dark:text-amber-100">
             {validationMessage}
           </div>
         ) : null}
