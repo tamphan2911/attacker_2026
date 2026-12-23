@@ -265,7 +265,8 @@ function canShowTeamFinalOutcome(team: TeamProfile, now = new Date(), timelineIt
     return isRoundFinished("round-2", now, timelineItems) || isRoundFinished("round-3", now, timelineItems);
   }
 
-  return isRoundFinished("round-3", now, timelineItems);
+  // The server supplies only published placements in finalOutcome.
+  return team.round2Advancement === "finalist";
 }
 
 function isEmergingAwardAnnouncementReleased(now = new Date(), timelineItems?: TimelineItem[]) {
@@ -275,7 +276,7 @@ function isEmergingAwardAnnouncementReleased(now = new Date(), timelineItems?: T
 function pickRound2AdvancementStatusLabel(locale: Locale, team: TeamProfile, now = new Date(), timelineItems?: TimelineItem[]) {
   if (team.round2Advancement === "finalist") {
     if (isRoundFinished("round-3", now, timelineItems)) {
-      return locale === "en" ? "Stop at Final round" : "Dừng chân tại chung kết";
+      return locale === "en" ? "Awaiting final results" : "Chờ kết quả chung kết";
     }
 
     return locale === "en" ? "Finalist" : "Đội Chung kết";
@@ -296,8 +297,8 @@ function pickRound2AdvancementStatusDescription(locale: Locale, team: TeamProfil
   if (team.round2Advancement === "finalist") {
     if (isRoundFinished("round-3", now, timelineItems)) {
       return locale === "en"
-        ? "This team advanced from Round 2 to the final round and stopped there."
-        : "Đội này đã vượt qua Vòng 2 để vào chung kết và dừng chân tại đó.";
+        ? "This team reached the final round. Official placements are pending."
+        : "Đội đã vào chung kết và đang chờ công bố kết quả chính thức.";
     }
 
     return locale === "en"
@@ -433,9 +434,8 @@ export function pickTeamDisplayStatusTone(
 
   if (team.round2Advancement) {
     if (
-      (team.round2Advancement === "finalist" && isRoundFinished("round-3", now, timelineItems)) ||
-      (team.round2Advancement === "emerging" &&
-        (isEmergingAwardAnnouncementReleased(now, timelineItems) || isRoundFinished("round-3", now, timelineItems)))
+      team.round2Advancement === "emerging" &&
+        (isEmergingAwardAnnouncementReleased(now, timelineItems) || isRoundFinished("round-3", now, timelineItems))
     ) {
       return "warning" as const;
     }

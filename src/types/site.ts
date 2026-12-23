@@ -987,6 +987,7 @@ export interface TeamProfile {
   stage: CompetitionStage;
   round2Advancement?: Round2AdvancementBracket;
   finalOutcome?: TeamFinalOutcome;
+  draftFinalOutcome?: TeamFinalOutcome;
   finalScore?: number;
   finalScoreUpdatedAt?: string;
   round1LockStatus: TeamRound1LockStatus;
@@ -1001,6 +1002,10 @@ export interface TeamProfile {
   bio: string;
   createdAt: string;
 }
+
+export type AdminTeamUpdate = Partial<Pick<TeamProfile,
+  "name" | "tag" | "avatarTone" | "avatarImageSrc" | "track" | "bio" | "leaderId" | "stage"
+>> & { finalOutcome?: TeamFinalOutcome | null };
 
 export interface TeamInvitation {
   id: string;

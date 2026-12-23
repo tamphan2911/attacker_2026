@@ -30,7 +30,9 @@ import { getJudgeLoginIdFromProfileId } from "@/server/judge-account-utils";
 import { deleteNewsImageFile, getNewsImageStorageKeyFromUrl } from "@/server/news-image-storage";
 import { ensureRound1SubmissionArchive } from "@/server/round1-submission-archive";
 import { invalidateSiteDataCache } from "@/server/site-data-cache";
+import { restoreTestimonialAvatars } from "@/server/testimonial-avatars";
 import type {
+  AdminTeamUpdate,
   EditableOrganizerSeasonArchive,
   EditableOrganizerSeasonStory,
   JudgeProfile,
@@ -113,7 +115,7 @@ function mapStage(stage: TeamProfile["stage"]) {
   }
 }
 
-function mapTeamFinalOutcome(outcome?: TeamProfile["finalOutcome"]) {
+function mapTeamFinalOutcome(outcome?: TeamProfile["finalOutcome"] | null) {
   switch (outcome) {
     case "champion":
       return TeamFinalOutcome.CHAMPION;
@@ -154,6 +156,16 @@ export async function savePageContentByAdmin(
 
   if (!nextContent) {
     return fail(400, "Unknown content save scope.");
+  }
+
+  if (!scope || scope === "type:home-testimonials") {
+    const testimonials = Array.isArray(payload.home?.testimonials)
+      ? restoreTestimonialAvatars(nextContent.home.testimonials, existing.home.testimonials)
+      : existing.home.testimonials;
+    if (!testimonials) {
+      return fail(409, "A testimonial photo has changed. Reload the editor and try again.");
+    }
+    nextContent.home.testimonials = testimonials;
   }
 
   nextContent.organizer.seasonBadgeLabel = existing.organizer.seasonBadgeLabel;
@@ -1183,7 +1195,7 @@ export async function deleteOrganizerAccountByAdmin(
 
 export async function updateTeamByAdmin(
   teamId: string,
-  payload: Partial<Pick<TeamProfile, "name" | "tag" | "avatarTone" | "avatarImageSrc" | "track" | "bio" | "leaderId" | "stage" | "finalOutcome">>,
+  payload: AdminTeamUpdate,
 ): Promise<ServiceResult<{ teamId: string }>> {
   const team = await prisma.team.findUnique({
     where: { id: teamId },

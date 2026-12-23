@@ -94,7 +94,7 @@ function mapTeamLockStatus(status: TeamRound1LockStatus): TeamProfile["round1Loc
   }
 }
 
-function mapTeamFinalOutcome(status: TeamFinalOutcome | null): TeamProfile["finalOutcome"] {
+export function mapTeamFinalOutcome(status: TeamFinalOutcome | null): TeamProfile["finalOutcome"] {
   switch (status) {
     case TeamFinalOutcome.CHAMPION:
       return "champion";
@@ -331,6 +331,15 @@ export function serializeForumThread(
   };
 }
 
+export function serializeAdminTeam(team: TeamWithMembers): TeamProfile {
+  return {
+    ...serializeTeam(team),
+    draftFinalOutcome: mapTeamFinalOutcome(team.finalOutcome),
+    finalScore: team.finalScore ?? undefined,
+    finalScoreUpdatedAt: team.finalScoreUpdatedAt?.toISOString(),
+  };
+}
+
 export function serializeTeam(team: TeamWithMembers): TeamProfile {
   return {
     id: team.id,
@@ -339,9 +348,7 @@ export function serializeTeam(team: TeamWithMembers): TeamProfile {
     leaderId: team.leaderId,
     memberIds: team.members.map((member) => member.userId),
     stage: mapStage(team.stage),
-    finalOutcome: mapTeamFinalOutcome(team.finalOutcome),
-    finalScore: team.finalScore ?? undefined,
-    finalScoreUpdatedAt: team.finalScoreUpdatedAt?.toISOString(),
+    finalOutcome: team.finalOutcome === TeamFinalOutcome.EMERGING_TEAM ? "emerging-team" : undefined,
     round1LockStatus: mapTeamLockStatus(team.round1LockStatus),
     round1LockProtocolId: team.round1LockProtocolId ?? undefined,
     round1LockRequestedAt: team.round1LockRequestedAt?.toISOString(),

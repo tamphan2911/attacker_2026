@@ -87,7 +87,7 @@
 .flight-deck button { border-radius: 50%; border: 1px solid #9ad6ff75; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; }
 .flight-deck button:hover { background: #ffffff25; }
 .flight-bar { background: #ffffff36; width: 5rem; height: 2px; }
-.flight-bar i { display: block; background: #60f1ff; height: 100%; transition: width .4s; }
+.flight-bar i { display: block; background: #60f1ff; height: 100%; transform-origin: left; transition: transform .4s; }
 .season-hero :focus-visible { outline: 3px solid #99f6ff; outline-offset: 5px; }
 .flight-scene {
   position: absolute;
@@ -101,7 +101,15 @@
   pointer-events: none;
 }
 .signal-art { position: absolute; width: 154%; max-width: none; }
-.flight-emblem { width: 91%; position: relative; filter: drop-shadow(0 28px 28px #000e5f80); }
+.flight-emblem { width: 91%; position: relative; isolation: isolate; }
+/* Keep depth under the emblem without blurring a changing alpha mask during scroll. */
+.flight-emblem::before {
+  content: "";
+  position: absolute;
+  inset: 12% 0 -4%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #000e5f80, transparent 70%);
+}
 .flight-poster { width: 91%; position: relative; }
 .flight-poster img { max-height: 30rem; object-fit: contain; border-radius: 1rem; }
 .flight-spark { position: absolute; top: 23%; right: 13%; width: 2.6rem; aspect-ratio: 1; background: white; clip-path: polygon(50% 0,55% 44%,100% 50%,55% 56%,50% 100%,45% 56%,0 50%,45% 44%); }
@@ -122,6 +130,7 @@
 .season-home > section + section, .season-home > p + section { margin-top: clamp(3rem,6vw,5.75rem); }
 .season-rail { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 1.25rem; scrollbar-width: thin; }
 .season-rail > div { flex-shrink: 0; scroll-snap-align: start; max-width: 92%; }
+.season-home .season-sponsors-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .season-home .theme-home-rewards-shell, .season-home .theme-home-testimonials-shell { background: none; box-shadow: none; padding: 0; border: 0; border-radius: 0; overflow: visible; }
 .season-home .theme-home-rewards-shell > div.absolute, .season-home .theme-home-testimonials-shell > div.absolute { display: none; }
 .season-home .theme-home-reward-card, .season-home .theme-home-reward-aside, .season-home .theme-home-testimonial-card {
@@ -162,24 +171,37 @@
   .season-stats p:last-child { font-size: .8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 22%) {
     .season-hero { view-timeline: --flight block; }
     .flight-emblem, .flight-poster, .signal-art, .flight-heading {
-      animation: ascend linear both;
+      animation-name: ascend;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --flight;
       animation-range: exit 0% exit 100%;
     }
     .signal-art { animation-name: rotate-signal; }
     .flight-heading { animation-name: glide; }
-    .season-stats > div, .season-home .theme-home-reward-card, .season-home h2:not(.flight-feature), .season-home .season-rail {
-      animation: arrive both cubic-bezier(.2,.7,.2,1);
+    /* Animate each block once. Short headings need more travel than their own height,
+       and the sponsor timeline belongs outside its horizontally clipped content. */
+    .season-stats > div,
+    .season-home .theme-home-reward-card,
+    .season-home .theme-home-rewards-shell h2,
+    .season-home .theme-home-testimonials-shell h2,
+    .season-home .theme-home-testimonials-shell .season-rail,
+    .season-home .season-sponsors-strip {
+      animation-name: arrive;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(.2,.7,.2,1);
+      animation-fill-mode: backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 85%;
+      animation-range: cover 0% cover 22%;
     }
-    .season-home .theme-home-reward-card:nth-child(even) { animation-range: entry 8% entry 95%; }
+    .season-home .theme-home-reward-card:nth-child(even) { animation-range: cover 2% cover 24%; }
   }
 }
 @keyframes ascend { to { transform: translate(8%,24%) rotate(14deg) scale(1.22); } }
 @keyframes rotate-signal { to { transform: translateY(12%) rotate(-16deg) scale(1.2); } }
-@keyframes glide { to { transform: translate(-8%, -10%) skewX(-9deg); } }
-@keyframes arrive { from { opacity: .22; transform: translateY(38px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes glide { from { transform: translate(0, 0) skewX(-9deg); } to { transform: translate(-8%, -10%) skewX(-9deg); } }
+@keyframes arrive { from { opacity: .3; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }

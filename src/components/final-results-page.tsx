@@ -2,16 +2,17 @@
 
 import { Crown, Medal, Sparkles, Star, Trophy, Users2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { useSiteState } from "@/components/providers/site-state-provider";
 import { GradientAvatar, StatusPill, Surface } from "@/components/site-ui";
-import { getTeamsForFinalOutcome, isOwnPlacement, presentationVenue } from "@/lib/final-results";
+import { presentationVenue, type PublicFinalResults, type PublishedTeam } from "@/lib/final-results";
 import { formatDateRangeLabel, pickText } from "@/lib/site";
-import type { TeamFinalOutcome, TeamProfile, UserProfile } from "@/types/site";
+import type { TeamFinalOutcome } from "@/types/site";
 
 type FinalOutcomeMeta = {
   outcome: Exclude<TeamFinalOutcome, "emerging-team">;
-  slots: number;
   icon: typeof Crown;
   tone: "warning" | "info" | "default" | "success";
   iconClass: string;
@@ -19,12 +20,9 @@ type FinalOutcomeMeta = {
   lineClass: string;
 };
 
-const MEMBER_SLOT_COUNT = 5;
-
 const outcomeMeta: FinalOutcomeMeta[] = [
   {
     outcome: "champion",
-    slots: 1,
     icon: Crown,
     tone: "warning",
     iconClass:
@@ -36,7 +34,6 @@ const outcomeMeta: FinalOutcomeMeta[] = [
   },
   {
     outcome: "runner-up",
-    slots: 1,
     icon: Trophy,
     tone: "info",
     iconClass:
@@ -48,7 +45,6 @@ const outcomeMeta: FinalOutcomeMeta[] = [
   },
   {
     outcome: "third-place",
-    slots: 1,
     icon: Medal,
     tone: "default",
     iconClass:
@@ -60,7 +56,6 @@ const outcomeMeta: FinalOutcomeMeta[] = [
   },
   {
     outcome: "fourth-place",
-    slots: 2,
     icon: Star,
     tone: "success",
     iconClass:
@@ -91,46 +86,11 @@ function getFinalOutcomeCopy(
   return content.fourthPlace;
 }
 
-function getLeader(team: TeamProfile, users: UserProfile[]) {
-  return users.find((user) => user.id === team.leaderId);
-}
-
-function getTeamMembers(team: TeamProfile, users: UserProfile[]) {
-  return team.memberIds
-    .map((memberId) => users.find((user) => user.id === memberId))
-    .filter((member): member is UserProfile => Boolean(member))
-    .slice(0, MEMBER_SLOT_COUNT);
-}
-
 function MemberCard({
   member,
-  locale,
-  content,
 }: {
-  member: UserProfile | null;
-  locale: "en" | "vi";
-  content: ReturnType<typeof useSiteState>["pageContent"]["finalResults"];
+  member: PublishedTeam["members"][number];
 }) {
-  if (!member) {
-    return (
-      <div className="h-full min-h-[5.75rem] rounded-[1.15rem] border border-dashed border-slate-300/70 bg-white/60 px-3 py-3 dark:border-white/12 dark:bg-white/[0.04]">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[0.95rem] border border-slate-300/70 bg-white/80 text-slate-500 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">
-            <Users2 className="h-4 w-4" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold theme-text-strong">
-              {pickText(locale, content.memberSlotLabel)}
-            </p>
-            <p className="mt-1 text-xs theme-text-soft">
-              {pickText(locale, content.awaitingOfficialTeamLineup)}
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="h-full min-h-[5.75rem] rounded-[1.15rem] border theme-border bg-white/68 px-3 py-3 dark:bg-white/[0.04]">
       <div className="flex items-center gap-3">
@@ -152,40 +112,25 @@ function MemberCard({
 function PlaceCard({
   meta,
   team,
-  users,
   locale,
-  currentTeamId,
   featured = false,
   content,
 }: {
   meta: FinalOutcomeMeta;
-  team: TeamProfile | null;
-  users: UserProfile[];
+  team: PublishedTeam;
   locale: "en" | "vi";
-  currentTeamId?: string;
   featured?: boolean;
   content: ReturnType<typeof useSiteState>["pageContent"]["finalResults"];
 }) {
   const Icon = meta.icon;
-  const isCurrentTeam = isOwnPlacement(team, currentTeamId);
   const copy = getFinalOutcomeCopy(content, meta.outcome);
-  const leader = team ? getLeader(team, users) : undefined;
-  const teamMembers = team ? getTeamMembers(team, users) : [];
-  const memberSlots = team
-    ? teamMembers
-    : Array.from({ length: MEMBER_SLOT_COUNT }, () => null);
-  const memberGridClass =
-    meta.outcome === "fourth-place"
-      ? "md:grid-cols-2 xl:grid-cols-3"
-        : featured
-        ? "md:grid-cols-2 xl:grid-cols-5"
-        : "md:grid-cols-2 xl:grid-cols-5";
+  const memberGridClass = meta.outcome === "fourth-place" ? "md:grid-cols-2 xl:grid-cols-3" : "md:grid-cols-2 xl:grid-cols-5";
 
   return (
     <div
       className={`relative overflow-hidden rounded-[2rem] border px-5 py-5 shadow-[0_20px_46px_rgba(14,37,66,0.1)] dark:shadow-none md:px-6 md:py-6 ${
         meta.shellClass
-      } ${featured ? "lg:px-7 lg:py-7" : ""} ${isCurrentTeam ? "ring-1 ring-sky-500/28 dark:ring-sky-300/22" : ""}`}
+      } ${featured ? "lg:px-7 lg:py-7" : ""}`}
     >
       <div className={`absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${meta.lineClass}`} />
 
@@ -210,39 +155,35 @@ function PlaceCard({
 
           <div className="flex flex-wrap items-center gap-2">
             <StatusPill tone={meta.tone}>
-              {team ? `#${team.tag}` : pickText(locale, content.resultPendingLabel)}
+              #{team.tag}
             </StatusPill>
-            {isCurrentTeam ? <StatusPill tone="info">{pickText(locale, content.yourTeamLabel)}</StatusPill> : null}
+
           </div>
         </div>
 
         <div className="rounded-[1.5rem] border theme-border bg-white/62 px-4 py-4 dark:bg-white/[0.04]">
           <div className="flex items-start gap-4">
             <GradientAvatar
-              label={team?.name ?? pickText(locale, copy.title)}
-              tone={team?.avatarTone ?? "from-slate-500 via-slate-400 to-slate-300"}
-              imageSrc={team?.avatarImageSrc}
+              label={team.name}
+              tone={team.avatarTone}
+              imageSrc={team.avatarImageSrc}
               className={`${featured ? "h-16 w-16 rounded-[1.15rem]" : "h-14 w-14 rounded-[1.05rem]"}`}
             />
             <div className="min-w-0">
               <h3 className={`theme-heading font-semibold theme-text-strong ${featured ? "text-[1.7rem]" : "text-[1.3rem]"}`}>
-                {team ? team.name : pickText(locale, content.awaitingOfficialAnnouncement)}
+                {team.name}
               </h3>
               <p className="mt-2 text-sm leading-7 theme-text-body">
-                {team
-                  ? team.bio
-                  : pickText(locale, content.awaitingOfficialAnnouncementBody)}
+                {team.bio}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <StatusPill tone={meta.tone}>{pickText(locale, copy.title)}</StatusPill>
-                {team ? (
-                  <StatusPill>
-                    {`${pickText(locale, content.keywordPrefix)} · ${team.track}`}
-                  </StatusPill>
-                ) : null}
                 <StatusPill>
-                  {leader?.name
-                    ? `${pickText(locale, content.leaderPrefix)} · ${leader.name}`
+                  {`${pickText(locale, content.keywordPrefix)} · ${team.track}`}
+                </StatusPill>
+                <StatusPill>
+                  {team.leaderName
+                    ? `${pickText(locale, content.leaderPrefix)} · ${team.leaderName}`
                     : pickText(locale, content.leaderInfoPending)}
                 </StatusPill>
               </div>
@@ -258,12 +199,10 @@ function PlaceCard({
             </p>
           </div>
           <div className={`grid gap-3 ${memberGridClass}`}>
-            {memberSlots.map((member, index) => (
+            {team.members.map((member, index) => (
               <MemberCard
-                key={member?.id ?? `${meta.outcome}-member-${index}`}
+                key={`${team.id}-member-${index}`}
                 member={member}
-                locale={locale}
-                content={content}
               />
             ))}
           </div>
@@ -273,8 +212,23 @@ function PlaceCard({
   );
 }
 
-export function FinalResultsPage() {
-  const { locale, teams, users, currentTeam, timelineItems, pageContent } = useSiteState();
+export function FinalResultsPage({ results }: { results: PublicFinalResults | null }) {
+  const { locale, timelineItems, pageContent } = useSiteState();
+  const router = useRouter();
+
+  // Refresh open result screens on return and during a live announcement.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") router.refresh();
+    };
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [router]);
+
   const finalPresentationItem = timelineItems.find((item) => item.id === "round-3-final-presentation");
   const editablePresentationDate = pickText(locale, pageContent.finalResults.presentationDateValue).trim();
   const presentationDateText =
@@ -300,12 +254,6 @@ export function FinalResultsPage() {
   const runnerUpMeta = outcomeMeta.find((meta) => meta.outcome === "runner-up")!;
   const thirdPlaceMeta = outcomeMeta.find((meta) => meta.outcome === "third-place")!;
   const fourthPlaceMeta = outcomeMeta.find((meta) => meta.outcome === "fourth-place")!;
-
-  const championTeam = getTeamsForFinalOutcome(teams, "champion", 1)[0] ?? null;
-  const runnerUpTeam = getTeamsForFinalOutcome(teams, "runner-up", 1)[0] ?? null;
-  const thirdPlaceTeam = getTeamsForFinalOutcome(teams, "third-place", 1)[0] ?? null;
-  const fourthPlaceTeams = getTeamsForFinalOutcome(teams, "fourth-place", fourthPlaceMeta.slots);
-  const hasResults = championTeam || runnerUpTeam || thirdPlaceTeam || fourthPlaceTeams.length > 0;
 
   return (
     <div className="space-y-8 md:space-y-10">
@@ -353,7 +301,7 @@ export function FinalResultsPage() {
         </div>
       </div>
 
-      {!hasResults ? (
+      {!results ? (
         <Surface className="px-6 py-12 text-center">
           <Trophy className="theme-accent mx-auto mb-5 h-9 w-9" />
           <h2 className="theme-heading theme-text-strong text-2xl font-semibold">
@@ -369,71 +317,63 @@ export function FinalResultsPage() {
           </Link>
         </Surface>
       ) : (
-      <div className="space-y-5">
-        <PlaceCard
-          meta={championMeta}
-          team={championTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          featured
-          content={pageContent.finalResults}
-        />
+        <div className="space-y-5">
+          <PlaceCard
+            meta={championMeta}
+            team={results.teams[0]}
+            locale={locale}
+            featured
+            content={pageContent.finalResults}
+          />
 
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${runnerUpMeta.lineClass}`} />
+          <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${runnerUpMeta.lineClass}`} />
 
-        <PlaceCard
-          meta={runnerUpMeta}
-          team={runnerUpTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          content={pageContent.finalResults}
-        />
+          <PlaceCard
+            meta={runnerUpMeta}
+            team={results.teams[1]}
+            locale={locale}
+            content={pageContent.finalResults}
+          />
 
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${thirdPlaceMeta.lineClass}`} />
+          <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${thirdPlaceMeta.lineClass}`} />
 
-        <PlaceCard
-          meta={thirdPlaceMeta}
-          team={thirdPlaceTeam}
-          users={users}
-          locale={locale}
-          currentTeamId={currentTeam?.id}
-          content={pageContent.finalResults}
-        />
+          <PlaceCard
+            meta={thirdPlaceMeta}
+            team={results.teams[2]}
+            locale={locale}
+            content={pageContent.finalResults}
+          />
 
-        <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${fourthPlaceMeta.lineClass}`} />
+          <div className={`mx-auto h-px max-w-5xl bg-[linear-gradient(90deg,var(--tw-gradient-stops))] ${fourthPlaceMeta.lineClass}`} />
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className={`inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border ${fourthPlaceMeta.iconClass}`}>
-              <fourthPlaceMeta.icon className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
-                {pickText(locale, pageContent.finalResults.fourthPlace.eyebrow)}
-              </p>
-              <p className="theme-heading text-2xl font-semibold theme-text-strong">
-                {pickText(locale, pageContent.finalResults.fourthPlace.title)}
-              </p>
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span className={`inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border ${fourthPlaceMeta.iconClass}`}>
+                <fourthPlaceMeta.icon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] theme-eyebrow">
+                  {pickText(locale, pageContent.finalResults.fourthPlace.eyebrow)}
+                </p>
+                <p className="theme-heading text-2xl font-semibold theme-text-strong">
+                  {pickText(locale, pageContent.finalResults.fourthPlace.title)}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-5 xl:grid-cols-2">
+              {results.teams.slice(3).map((team) => (
+                <PlaceCard
+                  key={team.id}
+                  meta={fourthPlaceMeta}
+                  team={team}
+                  locale={locale}
+                  content={pageContent.finalResults}
+                />
+              ))}
             </div>
           </div>
-
-          <div className="grid gap-5 xl:grid-cols-2">
-            {Array.from({ length: fourthPlaceMeta.slots }, (_, index) => fourthPlaceTeams[index] ?? null).map((team, index) => (
-              <PlaceCard
-                key={team?.id ?? `fourth-place-slot-${index}`}
-                meta={fourthPlaceMeta}
-                team={team}
-                users={users}
-                locale={locale}
-                currentTeamId={currentTeam?.id}
-                content={pageContent.finalResults}
-              />
-            ))}
-          </div>
         </div>
-      </div>
       )}
     </div>
   );

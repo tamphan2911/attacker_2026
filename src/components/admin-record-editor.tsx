@@ -472,6 +472,14 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
     .map((memberId) => users.find((user) => user.id === memberId))
     .filter((member): member is UserProfile => Boolean(member));
 
+  const handleSave = () => {
+    const { name, tag, avatarTone, avatarImageSrc, track, bio, leaderId, stage, draftFinalOutcome } = draft;
+    updateTeamByAdmin(team.id, {
+      name, tag, avatarTone, avatarImageSrc, track, bio, leaderId, stage,
+      ...(draftFinalOutcome !== team.draftFinalOutcome ? { finalOutcome: draftFinalOutcome ?? null } : {}),
+    });
+  };
+
   const handleDelete = () => {
     const confirmed = window.confirm(
       locale === "en"
@@ -517,7 +525,7 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
           <button
             type="button"
             disabled={!isDirty}
-            onClick={() => updateTeamByAdmin(team.id, draft)}
+            onClick={handleSave}
             className="theme-button-primary rounded-full px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locale === "en" ? "Save changes" : "Lưu thay đổi"}
@@ -612,16 +620,16 @@ export function AdminTeamEditor({ teamId }: { teamId: string }) {
             </label>
             <label className="space-y-2">
               <span className="text-sm theme-text-muted">
-                {locale === "en" ? "Final outcome" : "Kết quả cuối"}
+                {locale === "en" ? "Final outcome (draft)" : "Kết quả cuối (bản nháp)"}
               </span>
               <select
-                value={draft.finalOutcome ?? ""}
+                value={draft.draftFinalOutcome ?? ""}
                 onChange={(event) =>
                   setDraft((current) =>
                     current
                       ? {
                           ...current,
-                          finalOutcome: (event.target.value || undefined) as TeamFinalOutcome | undefined,
+                          draftFinalOutcome: (event.target.value || undefined) as TeamFinalOutcome | undefined,
                         }
                       : current,
                   )

@@ -453,7 +453,7 @@ export function SiteHeader() {
   }, [isOpen]);
 
   const topbarContactWrapClass =
-    "inline-flex items-center overflow-hidden rounded-full border border-white/18 bg-slate-950/24 shadow-[0_12px_30px_rgba(2,8,20,0.18)] ring-1 ring-white/10 backdrop-blur-md dark:border-white/12 dark:bg-[rgba(255,255,255,0.09)] dark:shadow-[0_12px_30px_rgba(2,8,20,0.16)]";
+    "inline-flex items-center overflow-hidden rounded-full border border-white/18 bg-slate-950/24 shadow-[0_12px_30px_rgba(2,8,20,0.18)] ring-1 ring-white/10 dark:border-white/12 dark:bg-[rgba(255,255,255,0.09)] dark:shadow-[0_12px_30px_rgba(2,8,20,0.16)]";
   const topbarContactLinkClass =
     "topbar-contact-link inline-flex h-8 items-center gap-2 bg-white/[0.08] px-3 text-[0.68rem] font-semibold text-white transition hover:bg-white/[0.16] hover:text-white md:text-[0.7rem]";
   const topbarContactIconClass = "topbar-contact-icon h-3.5 w-3.5 text-white";
@@ -514,7 +514,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="theme-navbar relative border-b backdrop-blur-2xl">
+      <div className="theme-navbar relative border-b">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
           <Link href="/" className="group min-w-0 shrink-0" onClick={() => setIsOpen(false)}>
             <HeaderBrandLogo
@@ -600,7 +600,7 @@ export function SiteHeader() {
                         isDesktopDropdownOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
                       )}
                     >
-                      <div className="theme-card-shadow-soft theme-nav-dropdown rounded-[1.5rem] border theme-border p-2 backdrop-blur-xl">
+                      <div className="theme-card-shadow-soft theme-nav-dropdown rounded-[1.5rem] border theme-border p-2">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}

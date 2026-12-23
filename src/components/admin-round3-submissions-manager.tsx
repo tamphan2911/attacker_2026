@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bot, Download, FileText, Filter, LoaderCircle, RotateCcw, Save, Search, Sparkles, Sprout, Trash2, Trophy } from "lucide-react";
 
 import { AdminBulkDeleteDialog } from "@/components/admin-bulk-delete-dialog";
+import { AdminFinalPublication } from "@/components/admin-final-publication";
 import { useSiteState } from "@/components/providers/site-state-provider";
 import { StatusPill, Surface } from "@/components/site-ui";
 import type { AdminRound3SubmissionRow } from "@/types/admin-round3-submissions";
@@ -608,6 +609,10 @@ export function AdminRound3SubmissionsManager() {
           })}
         </div>
       </Surface>
+
+      {activeTab === "finalist" && currentUser?.role === "admin" ? (
+        <AdminFinalPublication locale={locale} />
+      ) : null}
 
       {activeTab === "emerging" ? (
         <Surface className="px-5 py-5 md:px-6">

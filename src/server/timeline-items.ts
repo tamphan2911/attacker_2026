@@ -68,8 +68,8 @@ function normalizeTimelineItems(items: TimelineItem[]) {
   });
 }
 
-export async function readTimelineItems() {
-  const cmsEntry = await prisma.cmsEntry.findUnique({
+export async function readTimelineItems(db: Pick<typeof prisma, "cmsEntry"> = prisma) {
+  const cmsEntry = await db.cmsEntry.findUnique({
     where: { scope: TIMELINE_ITEMS_SCOPE },
     select: { payload: true },
   });

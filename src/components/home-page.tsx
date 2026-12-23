@@ -156,7 +156,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
                 return (
                   <div
                     key={item.rank.en}
-                    className={`theme-home-reward-card rounded-[1.8rem] border px-5 py-5 backdrop-blur-md ${rewardStyle.borderClass}`}
+                    className={`theme-home-reward-card rounded-[1.8rem] border px-5 py-5 ${rewardStyle.borderClass}`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${rewardStyle.iconClass}`}>
@@ -184,7 +184,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
           </div>
 
           <div className="space-y-4">
-            <div className="theme-home-reward-aside rounded-[2rem] border px-5 py-6 backdrop-blur-md">
+            <div className="theme-home-reward-aside rounded-[2rem] border px-5 py-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#34d399,#10b981)] text-slate-950">
                   <Sparkles className="h-5 w-5" />
@@ -205,7 +205,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
                 {pickText(locale, emergingReward.note)}
               </p>
             </div>
-            <div className="theme-home-reward-aside rounded-[1.6rem] border px-5 py-5 backdrop-blur-md">
+            <div className="theme-home-reward-aside rounded-[1.6rem] border px-5 py-5">
               <p className="theme-text-muted text-sm leading-7">
                 {pickText(locale, displayPageContent.home.emergingRewardOpportunityNote)}
               </p>
@@ -223,11 +223,11 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
           </Link>
         </div>
 
-        <Surface className="relative overflow-hidden px-0 py-0">
+        <Surface className="season-sponsors-strip relative overflow-hidden px-0 py-0">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-[linear-gradient(90deg,var(--shell-start),transparent)]" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-[linear-gradient(270deg,var(--shell-start),transparent)]" />
           <div className="overflow-hidden py-6 md:py-7">
-            <div className="season-rail flex items-center gap-5 px-4 hover:[animation-play-state:paused] md:gap-6 md:px-6">
+            <div className="season-rail flex items-center gap-5 px-4 md:gap-6 md:px-6">
               {sponsorMarqueeItems.map((sponsor, index) => (
                 <div
                   key={`${sponsor.name}-${index}`}
@@ -239,7 +239,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
                     alt={sponsor.name}
                     width={196}
                     height={72}
-                    unoptimized={sponsor.logoSrc.startsWith("/api/sponsor-images/")}
+                    unoptimized={sponsor.logoSrc.startsWith("/api/sponsor-images/") && !/\.png$/i.test(sponsor.logoSrc)}
                     className="h-14 w-auto max-w-full object-contain md:h-16"
                   />
                 </div>
@@ -268,7 +268,7 @@ export function HomePage({ initialSiteData }: { initialSiteData?: SiteDataApiPay
           </div>
 
           <div className="py-1">
-            <div className="season-rail flex items-stretch gap-5 px-1 hover:[animation-play-state:paused]">
+            <div className="season-rail flex items-stretch gap-5 px-1">
               {testimonialMarqueeItems.map((item, index) => {
                 const currentEmploymentText = item.currentEmployment
                   ? pickText(locale, item.currentEmployment).trim()

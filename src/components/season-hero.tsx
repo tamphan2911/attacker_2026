@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, History } from "lucide-react";
 import { pickText } from "@/lib/site";
 import type { Locale, SitePageContent } from "@/types/site";
 
 type Slides = SitePageContent["home"]["heroSlides"];
 
-function SignalArt() {
+const SignalArt = memo(function SignalArt() {
   return (
     <svg aria-hidden="true" className="signal-art" viewBox="0 0 900 690" fill="none">
       <defs>
@@ -34,7 +34,7 @@ function SignalArt() {
       </g>
     </svg>
   );
-}
+});
 
 export function SeasonHero({ slides, locale }: { slides: Slides; locale: Locale }) {
   const [page, setPage] = useState(0);
@@ -72,7 +72,7 @@ export function SeasonHero({ slides, locale }: { slides: Slides; locale: Locale 
           <SignalArt />
           <div className={custom ? "flight-poster" : "flight-emblem"}>
             <Image src={custom ? slide.image : "/attacker-flight.png"} alt={custom ? pickText(locale, slide.title) : ""}
-              width={1280} height={1280} priority={cover} sizes="(max-width: 760px) 74vw, 620px"
+              width={1280} height={1280} preload={cover} sizes="(max-width: 767px) 70vw, (max-width: 1280px) 46vw, 584px"
               unoptimized={slide.image.startsWith("/api/")} />
           </div>
           <div className="flight-spark" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function SeasonHero({ slides, locale }: { slides: Slides; locale: Locale 
               <button type="button" onClick={() => setPage((index + slides.length - 1) % slides.length)}
                 aria-label={en ? "Previous slide" : "Trang trước"}><ChevronLeft size={17} /></button>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <div className="flight-bar"><i style={{ width: `${100*(index+1)/slides.length}%` }} /></div>
+              <div className="flight-bar"><i style={{ transform: `scaleX(${(index + 1) / slides.length})` }} /></div>
               <span>{String(slides.length).padStart(2, "0")}</span>
               <button type="button" onClick={() => setPage((index + 1) % slides.length)}
                 aria-label={en ? "Next slide" : "Trang tiếp theo"}><ChevronRight size={17} /></button>

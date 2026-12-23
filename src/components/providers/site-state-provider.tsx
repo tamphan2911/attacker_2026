@@ -46,6 +46,7 @@ import {
 } from "@/lib/round1";
 import { normalizeRound1Topics } from "@/lib/round1-topics";
 import type {
+  AdminTeamUpdate,
   AppSnapshot,
   CompetitionStage,
   JudgeProfile,
@@ -203,7 +204,7 @@ interface SiteStateValue {
   ) => void;
   updateTeamByAdmin: (
     teamId: string,
-    payload: Partial<Pick<TeamProfile, "name" | "tag" | "avatarTone" | "avatarImageSrc" | "track" | "bio" | "leaderId" | "stage" | "finalOutcome">>,
+    payload: AdminTeamUpdate,
   ) => void;
   deleteTeamByAdmin: (teamId: string) => void;
   createRound1QuestionByAdmin: (bankId: string, payload: Round1Question) => Promise<string | null>;
@@ -1620,7 +1621,7 @@ export function SiteStateProvider({
 
   const updateTeamByAdmin = (
     teamId: string,
-    payload: Partial<Pick<TeamProfile, "name" | "tag" | "avatarTone" | "avatarImageSrc" | "track" | "bio" | "leaderId" | "stage" | "finalOutcome">>,
+    payload: AdminTeamUpdate,
   ) => {
     if (!canAccessAdminMode) {
       pushToast(

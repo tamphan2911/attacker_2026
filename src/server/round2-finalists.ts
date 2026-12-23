@@ -25,8 +25,11 @@ export interface Round2RankedTeam {
 
 export type Round2AdvancementBracket = "finalist" | "emerging";
 
-export async function readRound2FinalistResults(now = new Date()) {
-  const timelineItems = await readTimelineItems();
+export async function readRound2FinalistResults(
+  now = new Date(),
+  db: Pick<typeof prisma, "cmsEntry" | "teamSubmission"> = prisma,
+) {
+  const timelineItems = await readTimelineItems(db);
   const resultAnnouncement = getTimelineItemById("round-2-top-5-announcement", timelineItems);
   const released = isTimelineItemStarted("round-2-top-5-announcement", timelineItems, now);
 
@@ -39,7 +42,7 @@ export async function readRound2FinalistResults(now = new Date()) {
     };
   }
 
-  const submissions = await prisma.teamSubmission.findMany({
+  const submissions = await db.teamSubmission.findMany({
     where: {
       round: SubmissionRound.ROUND_2,
     },

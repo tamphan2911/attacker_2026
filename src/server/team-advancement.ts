@@ -1,4 +1,5 @@
 import { readRound2FinalistResults, type Round2AdvancementBracket } from "@/server/round2-finalists";
+import { readPublishedPlacements } from "@/server/final-results";
 import type { TeamProfile } from "@/types/site";
 
 export async function attachRound2AdvancementToTeams(
@@ -9,10 +10,8 @@ export async function attachRound2AdvancementToTeams(
     return teams;
   }
 
-  const results = await readRound2FinalistResults(now);
-  if (!results.released) {
-    return teams.map((team) => ({ ...team, round2Advancement: undefined }));
-  }
+  const [results, placements] = await Promise.all([readRound2FinalistResults(now), readPublishedPlacements()]);
+  const official = new Map(placements.map(({ id, outcome }) => [id, outcome]));
 
   const bracketByTeamId = new Map<string, Round2AdvancementBracket>();
   for (const team of results.finalists) {
@@ -24,6 +23,8 @@ export async function attachRound2AdvancementToTeams(
 
   return teams.map((team) => ({
     ...team,
-    round2Advancement: bracketByTeamId.get(team.id),
+    round2Advancement: official.has(team.id) ? "finalist" as const : bracketByTeamId.get(team.id),
+    finalOutcome: official.get(team.id) ??
+      (bracketByTeamId.get(team.id) === "emerging" && team.finalOutcome === "emerging-team" ? "emerging-team" as const : undefined),
   }));
 }

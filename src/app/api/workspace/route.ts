@@ -6,6 +6,7 @@ import { isRound1ResultAnnouncementReleased } from "@/lib/competition";
 import { getCurrentDbUser, hasElevatedRole } from "@/server/auth-helpers";
 import {
   serializeInvitation,
+  serializeAdminTeam,
   serializeLeadershipTransferRequest,
   serializeRound1LockRequest,
   serializeRound1Submission,
@@ -331,7 +332,7 @@ export async function GET() {
     );
   }
 
-  const serializedTeams = await attachRound2AdvancementToTeams(teams.map(serializeTeam));
+  const serializedTeams = await attachRound2AdvancementToTeams(teams.map(serializeAdminTeam));
 
   return NextResponse.json(
     {

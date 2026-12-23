@@ -16,6 +16,7 @@ import {
   serializeNewsPost,
   serializeRound1TestBankMetadata,
 } from "@/server/site-serializers";
+import { projectTestimonialAvatars } from "@/server/testimonial-avatars";
 import { readTimelineItems } from "@/server/timeline-items";
 
 async function readSiteDataFromDatabase() {
@@ -62,8 +63,12 @@ async function readSiteDataFromDatabase() {
       readTimelineItems(),
     ]);
 
+  const pageContent = mergePageContentWithDefaults(
+    cmsEntry ? JSON.parse(cmsEntry.payload) : getDefaultPageContent(),
+  );
+  pageContent.home.testimonials = projectTestimonialAvatars(pageContent.home.testimonials);
   return {
-    pageContent: mergePageContentWithDefaults(cmsEntry ? JSON.parse(cmsEntry.payload) : getDefaultPageContent()),
+    pageContent,
     sponsors,
     judges: judgesEntry ? JSON.parse(judgesEntry.payload) : getDefaultJudges(),
     newsPosts: newsPosts.map(serializeNewsPost),
@@ -75,7 +80,7 @@ async function readSiteDataFromDatabase() {
 
 export const readCachedSiteData = unstable_cache(
   readSiteDataFromDatabase,
-  ["site-data"],
+  ["site-data-v2"],
   {
     revalidate: SITE_DATA_CACHE_SECONDS,
     tags: [SITE_DATA_CACHE_TAG],

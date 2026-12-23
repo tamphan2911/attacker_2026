@@ -2766,7 +2766,7 @@ export function DashboardPage() {
                     }))
                   }
                   resultLink={
-                    currentTeamRound2Advancement === "finalist" && finalPresentationFinished
+                    currentTeamRound2Advancement === "finalist" && (finalPresentationFinished || currentTeam?.finalOutcome)
                       ? {
                           href: "/competition/final-results",
                           label: locale === "en" ? "Finalist results" : "Kết quả chung kết",
